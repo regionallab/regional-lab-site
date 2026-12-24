@@ -1783,6 +1783,173 @@ function UnitFoot({
     }
   }, u.jp)))))));
 }
+
+// 取引実績（Re.Com）。誰と誰を繋いだのかを、両端に置いた二社で見せる。
+function UnitWorksParty({
+  party,
+  unit,
+  narrow
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: uPal.paper,
+      padding: narrow ? '20px 18px 22px' : '30px 26px 32px',
+      textAlign: 'center',
+      position: 'relative'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'absolute',
+      left: 0,
+      top: 0,
+      width: '100%',
+      height: 1,
+      background: unit.color,
+      opacity: 0.6
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontSize: 11.5,
+      letterSpacing: 2.5,
+      color: unit.color
+    }
+  }, party.role), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpAlt,
+      fontSize: narrow ? 18 : 22,
+      color: uPal.ink,
+      letterSpacing: '0.04em',
+      lineHeight: 1.5,
+      marginTop: 10
+    }
+  }, party.name), party.note && /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontSize: 12,
+      lineHeight: 1.8,
+      color: uPal.muted,
+      marginTop: 8
+    }
+  }, party.note));
+}
+function UnitWorks({
+  block,
+  unit,
+  narrow
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: uPanel({
+      background: uPal.paper,
+      padding: narrow ? '40px 24px 44px' : '84px 56px 88px'
+    })
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 1040,
+      margin: '0 auto'
+    }
+  }, /*#__PURE__*/React.createElement(UnitHead, {
+    title: block.title,
+    lead: block.lead,
+    color: unit.color,
+    narrow: narrow
+  }), block.items.map(it => /*#__PURE__*/React.createElement("div", {
+    key: it.title,
+    style: {
+      background: uPal.paperDeep,
+      padding: narrow ? '24px 20px 28px' : '38px 40px 42px',
+      position: 'relative',
+      marginBottom: narrow ? 16 : 22
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'absolute',
+      left: 0,
+      top: 0,
+      width: '100%',
+      height: 1,
+      background: unit.color,
+      opacity: 0.75
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.mono,
+      fontSize: 12,
+      letterSpacing: 3,
+      color: unit.color
+    }
+  }, it.when), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpAlt,
+      fontSize: narrow ? 17 : 21,
+      color: uPal.ink,
+      letterSpacing: '0.04em',
+      lineHeight: 1.6,
+      margin: '10px 0 0',
+      maxWidth: 760
+    }
+  }, it.title), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: narrow ? 24 : 34,
+      display: 'grid',
+      gridTemplateColumns: narrow ? '1fr' : '1fr 196px 1fr',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/React.createElement(UnitWorksParty, {
+    party: it.from,
+    unit: unit,
+    narrow: narrow
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative',
+      alignSelf: 'stretch',
+      minHeight: narrow ? 92 : 0,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'absolute',
+      left: narrow ? '50%' : 0,
+      right: narrow ? 'auto' : 0,
+      top: narrow ? 0 : '50%',
+      bottom: narrow ? 0 : 'auto',
+      width: narrow ? 1 : 'auto',
+      height: narrow ? 'auto' : 1,
+      background: unit.color,
+      opacity: 0.6
+    }
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'relative',
+      background: uPal.paperDeep,
+      padding: narrow ? '8px 16px' : '10px 14px',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'block',
+      fontFamily: uFont.jpSerif,
+      fontSize: 11,
+      letterSpacing: 3,
+      color: unit.color
+    }
+  }, it.viaRole), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'block',
+      marginTop: 6,
+      fontFamily: uFont.jpAlt,
+      fontSize: narrow ? 15 : 16,
+      color: uPal.ink,
+      letterSpacing: '0.06em'
+    }
+  }, it.via))), /*#__PURE__*/React.createElement(UnitWorksParty, {
+    party: it.to,
+    unit: unit,
+    narrow: narrow
+  }))))));
+}
 function UnitBlock({
   block,
   unit,
@@ -1824,6 +1991,11 @@ function UnitBlock({
     narrow: narrow
   });
   if (block.type === 'roadmap') return /*#__PURE__*/React.createElement(UnitRoadmap, {
+    block: block,
+    unit: unit,
+    narrow: narrow
+  });
+  if (block.type === 'works') return /*#__PURE__*/React.createElement(UnitWorks, {
     block: block,
     unit: unit,
     narrow: narrow
