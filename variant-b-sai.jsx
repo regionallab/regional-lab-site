@@ -202,44 +202,114 @@ function SaiMission() {
 
 function SaiBusiness() {
   const items = window.siteData.business;
+  const onPhoto = saiBackdropOn();
+  const ink = saiOnPhoto(saiPalette.ink);
   return (
-    <div id="business-section" className="sai-reveal" style={{ background: saiVeil(saiPalette.paper), padding: '120px 56px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 64 }}>
-        <h2 style={{ fontFamily: saiFont.jpSerif, fontSize: 64, fontWeight: 400, margin: 0, color: saiOnPhoto(saiPalette.ink), textShadow: saiShadow(), letterSpacing: '0.04em' }}>
+    <div id="business-section" className="sai-reveal" style={{
+      // 箱をなくした分、写真の上では地を暗く落として字を読ませる
+      background: onPhoto
+        ? 'linear-gradient(180deg, rgba(16,13,8,0.22) 0%, rgba(16,13,8,0.66) 18%, rgba(16,13,8,0.66) 88%, rgba(16,13,8,0.20) 100%)'
+        : saiVeil(saiPalette.paper),
+      padding: '120px 56px',
+    }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 18 }}>
+        <h2 style={{ fontFamily: saiFont.jpSerif, fontSize: 64, fontWeight: 400, margin: 0, color: ink, textShadow: saiShadow(), letterSpacing: '0.04em' }}>
           {window.t('五つの')}<span style={{ color: saiOnPhoto(saiPalette.akane) }}>{window.t('柱')}</span>
         </h2>
       </div>
-      {/* 五事業は必ず横一列。1440px の画面幅に五枚が収まるよう、札の余白と字を詰めてある */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 16 }}>
+
+      {/* 五事業は横一列。箱で囲わず、細い縦罫で柱のように立てる。
+         一画面で五つを見渡せることが、この並びの目的。 */}
+      <div className="sai-pillars">
         {items.map((s, i) => (
-          <div key={s.tag} style={{ background: saiPalette.paperDeep, padding: 18, position: 'relative', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-            {s.img ? (
-              <div style={{ width: '100%', aspectRatio: '16/10', overflow: 'hidden' }}>
-                <img src={s.img} alt={s.tag} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-              </div>
-            ) : (
-              <Placeholder label={s.en} ratio="16/10" color1="#d8c9a3" color2="#c6b181" textColor={saiPalette.ink} />
-            )}
-            <div style={{ marginTop: 16, display: 'flex', alignItems: 'baseline', gap: 12 }}>
-              <span style={{ fontFamily: saiFont.jpAlt, fontSize: 23, color: s.accent, letterSpacing: 0.5, whiteSpace: 'nowrap' }}>{s.tag}</span>
-            </div>
-            <div style={{ fontFamily: saiFont.jpSerif, fontSize: 12.5, letterSpacing: 1.5, color: saiPalette.muted, marginTop: 4 }}>{s.jp}</div>
-            <p style={{ fontFamily: saiFont.jpSerif, fontSize: 12.5, lineHeight: 1.95, color: saiPalette.ink, marginTop: 14, marginBottom: 18 }}>
+          <a key={s.tag} href={s.site} className="sai-pillar" style={{ '--p-accent': saiOnPhoto(s.accent), color: 'inherit', textDecoration: 'none' }}>
+            <span className="sai-pillar-rule" />
+            <span className="sai-pillar-cap" />
+            <span className="sai-pillar-num" style={{ fontFamily: saiFont.mono, color: ink }}>
+              {'0' + (i + 1)}
+            </span>
+            <span className="sai-pillar-tag" style={{ fontFamily: saiFont.jpAlt, color: saiOnPhoto(s.accent) }}>{s.tag}</span>
+            <span className="sai-pillar-jp" style={{ fontFamily: saiFont.jpSerif, color: ink }}>{s.jp}</span>
+            <span className="sai-pillar-body" style={{ fontFamily: saiFont.jpSerif, color: ink }}>
               {Array.isArray(s.body)
                 ? s.body.join(window.saiLang === 'en' ? ' ' : '')
                 : s.body}
-            </p>
-            <a href={s.site} className="sai-key-link" style={{
-              marginTop: 'auto', padding: '9px 12px',
-              background: s.accent, color: saiPalette.paper,
-              alignSelf: 'flex-start', textDecoration: 'none',
-              fontFamily: saiFont.jpSerif, fontSize: 12, letterSpacing: 1.5, lineHeight: 1.7, whiteSpace: 'nowrap',
-            }}>
-              「{s.key}」
-            </a>
-          </div>
+            </span>
+            <span className="sai-pillar-key" style={{ fontFamily: saiFont.jpSerif, color: saiOnPhoto(s.accent) }}>
+              <span className="sai-pillar-key-text">「{s.key}」</span>
+              <span className="sai-pillar-arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
         ))}
       </div>
+
+      <style>{`
+        .sai-pillars {
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 0;
+        }
+        .sai-pillar {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+          padding: 30px 26px 26px;
+          isolation: isolate;
+        }
+        /* 柱の縦罫。最初の一本だけ左にも引く */
+        .sai-pillar-rule {
+          position: absolute; left: 0; top: 0; bottom: 0; width: 1px;
+          background: ${saiLine(onPhoto ? '#f1ead8' : saiPalette.ink, '2e')};
+        }
+        .sai-pillar:last-child::after {
+          content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 1px;
+          background: ${saiLine(onPhoto ? '#f1ead8' : saiPalette.ink, '2e')};
+        }
+        /* 事業の色の帯。普段は短く、近づくと柱の高さまで伸びる */
+        .sai-pillar-cap {
+          position: absolute; left: 0; top: 0; width: 2px; height: 56px;
+          background: var(--p-accent);
+          transform-origin: top;
+          transition: height 620ms cubic-bezier(.16,.86,.3,1);
+        }
+        .sai-pillar:hover .sai-pillar-cap,
+        .sai-pillar:focus-visible .sai-pillar-cap { height: 100%; }
+        .sai-pillar-num { font-size: 10.5px; letter-spacing: 3px; opacity: 0.4; }
+        .sai-pillar-tag {
+          font-size: 25px; letter-spacing: 0.02em; white-space: nowrap;
+          margin-top: 16px; line-height: 1.2;
+          text-shadow: ${onPhoto ? '0 1px 16px rgba(0,0,0,0.55)' : 'none'};
+        }
+        .sai-pillar-jp { font-size: 12px; letter-spacing: 2.5px; opacity: 0.6; margin-top: 7px; }
+        .sai-pillar-body {
+          font-size: 12.5px; line-height: 2.05; margin-top: 18px; opacity: 0.9;
+          flex: 1; text-shadow: ${onPhoto ? '0 1px 14px rgba(0,0,0,0.5)' : 'none'};
+        }
+        .sai-pillar-key {
+          display: inline-flex; align-items: baseline; gap: 8px;
+          font-size: 12.5px; letter-spacing: 1px; margin-top: 22px; white-space: nowrap;
+        }
+        .sai-pillar-key-text {
+          position: relative; padding-bottom: 5px;
+        }
+        /* 合言葉の下線。近づくと左から引かれる */
+        .sai-pillar-key-text::after {
+          content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+          background: var(--p-accent);
+          transform: scaleX(0); transform-origin: left;
+          transition: transform 520ms cubic-bezier(.16,.86,.3,1);
+        }
+        .sai-pillar:hover .sai-pillar-key-text::after,
+        .sai-pillar:focus-visible .sai-pillar-key-text::after { transform: scaleX(1); }
+        .sai-pillar-arrow {
+          display: inline-block; transition: transform 520ms cubic-bezier(.16,.86,.3,1);
+        }
+        .sai-pillar:hover .sai-pillar-arrow { transform: translateX(6px); }
+        @media (prefers-reduced-motion: reduce) {
+          .sai-pillar-cap, .sai-pillar-key-text::after, .sai-pillar-arrow { transition: none; }
+        }
+      `}</style>
     </div>
   );
 }

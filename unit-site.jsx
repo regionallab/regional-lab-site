@@ -416,25 +416,25 @@ function UnitJapan({ points, labels, color, size, paper }) {
 
 // 拠点と、いま（Re.Nova）
 function UnitMap({ block, unit, narrow }) {
-  const akiya = block.points.filter((p) => p.kind === 'akiya');
-  const area = block.points.filter((p) => p.kind !== 'akiya');
-  const Row = ({ p }) => (
+  const Row = ({ p, n }) => (
     <div style={{
-      display: 'grid', gridTemplateColumns: narrow ? '1fr' : '150px 1fr', gap: narrow ? 6 : 20,
-      padding: narrow ? '14px 0' : '18px 0', borderTop: `1px solid ${uPal.ink}1f`,
+      display: 'grid', gridTemplateColumns: narrow ? '1fr' : '34px 1fr', gap: narrow ? 6 : 16,
+      padding: narrow ? '18px 0' : '22px 0', borderTop: `1px solid ${uPal.ink}1f`,
     }}>
+      {!narrow && (
+        <div style={{ fontFamily: uFont.mono, fontSize: 11, letterSpacing: 1, color: unit.color, paddingTop: 6 }}>
+          {(n < 10 ? '0' : '') + n}
+        </div>
+      )}
       <div>
-        <div style={{ fontFamily: uFont.jpAlt, fontSize: narrow ? 18 : 20, color: uPal.ink, letterSpacing: '0.04em' }}>{p.name}</div>
-        <div style={{ fontFamily: uFont.jpSerif, fontSize: 11, color: uPal.muted, marginTop: 3 }}>{p.pref}</div>
-      </div>
-      <div>
-        <span style={{
-          display: 'inline-block', padding: '3px 9px', marginBottom: 8,
-          background: p.kind === 'akiya' ? unit.color : 'transparent',
-          color: p.kind === 'akiya' ? uPal.paper : unit.color,
-          border: `1px solid ${unit.color}${p.kind === 'akiya' ? '' : '66'}`,
-          fontFamily: uFont.jpSerif, fontSize: 10.5, letterSpacing: 2,
-        }}>{p.state}</span>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
+          <span style={{ fontFamily: uFont.jpAlt, fontSize: narrow ? 19 : 22, color: uPal.ink, letterSpacing: '0.04em' }}>{p.name}</span>
+          <span style={{
+            padding: '3px 9px', background: unit.color, color: uPal.paper,
+            fontFamily: uFont.jpSerif, fontSize: 10.5, letterSpacing: 2,
+          }}>{p.state}</span>
+        </div>
+        <div style={{ fontFamily: uFont.jpSerif, fontSize: 11.5, color: uPal.muted, margin: '5px 0 9px', letterSpacing: 1 }}>{p.pref}</div>
         <p style={{ margin: 0, fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13.5, lineHeight: 1.95, color: uPal.ink }}>{p.body}</p>
       </div>
     </div>
@@ -442,28 +442,138 @@ function UnitMap({ block, unit, narrow }) {
   return (
     <div style={uPanel({ background: uPal.paperDeep, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
-        <UnitHead en="WHERE WE ARE" title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
+        <UnitHead en="WHERE WE WORK" title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
         <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : '420px 1fr', gap: narrow ? 20 : 44, alignItems: 'start' }}>
           <div style={{ color: uPal.ink }}>
             <UnitJapan points={block.points} labels={block.labels} color={unit.color} paper={uPal.paper} size={narrow ? 320 : 440} />
-            <div style={{ display: 'flex', gap: 18, marginTop: 10, flexWrap: 'wrap' }}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: uFont.jpSerif, fontSize: 11, letterSpacing: 1.5, color: uPal.muted }}>
-                <span style={{ width: 7, height: 7, borderRadius: 4, background: unit.color, display: 'inline-block', boxShadow: `0 0 0 4px ${unit.color}33` }} />空き家の案件
-              </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: uFont.jpSerif, fontSize: 11, letterSpacing: 1.5, color: uPal.muted }}>
-                <span style={{ width: 5, height: 5, borderRadius: 3, background: uPal.ink, opacity: 0.6, display: 'inline-block' }} />活動している地域
-              </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10 }}>
+              <span style={{ width: 7, height: 7, borderRadius: 4, background: unit.color, display: 'inline-block', boxShadow: `0 0 0 4px ${unit.color}33` }} />
+              <span style={{ fontFamily: uFont.jpSerif, fontSize: 11, letterSpacing: 1.5, color: uPal.muted }}>引き受けている空き家</span>
             </div>
           </div>
           <div>
-            <div style={{ fontFamily: uFont.jpSerif, fontSize: 12, letterSpacing: 3, color: unit.color, marginBottom: 6 }}>空き家の案件</div>
-            {akiya.map((p) => <Row key={p.name} p={p} />)}
-            <div style={{ fontFamily: uFont.jpSerif, fontSize: 12, letterSpacing: 3, color: uPal.muted, margin: '26px 0 6px' }}>活動している地域</div>
-            {area.map((p) => <Row key={p.name} p={p} />)}
+            {block.points.map((p, i) => <Row key={p.name} p={p} n={i + 1} />)}
+            {block.note && (
+              <p style={{
+                margin: '22px 0 0', paddingTop: 16, borderTop: `1px solid ${uPal.ink}1f`,
+                fontFamily: uFont.jpSerif, fontSize: 12, lineHeight: 1.95, color: uPal.muted,
+              }}>{block.note}</p>
+            )}
           </div>
         </div>
       </div>
     </div>
+  );
+}
+
+// 素材と、その仕事（Regional.）
+function UnitCraft({ block, unit, narrow }) {
+  const m = block.media || {};
+  return (
+    <div style={uPanel({ background: uPal.paperDeep, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
+      <div style={{ maxWidth: 1040, margin: '0 auto' }}>
+        <UnitHead en="THE CLOTH" title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
+        {/* 映像の場所。素材が入るまでは、空けていることが分かる佇まいにしておく */}
+        <figure style={{ margin: '0 0 ' + (narrow ? '32px' : '48px') }}>
+          <div style={{
+            position: 'relative', aspectRatio: narrow ? '4/3' : '16/6', width: '100%',
+            background: uPal.ink + '0a', border: `1px solid ${unit.color}3d`, overflow: 'hidden',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}>
+            <svg aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.16 }}>
+              <rect width="100%" height="100%" fill="url(#sai-asanoha)" />
+            </svg>
+            {m.video ? (
+              <video src={uAsset(m.video)} poster={m.poster ? uAsset(m.poster) : undefined}
+                autoPlay muted loop playsInline
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            ) : m.poster ? (
+              <img src={uAsset(m.poster)} alt={m.caption || ''} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            ) : (
+              <div style={{ textAlign: 'center', padding: 24 }}>
+                <div style={{ width: 54, height: 1, background: unit.color, margin: '0 auto 18px', opacity: 0.6 }} />
+                <div style={{ fontFamily: uFont.jpAlt, fontSize: narrow ? 15 : 17, color: uPal.ink, letterSpacing: '0.12em', lineHeight: 2 }}>{m.caption}</div>
+                {m.pending && (
+                  <div style={{ fontFamily: uFont.jpSerif, fontSize: 11.5, color: uPal.muted, marginTop: 12, letterSpacing: 2 }}>{m.pending}</div>
+                )}
+                <div style={{ width: 54, height: 1, background: unit.color, margin: '18px auto 0', opacity: 0.6 }} />
+              </div>
+            )}
+          </div>
+        </figure>
+        <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : 'repeat(3, 1fr)', gap: narrow ? 0 : 1, background: `${uPal.ink}1f` }}>
+          {block.items.map((it) => (
+            <div key={it.name} style={{
+              background: uPal.paperDeep, padding: narrow ? '22px 0' : '26px 24px 28px',
+              borderTop: narrow ? `1px solid ${uPal.ink}1f` : 'none',
+            }}>
+              <div style={{ fontFamily: uFont.jpAlt, fontSize: narrow ? 20 : 23, color: uPal.ink, letterSpacing: '0.1em' }}>{it.name}</div>
+              <div style={{ fontFamily: uFont.jpSerif, fontSize: 10.5, color: unit.color, margin: '8px 0 12px', letterSpacing: 1.5, lineHeight: 1.8 }}>{it.note}</div>
+              <p style={{ margin: 0, fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13.5, lineHeight: 1.95, color: uPal.ink }}>{it.body}</p>
+            </div>
+          ))}
+        </div>
+        {block.note && (
+          <p style={{
+            margin: narrow ? '26px 0 0' : '34px 0 0', paddingTop: 16, borderTop: `1px solid ${uPal.ink}1f`,
+            fontFamily: uFont.jpSerif, fontSize: narrow ? 12.5 : 13, lineHeight: 2, color: uPal.muted, maxWidth: 760,
+          }}>{block.note}</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// これからの段取り（Regional.）
+function UnitRoadmap({ block, unit, narrow }) {
+  return (
+    <div style={uPanel({ background: uPal.paper, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
+      <div style={{ maxWidth: 1040, margin: '0 auto' }}>
+        <UnitHead en="THE ROAD" title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
+        <div style={{ position: 'relative' }}>
+          {/* 一本の線で、年をつなぐ */}
+          {!narrow && <div style={{ position: 'absolute', left: 0, right: 0, top: 11, height: 1, background: `${unit.color}3d` }} />}
+          <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : 'repeat(4, 1fr)', gap: narrow ? 0 : 28 }}>
+            {block.items.map((it) => (
+              <div key={it.when} style={{
+                position: 'relative', paddingTop: narrow ? 0 : 34,
+                paddingBottom: narrow ? 22 : 0, paddingLeft: narrow ? 22 : 0,
+                borderLeft: narrow ? `1px solid ${unit.color}3d` : 'none',
+              }}>
+                {!narrow && <span style={{ position: 'absolute', left: 0, top: 6, width: 11, height: 11, borderRadius: 6, background: uPal.paper, border: `1.5px solid ${unit.color}` }} />}
+                {narrow && <span style={{ position: 'absolute', left: -5.5, top: 4, width: 11, height: 11, borderRadius: 6, background: uPal.paper, border: `1.5px solid ${unit.color}` }} />}
+                <div style={{ fontFamily: uFont.mono, fontSize: 12, letterSpacing: 3, color: unit.color }}>{it.when}</div>
+                <div style={{ fontFamily: uFont.jpAlt, fontSize: narrow ? 16 : 17.5, color: uPal.ink, margin: '8px 0 10px', letterSpacing: '0.06em', lineHeight: 1.6 }}>{it.name}</div>
+                <p style={{ margin: 0, fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13, lineHeight: 1.95, color: uPal.muted }}>{it.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// 和の文様（麻の葉）。ページ全体に、ごく薄く敷く
+function UnitPattern({ color }) {
+  return (
+    <svg aria-hidden="true" style={{
+      position: 'fixed', inset: 0, width: '100%', height: '100%',
+      pointerEvents: 'none', zIndex: 2, opacity: 0.055,
+    }}>
+      <defs>
+        <pattern id="sai-asanoha" width="72" height="124.7" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke={color} strokeWidth="0.9">
+            <path d="M36 0 L72 20.8 L72 62.3 L36 83.1 L0 62.3 L0 20.8 Z" />
+            <path d="M36 0 L36 83.1 M0 20.8 L72 62.3 M72 20.8 L0 62.3" />
+            <path d="M36 41.6 L0 20.8 M36 41.6 L72 20.8 M36 41.6 L0 62.3 M36 41.6 L72 62.3" />
+            <path d="M36 83.1 L72 103.9 L72 145.4 L36 166.2 L0 145.4 L0 103.9 Z" />
+            <path d="M36 83.1 L36 166.2 M0 103.9 L72 145.4 M72 103.9 L0 145.4" />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#sai-asanoha)" />
+    </svg>
   );
 }
 
@@ -580,6 +690,8 @@ function UnitBlock({ block, unit, narrow }) {
   if (block.type === 'price') return <UnitPrice block={block} unit={unit} narrow={narrow} />;
   if (block.type === 'gallery') return <UnitGallery block={block} unit={unit} narrow={narrow} />;
   if (block.type === 'map') return <UnitMap block={block} unit={unit} narrow={narrow} />;
+  if (block.type === 'craft') return <UnitCraft block={block} unit={unit} narrow={narrow} />;
+  if (block.type === 'roadmap') return <UnitRoadmap block={block} unit={unit} narrow={narrow} />;
   return null;
 }
 
@@ -599,6 +711,7 @@ function UnitSite() {
   return (
     <div style={{ background: onPhoto ? 'transparent' : uPal.paper, minHeight: '100vh', position: 'relative' }}>
       <Backdrop />
+      {unit.pattern === 'asanoha' && <UnitPattern color={unit.color} />}
       <div style={{ position: 'relative', zIndex: 1, ...saiVars(false), color: 'var(--sai-ink)' }}>
         <UnitBar unit={unit} narrow={narrow} />
         <UnitHero unit={unit} card={card} narrow={narrow} />

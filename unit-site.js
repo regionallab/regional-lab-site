@@ -835,45 +835,57 @@ function UnitMap({
   unit,
   narrow
 }) {
-  const akiya = block.points.filter(p => p.kind === 'akiya');
-  const area = block.points.filter(p => p.kind !== 'akiya');
   const Row = ({
-    p
+    p,
+    n
   }) => /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
-      gridTemplateColumns: narrow ? '1fr' : '150px 1fr',
-      gap: narrow ? 6 : 20,
-      padding: narrow ? '14px 0' : '18px 0',
+      gridTemplateColumns: narrow ? '1fr' : '34px 1fr',
+      gap: narrow ? 6 : 16,
+      padding: narrow ? '18px 0' : '22px 0',
       borderTop: `1px solid ${uPal.ink}1f`
     }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  }, !narrow && /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.mono,
+      fontSize: 11,
+      letterSpacing: 1,
+      color: unit.color,
+      paddingTop: 6
+    }
+  }, (n < 10 ? '0' : '') + n), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'baseline',
+      gap: 12,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: uFont.jpAlt,
-      fontSize: narrow ? 18 : 20,
+      fontSize: narrow ? 19 : 22,
       color: uPal.ink,
       letterSpacing: '0.04em'
     }
-  }, p.name), /*#__PURE__*/React.createElement("div", {
+  }, p.name), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: uFont.jpSerif,
-      fontSize: 11,
-      color: uPal.muted,
-      marginTop: 3
-    }
-  }, p.pref)), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    style: {
-      display: 'inline-block',
       padding: '3px 9px',
-      marginBottom: 8,
-      background: p.kind === 'akiya' ? unit.color : 'transparent',
-      color: p.kind === 'akiya' ? uPal.paper : unit.color,
-      border: `1px solid ${unit.color}${p.kind === 'akiya' ? '' : '66'}`,
+      background: unit.color,
+      color: uPal.paper,
       fontFamily: uFont.jpSerif,
       fontSize: 10.5,
       letterSpacing: 2
     }
-  }, p.state), /*#__PURE__*/React.createElement("p", {
+  }, p.state)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontSize: 11.5,
+      color: uPal.muted,
+      margin: '5px 0 9px',
+      letterSpacing: 1
+    }
+  }, p.pref), /*#__PURE__*/React.createElement("p", {
     style: {
       margin: 0,
       fontFamily: uFont.jpSerif,
@@ -893,7 +905,7 @@ function UnitMap({
       margin: '0 auto'
     }
   }, /*#__PURE__*/React.createElement(UnitHead, {
-    en: "WHERE WE ARE",
+    en: "WHERE WE WORK",
     title: block.title,
     lead: block.lead,
     color: unit.color,
@@ -918,19 +930,9 @@ function UnitMap({
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
-      gap: 18,
-      marginTop: 10,
-      flexWrap: 'wrap'
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      display: 'flex',
       alignItems: 'center',
       gap: 8,
-      fontFamily: uFont.jpSerif,
-      fontSize: 11,
-      letterSpacing: 1.5,
-      color: uPal.muted
+      marginTop: 10
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
@@ -941,48 +943,329 @@ function UnitMap({
       display: 'inline-block',
       boxShadow: `0 0 0 4px ${unit.color}33`
     }
-  }), "\u7A7A\u304D\u5BB6\u306E\u6848\u4EF6"), /*#__PURE__*/React.createElement("span", {
+  }), /*#__PURE__*/React.createElement("span", {
     style: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 8,
       fontFamily: uFont.jpSerif,
       fontSize: 11,
       letterSpacing: 1.5,
       color: uPal.muted
     }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      width: 5,
-      height: 5,
-      borderRadius: 3,
-      background: uPal.ink,
-      opacity: 0.6,
-      display: 'inline-block'
-    }
-  }), "\u6D3B\u52D5\u3057\u3066\u3044\u308B\u5730\u57DF"))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: uFont.jpSerif,
-      fontSize: 12,
-      letterSpacing: 3,
-      color: unit.color,
-      marginBottom: 6
-    }
-  }, "\u7A7A\u304D\u5BB6\u306E\u6848\u4EF6"), akiya.map(p => /*#__PURE__*/React.createElement(Row, {
+  }, "\u5F15\u304D\u53D7\u3051\u3066\u3044\u308B\u7A7A\u304D\u5BB6"))), /*#__PURE__*/React.createElement("div", null, block.points.map((p, i) => /*#__PURE__*/React.createElement(Row, {
     key: p.name,
-    p: p
-  })), /*#__PURE__*/React.createElement("div", {
+    p: p,
+    n: i + 1
+  })), block.note && /*#__PURE__*/React.createElement("p", {
     style: {
+      margin: '22px 0 0',
+      paddingTop: 16,
+      borderTop: `1px solid ${uPal.ink}1f`,
       fontFamily: uFont.jpSerif,
       fontSize: 12,
-      letterSpacing: 3,
+      lineHeight: 1.95,
+      color: uPal.muted
+    }
+  }, block.note)))));
+}
+
+// 素材と、その仕事（Regional.）
+function UnitCraft({
+  block,
+  unit,
+  narrow
+}) {
+  const m = block.media || {};
+  return /*#__PURE__*/React.createElement("div", {
+    style: uPanel({
+      background: uPal.paperDeep,
+      padding: narrow ? '40px 24px 44px' : '84px 56px 88px'
+    })
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 1040,
+      margin: '0 auto'
+    }
+  }, /*#__PURE__*/React.createElement(UnitHead, {
+    en: "THE CLOTH",
+    title: block.title,
+    lead: block.lead,
+    color: unit.color,
+    narrow: narrow
+  }), /*#__PURE__*/React.createElement("figure", {
+    style: {
+      margin: '0 0 ' + (narrow ? '32px' : '48px')
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative',
+      aspectRatio: narrow ? '4/3' : '16/6',
+      width: '100%',
+      background: uPal.ink + '0a',
+      border: `1px solid ${unit.color}3d`,
+      overflow: 'hidden',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("svg", {
+    "aria-hidden": "true",
+    style: {
+      position: 'absolute',
+      inset: 0,
+      width: '100%',
+      height: '100%',
+      opacity: 0.16
+    }
+  }, /*#__PURE__*/React.createElement("rect", {
+    width: "100%",
+    height: "100%",
+    fill: "url(#sai-asanoha)"
+  })), m.video ? /*#__PURE__*/React.createElement("video", {
+    src: uAsset(m.video),
+    poster: m.poster ? uAsset(m.poster) : undefined,
+    autoPlay: true,
+    muted: true,
+    loop: true,
+    playsInline: true,
+    style: {
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover'
+    }
+  }) : m.poster ? /*#__PURE__*/React.createElement("img", {
+    src: uAsset(m.poster),
+    alt: m.caption || '',
+    style: {
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover'
+    }
+  }) : /*#__PURE__*/React.createElement("div", {
+    style: {
+      textAlign: 'center',
+      padding: 24
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 54,
+      height: 1,
+      background: unit.color,
+      margin: '0 auto 18px',
+      opacity: 0.6
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpAlt,
+      fontSize: narrow ? 15 : 17,
+      color: uPal.ink,
+      letterSpacing: '0.12em',
+      lineHeight: 2
+    }
+  }, m.caption), m.pending && /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontSize: 11.5,
       color: uPal.muted,
-      margin: '26px 0 6px'
+      marginTop: 12,
+      letterSpacing: 2
     }
-  }, "\u6D3B\u52D5\u3057\u3066\u3044\u308B\u5730\u57DF"), area.map(p => /*#__PURE__*/React.createElement(Row, {
-    key: p.name,
-    p: p
-  }))))));
+  }, m.pending), /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 54,
+      height: 1,
+      background: unit.color,
+      margin: '18px auto 0',
+      opacity: 0.6
+    }
+  })))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: narrow ? '1fr' : 'repeat(3, 1fr)',
+      gap: narrow ? 0 : 1,
+      background: `${uPal.ink}1f`
+    }
+  }, block.items.map(it => /*#__PURE__*/React.createElement("div", {
+    key: it.name,
+    style: {
+      background: uPal.paperDeep,
+      padding: narrow ? '22px 0' : '26px 24px 28px',
+      borderTop: narrow ? `1px solid ${uPal.ink}1f` : 'none'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpAlt,
+      fontSize: narrow ? 20 : 23,
+      color: uPal.ink,
+      letterSpacing: '0.1em'
+    }
+  }, it.name), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontSize: 10.5,
+      color: unit.color,
+      margin: '8px 0 12px',
+      letterSpacing: 1.5,
+      lineHeight: 1.8
+    }
+  }, it.note), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: 0,
+      fontFamily: uFont.jpSerif,
+      fontSize: narrow ? 13 : 13.5,
+      lineHeight: 1.95,
+      color: uPal.ink
+    }
+  }, it.body)))), block.note && /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: narrow ? '26px 0 0' : '34px 0 0',
+      paddingTop: 16,
+      borderTop: `1px solid ${uPal.ink}1f`,
+      fontFamily: uFont.jpSerif,
+      fontSize: narrow ? 12.5 : 13,
+      lineHeight: 2,
+      color: uPal.muted,
+      maxWidth: 760
+    }
+  }, block.note)));
+}
+
+// これからの段取り（Regional.）
+function UnitRoadmap({
+  block,
+  unit,
+  narrow
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: uPanel({
+      background: uPal.paper,
+      padding: narrow ? '40px 24px 44px' : '84px 56px 88px'
+    })
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 1040,
+      margin: '0 auto'
+    }
+  }, /*#__PURE__*/React.createElement(UnitHead, {
+    en: "THE ROAD",
+    title: block.title,
+    lead: block.lead,
+    color: unit.color,
+    narrow: narrow
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative'
+    }
+  }, !narrow && /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      top: 11,
+      height: 1,
+      background: `${unit.color}3d`
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: narrow ? '1fr' : 'repeat(4, 1fr)',
+      gap: narrow ? 0 : 28
+    }
+  }, block.items.map(it => /*#__PURE__*/React.createElement("div", {
+    key: it.when,
+    style: {
+      position: 'relative',
+      paddingTop: narrow ? 0 : 34,
+      paddingBottom: narrow ? 22 : 0,
+      paddingLeft: narrow ? 22 : 0,
+      borderLeft: narrow ? `1px solid ${unit.color}3d` : 'none'
+    }
+  }, !narrow && /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'absolute',
+      left: 0,
+      top: 6,
+      width: 11,
+      height: 11,
+      borderRadius: 6,
+      background: uPal.paper,
+      border: `1.5px solid ${unit.color}`
+    }
+  }), narrow && /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'absolute',
+      left: -5.5,
+      top: 4,
+      width: 11,
+      height: 11,
+      borderRadius: 6,
+      background: uPal.paper,
+      border: `1.5px solid ${unit.color}`
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.mono,
+      fontSize: 12,
+      letterSpacing: 3,
+      color: unit.color
+    }
+  }, it.when), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpAlt,
+      fontSize: narrow ? 16 : 17.5,
+      color: uPal.ink,
+      margin: '8px 0 10px',
+      letterSpacing: '0.06em',
+      lineHeight: 1.6
+    }
+  }, it.name), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: 0,
+      fontFamily: uFont.jpSerif,
+      fontSize: narrow ? 13 : 13,
+      lineHeight: 1.95,
+      color: uPal.muted
+    }
+  }, it.body)))))));
+}
+
+// 和の文様（麻の葉）。ページ全体に、ごく薄く敷く
+function UnitPattern({
+  color
+}) {
+  return /*#__PURE__*/React.createElement("svg", {
+    "aria-hidden": "true",
+    style: {
+      position: 'fixed',
+      inset: 0,
+      width: '100%',
+      height: '100%',
+      pointerEvents: 'none',
+      zIndex: 2,
+      opacity: 0.055
+    }
+  }, /*#__PURE__*/React.createElement("defs", null, /*#__PURE__*/React.createElement("pattern", {
+    id: "sai-asanoha",
+    width: "72",
+    height: "124.7",
+    patternUnits: "userSpaceOnUse"
+  }, /*#__PURE__*/React.createElement("g", {
+    fill: "none",
+    stroke: color,
+    strokeWidth: "0.9"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M36 0 L72 20.8 L72 62.3 L36 83.1 L0 62.3 L0 20.8 Z"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M36 0 L36 83.1 M0 20.8 L72 62.3 M72 20.8 L0 62.3"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M36 41.6 L0 20.8 M36 41.6 L72 20.8 M36 41.6 L0 62.3 M36 41.6 L72 62.3"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M36 83.1 L72 103.9 L72 145.4 L36 166.2 L0 145.4 L0 103.9 Z"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M36 83.1 L36 166.2 M0 103.9 L72 145.4 M72 103.9 L0 145.4"
+  })))), /*#__PURE__*/React.createElement("rect", {
+    width: "100%",
+    height: "100%",
+    fill: "url(#sai-asanoha)"
+  }));
 }
 function UnitGroupCard({
   group,
@@ -1233,6 +1516,16 @@ function UnitBlock({
     unit: unit,
     narrow: narrow
   });
+  if (block.type === 'craft') return /*#__PURE__*/React.createElement(UnitCraft, {
+    block: block,
+    unit: unit,
+    narrow: narrow
+  });
+  if (block.type === 'roadmap') return /*#__PURE__*/React.createElement(UnitRoadmap, {
+    block: block,
+    unit: unit,
+    narrow: narrow
+  });
   return null;
 }
 function UnitSite() {
@@ -1262,7 +1555,9 @@ function UnitSite() {
       minHeight: '100vh',
       position: 'relative'
     }
-  }, /*#__PURE__*/React.createElement(Backdrop, null), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement(Backdrop, null), unit.pattern === 'asanoha' && /*#__PURE__*/React.createElement(UnitPattern, {
+    color: unit.color
+  }), /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'relative',
       zIndex: 1,
