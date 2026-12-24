@@ -463,17 +463,18 @@ function SaiBusiness() {
   }, window.t('柱')))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-      gap: 24
+      gridTemplateColumns: 'repeat(5, minmax(0, 1fr))',
+      gap: 16
     }
   }, items.map((s, i) => /*#__PURE__*/React.createElement("div", {
     key: s.tag,
     style: {
       background: saiPalette.paperDeep,
-      padding: 28,
+      padding: 18,
       position: 'relative',
       display: 'flex',
-      flexDirection: 'column'
+      flexDirection: 'column',
+      minWidth: 0
     }
   }, s.img ? /*#__PURE__*/React.createElement("div", {
     style: {
@@ -498,7 +499,7 @@ function SaiBusiness() {
     textColor: saiPalette.ink
   }), /*#__PURE__*/React.createElement("div", {
     style: {
-      marginTop: 20,
+      marginTop: 16,
       display: 'flex',
       alignItems: 'baseline',
       gap: 12
@@ -506,40 +507,43 @@ function SaiBusiness() {
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: saiFont.jpAlt,
-      fontSize: 28,
+      fontSize: 23,
       color: s.accent,
-      letterSpacing: 1
+      letterSpacing: 0.5,
+      whiteSpace: 'nowrap'
     }
   }, s.tag)), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: saiFont.jpSerif,
-      fontSize: 15,
-      letterSpacing: 3,
+      fontSize: 12.5,
+      letterSpacing: 1.5,
       color: saiPalette.muted,
       marginTop: 4
     }
   }, s.jp), /*#__PURE__*/React.createElement("p", {
     style: {
       fontFamily: saiFont.jpSerif,
-      fontSize: 14,
-      lineHeight: 2,
+      fontSize: 12.5,
+      lineHeight: 1.95,
       color: saiPalette.ink,
-      marginTop: 16
+      marginTop: 14,
+      marginBottom: 18
     }
   }, Array.isArray(s.body) ? s.body.join(window.saiLang === 'en' ? ' ' : '') : s.body), /*#__PURE__*/React.createElement("a", {
     href: s.site,
     className: "sai-key-link",
     style: {
       marginTop: 'auto',
-      padding: '10px 14px',
+      padding: '9px 12px',
       background: s.accent,
       color: saiPalette.paper,
       alignSelf: 'flex-start',
       textDecoration: 'none',
       fontFamily: saiFont.jpSerif,
-      fontSize: 13,
-      letterSpacing: 3,
-      lineHeight: 1.7
+      fontSize: 12,
+      letterSpacing: 1.5,
+      lineHeight: 1.7,
+      whiteSpace: 'nowrap'
     }
   }, "\u300C", s.key, "\u300D")))));
 }

@@ -216,6 +216,29 @@ window.siteDataJa = {
       color: SITE_COLORS.ai,
       slug: 're-event',
       site: '/re-event/',
+      // 背景に流す写真。本体サイトと同じ仕組みで、事業ごとに差し替える
+      photos: ['assets/bg-08-nyudougumo.jpg', 'assets/bg-07-yuzawa.jpg'],
+      blocks: [{
+        type: 'choice',
+        title: '二つの入口',
+        coverGroups: ['Events', 'Event Lab'],
+        lead: 'イベントそのものと、イベントを支える仕組み。Re.Event には二つの顔があります。',
+        items: [{
+          tag: 'Events',
+          jp: '主催イベント',
+          to: '参加したい・一緒に開きたい方へ',
+          body: '地方創生ビジネスコンテスト、アイデアソン、地方産品交流会。地域に入り込み、その土地の人と県外の人が出会う場を、自分たちでつくって開きます。'
+        }, {
+          tag: 'Event Lab',
+          jp: 'イベントの仕組み',
+          to: '集客と運営に悩む主催者の方へ',
+          body: 'イベント主催者の集客課題を解く集客 OS と、開催そのものの支援。質の高い学生コミュニティと e ラーニング教材で、一回で終わらないイベント運営を支えます。'
+        }]
+      }, {
+        type: 'gallery',
+        title: 'これまでのイベント',
+        lead: '2024年12月から、オンラインと現地で重ねてきた開催の記録です。'
+      }],
       // 事業の主旨と活動目的（木寺の原文をそのまま）
       mission: {
         lead: 'イベント人生の分岐点に。',
@@ -237,6 +260,47 @@ window.siteDataJa = {
       color: SITE_COLORS.koke,
       slug: 're-lab',
       site: '/re-lab/',
+      photos: ['assets/bg-04-ropeway.jpg', 'assets/bg-06-hakkaisan.jpg'],
+      blocks: [{
+        type: 'tiers',
+        title: '三つのクラス',
+        coverGroups: ['グロース', 'スタンダード', 'プライム', 'Growth', 'Standard', 'Prime'],
+        lead: '無料のグロースから始め、審査を経てスタンダードへ。そして招待によってプライムへ。',
+        items: [{
+          name: 'GROWTH',
+          jp: 'グロース',
+          cond: '無料',
+          body: 'My Vision Lab と連携した無料のコミュニティ。まずはここから始められます。'
+        }, {
+          name: 'STANDARD',
+          jp: 'スタンダード',
+          cond: '有料・審査制',
+          body: 'インプットの層。基礎知識、時事研究、企業研究、社長との1on1、そしてコーチング。'
+        }, {
+          name: 'PRIME',
+          jp: 'プライム',
+          cond: '有料・招待制',
+          body: 'アウトプットの層。地方創生・ビジネス・就職の三つのルートで、形にするところまで伴走します。'
+        }]
+      }, {
+        type: 'price',
+        title: '料金',
+        lead: 'スタンダード・プライム在籍中の月額です。長く続けるほど、月々の負担は軽くなります。',
+        items: [{
+          term: '6ヶ月',
+          monthly: '20,000',
+          total: '120,000'
+        }, {
+          term: '1年',
+          monthly: '15,000',
+          total: '180,000'
+        }, {
+          term: '2年',
+          monthly: '10,000',
+          total: '240,000'
+        }],
+        note: '代表との1on1コーチングは回数無制限です。代表の時間が有限であるため、スタンダードは審査制、プライムは招待制としています。支払い方法と退会については、お申し込み時にご説明します。'
+      }],
       // 事業の主旨と活動目的（木寺の原文をそのまま）
       mission: {
         lead: 'キャリア設計の伴走と自己分析の支援を実施。',
@@ -269,6 +333,8 @@ window.siteDataJa = {
       color: SITE_COLORS.akane,
       slug: 'regional',
       site: '/regional/',
+      // 背景に流す写真。本体サイトと同じ仕組みで、事業ごとに差し替える
+      photos: ['assets/bg-01-taki-fuchi.jpg', 'assets/bg-05-kawara-taki.jpg'],
       // 事業の主旨と活動目的（木寺の原文をそのまま）
       mission: {
         lead: 'まだあまり認知されていない伝統工芸を世へ。',
@@ -287,6 +353,8 @@ window.siteDataJa = {
       color: '#8a6d3b',
       slug: 're-com',
       site: '/re-com/',
+      // 背景に流す写真。本体サイトと同じ仕組みで、事業ごとに差し替える
+      photos: ['assets/bg-02-dam-lake.jpg', 'assets/bg-03-emerald-fuchi.jpg'],
       // 事業の主旨と活動目的（木寺の原文をそのまま）
       mission: {
         lead: '都市部と地方のデジタルデバイドを是正します。',
@@ -305,6 +373,82 @@ window.siteDataJa = {
       color: SITE_COLORS.taisha,
       slug: 're-nova',
       site: '/re-nova/',
+      photos: ['assets/bg-06-hakkaisan.jpg', 'assets/bg-07-yuzawa.jpg'],
+      blocks: [{
+        type: 'map',
+        title: '拠点と、いま',
+        lead: '空き家の再生を起点に、いくつかの地域に腰を据えています。',
+        // 略図に添える地名。位置は図（1000×1000）の中の割合
+        labels: [{
+          text: '南魚沼・湯沢',
+          x: 0.330,
+          y: 0.604,
+          anchor: 'end',
+          lx: 0.396,
+          ly: 0.578
+        }, {
+          text: '仙台・蔵王',
+          x: 0.731,
+          y: 0.416,
+          lx: 0.640,
+          ly: 0.421
+        }, {
+          text: '東京',
+          x: 0.605,
+          y: 0.821,
+          lx: 0.530,
+          ly: 0.770
+        }],
+        points: [{
+          name: '六日町',
+          pref: '新潟県南魚沼市',
+          kind: 'akiya',
+          state: '改修中',
+          mx: 0.4201,
+          my: 0.5737,
+          body: '駅前の空き家テナントを改修し、利活用します。2027年4月、ここで六日町松下村塾を開塾します。'
+        }, {
+          name: '浦佐',
+          pref: '新潟県南魚沼市',
+          kind: 'akiya',
+          state: '稼働中',
+          mx: 0.4263,
+          my: 0.5599,
+          body: '空き家の改修によりシェアオフィス化された HOTEIYA に事務所を登記。ここを拠点に、浦佐エリアを動かしています。'
+        }, {
+          name: '湯沢町',
+          pref: '新潟県南魚沼郡',
+          kind: 'area',
+          state: '活動中',
+          mx: 0.4133,
+          my: 0.5921,
+          body: '地元企業と協力し、都内大学生のゼミ合宿・フィールドワークを受け入れています。地元イベントの開催支援も実施。'
+        }, {
+          name: '蔵王町',
+          pref: '宮城県刈田郡',
+          kind: 'area',
+          state: '活動中',
+          mx: 0.6167,
+          my: 0.4301,
+          body: '第2回 地方創生ビジネスコンテストを主催。イベントの後も、地元イベントの開催支援を続けています。'
+        }, {
+          name: '秋保',
+          pref: '宮城県仙台市太白区',
+          kind: 'area',
+          state: '活動中',
+          mx: 0.6234,
+          my: 0.4117,
+          body: '第1回 地方創生ビジネスコンテストを主催。総勢100名以上、県外参加者の関係人口化に成功しました。'
+        }, {
+          name: '東京',
+          pref: '東京都',
+          kind: 'area',
+          state: '都市側の入口',
+          mx: 0.5184,
+          my: 0.7631,
+          body: '毎年12月、日本各地の特産品を持ち寄る地方産品大忘年会を主催。都市から地方への入口をつくります。'
+        }]
+      }],
       // 事業の主旨と活動目的（木寺の原文をそのまま）
       mission: {
         lead: '我々は地方のまちづくりを空き家の再生を通して行います。',

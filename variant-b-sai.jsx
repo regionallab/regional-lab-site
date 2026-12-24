@@ -209,9 +209,10 @@ function SaiBusiness() {
           {window.t('五つの')}<span style={{ color: saiOnPhoto(saiPalette.akane) }}>{window.t('柱')}</span>
         </h2>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 24 }}>
+      {/* 五事業は必ず横一列。1440px の画面幅に五枚が収まるよう、札の余白と字を詰めてある */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 16 }}>
         {items.map((s, i) => (
-          <div key={s.tag} style={{ background: saiPalette.paperDeep, padding: 28, position: 'relative', display: 'flex', flexDirection: 'column' }}>
+          <div key={s.tag} style={{ background: saiPalette.paperDeep, padding: 18, position: 'relative', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
             {s.img ? (
               <div style={{ width: '100%', aspectRatio: '16/10', overflow: 'hidden' }}>
                 <img src={s.img} alt={s.tag} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
@@ -219,20 +220,20 @@ function SaiBusiness() {
             ) : (
               <Placeholder label={s.en} ratio="16/10" color1="#d8c9a3" color2="#c6b181" textColor={saiPalette.ink} />
             )}
-            <div style={{ marginTop: 20, display: 'flex', alignItems: 'baseline', gap: 12 }}>
-              <span style={{ fontFamily: saiFont.jpAlt, fontSize: 28, color: s.accent, letterSpacing: 1 }}>{s.tag}</span>
+            <div style={{ marginTop: 16, display: 'flex', alignItems: 'baseline', gap: 12 }}>
+              <span style={{ fontFamily: saiFont.jpAlt, fontSize: 23, color: s.accent, letterSpacing: 0.5, whiteSpace: 'nowrap' }}>{s.tag}</span>
             </div>
-            <div style={{ fontFamily: saiFont.jpSerif, fontSize: 15, letterSpacing: 3, color: saiPalette.muted, marginTop: 4 }}>{s.jp}</div>
-            <p style={{ fontFamily: saiFont.jpSerif, fontSize: 14, lineHeight: 2, color: saiPalette.ink, marginTop: 16 }}>
+            <div style={{ fontFamily: saiFont.jpSerif, fontSize: 12.5, letterSpacing: 1.5, color: saiPalette.muted, marginTop: 4 }}>{s.jp}</div>
+            <p style={{ fontFamily: saiFont.jpSerif, fontSize: 12.5, lineHeight: 1.95, color: saiPalette.ink, marginTop: 14, marginBottom: 18 }}>
               {Array.isArray(s.body)
                 ? s.body.join(window.saiLang === 'en' ? ' ' : '')
                 : s.body}
             </p>
             <a href={s.site} className="sai-key-link" style={{
-              marginTop: 'auto', padding: '10px 14px',
+              marginTop: 'auto', padding: '9px 12px',
               background: s.accent, color: saiPalette.paper,
               alignSelf: 'flex-start', textDecoration: 'none',
-              fontFamily: saiFont.jpSerif, fontSize: 13, letterSpacing: 3, lineHeight: 1.7,
+              fontFamily: saiFont.jpSerif, fontSize: 12, letterSpacing: 1.5, lineHeight: 1.7, whiteSpace: 'nowrap',
             }}>
               「{s.key}」
             </a>

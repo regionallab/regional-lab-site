@@ -1,6 +1,7 @@
 // 自動生成ファイル — 編集しないでください。編集は unit-site.jsx を直し、bash tools/build.sh を実行。
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 // 事業専用サイト — /re-event/ などで開く、一つの事業だけのページ。
-// 本体サイトと同じ台本（site-data.jsx）を読むので、事業の中身はここに書かない。
+// 本体サイトと同じ台本（site-data.jsx）と同じ背景写真レイヤー（backdrop.jsx）を使う。
 // どの事業かは住所（/re-nova/ の re-nova）で決める。CSP の都合で、
 // ページごとの読み分けに埋め込みスクリプトは使えないため。
 
@@ -25,9 +26,27 @@ function uUnit() {
   return units.find(u => u.slug === slug) || null;
 }
 
-// ホームの札に書いてある紹介文と合言葉。事業サイトの頭でもそれを使う。
+// ホームの札に書いてある合言葉。事業サイトの頭でも使う。
 function uCard(tag) {
   return (window.siteData.business || []).find(b => b.tag === tag) || {};
+}
+
+// 台本の中の写真は 'assets/…' という相対パスで書かれている。
+// この事業サイトは /re-event/ のような階層の下にあるので、頭に / を足して絶対パスにする。
+function uAsset(path) {
+  if (!path) return path;
+  return /^(https?:|\/)/.test(path) ? path : '/' + path;
+}
+
+// 背景に流す写真を、この事業のものに差し替える。
+// Backdrop は window.siteData.backdrop を読むので、描き始める前に入れ替えておく。
+function uApplyPhotos(unit) {
+  if (!unit || !unit.photos || !unit.photos.length) return;
+  [window.siteDataJa, window.siteDataEn].forEach(d => {
+    if (d && d.backdrop) d.backdrop = Object.assign({}, d.backdrop, {
+      photos: unit.photos.map(uAsset)
+    });
+  });
 }
 
 // 画面幅で組み方を変える。本体サイトと同じ 768px で切り替える。
@@ -54,9 +73,20 @@ function uSections(groups) {
   });
   return out;
 }
+
+// 和紙の面。背景写真の上でも本文が読めるよう、文字色の組をここで和紙側に戻す。
+function uPanel(extra) {
+  return Object.assign({
+    ...saiVars(true),
+    color: 'var(--sai-ink)',
+    textShadow: 'none'
+  }, extra || {});
+}
 function UnitBar({
-  color
+  unit,
+  narrow
 }) {
+  const onPhoto = saiBackdropOn();
   return /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'sticky',
@@ -65,9 +95,10 @@ function UnitBar({
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
-      padding: '14px 24px',
-      background: uPal.paper,
-      borderBottom: `1px solid ${uPal.ink}22`
+      padding: narrow ? '10px 16px' : '14px 24px',
+      background: onPhoto ? 'rgba(16, 13, 8, 0.55)' : uPal.paper,
+      borderBottom: `1px solid ${saiLine(uPal.ink, '22')}`,
+      backdropFilter: onPhoto ? 'blur(6px)' : undefined
     }
   }, /*#__PURE__*/React.createElement("a", {
     href: "/",
@@ -81,17 +112,18 @@ function UnitBar({
     src: "/assets/logo-regionallab.png",
     alt: "",
     style: {
-      width: 38,
-      height: 38,
-      borderRadius: 19,
+      width: 34,
+      height: 34,
+      borderRadius: 17,
       objectFit: 'cover',
       display: 'block'
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: uFont.jpSerif,
-      fontSize: 16,
-      color: uPal.ink,
+      fontSize: 15,
+      color: saiOnPhoto(uPal.ink),
+      textShadow: saiShadow(),
       letterSpacing: '0.04em'
     }
   }, "Regional Lab")), /*#__PURE__*/React.createElement("a", {
@@ -100,23 +132,28 @@ function UnitBar({
       fontFamily: uFont.jpSerif,
       fontSize: 12.5,
       letterSpacing: 2,
-      color: color,
+      color: saiOnPhoto(unit.color),
+      textShadow: saiShadow(),
       textDecoration: 'none',
-      border: `1px solid ${color}66`,
+      border: `1px solid ${saiLine(unit.color, '66')}`,
       padding: '8px 14px'
     }
   }, "\u2190 \u4E8B\u696D\u6982\u8981\u3078"));
 }
+
+// 頭。背景写真の上に、事業名と主旨の一文だけを置く。
 function UnitHero({
   unit,
   card,
   narrow
 }) {
+  const onPhoto = saiBackdropOn();
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      background: unit.color,
-      color: uPal.paper,
-      padding: narrow ? '48px 24px 44px' : '96px 56px 84px'
+      background: onPhoto ? 'transparent' : unit.color,
+      color: onPhoto ? undefined : uPal.paper,
+      padding: narrow ? '56px 24px 64px' : '140px 56px 150px',
+      position: 'relative'
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -128,16 +165,20 @@ function UnitHero({
       fontFamily: uFont.mono,
       fontSize: 10.5,
       letterSpacing: 4,
-      opacity: 0.75
+      color: onPhoto ? saiOnPhoto(uPal.muted) : undefined,
+      opacity: onPhoto ? 0.95 : 0.75,
+      textShadow: saiShadow()
     }
   }, "REGIONAL LAB / BUSINESS"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: uFont.jpAlt,
       fontWeight: 400,
       margin: narrow ? '14px 0 0' : '18px 0 0',
-      fontSize: narrow ? 46 : 92,
+      fontSize: narrow ? 46 : 96,
       letterSpacing: '0.03em',
-      lineHeight: 1.1
+      lineHeight: 1.1,
+      color: onPhoto ? saiOnPhoto(unit.color) : undefined,
+      textShadow: saiShadow()
     }
   }, unit.tag), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -145,31 +186,85 @@ function UnitHero({
       fontSize: narrow ? 14 : 18,
       letterSpacing: 5,
       marginTop: 10,
-      opacity: 0.9
+      color: onPhoto ? saiOnPhoto(uPal.ink) : undefined,
+      opacity: onPhoto ? 1 : 0.9,
+      textShadow: saiShadow()
     }
   }, unit.jp), card.key && /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'inline-block',
       marginTop: narrow ? 22 : 30,
-      border: `1px solid ${uPal.paper}99`,
+      border: `1px solid ${onPhoto ? saiLine(uPal.ink, '99') : uPal.paper + '99'}`,
       padding: narrow ? '8px 14px' : '10px 18px',
       fontFamily: uFont.jpSerif,
       fontSize: narrow ? 13 : 15,
-      letterSpacing: 3
+      letterSpacing: 3,
+      color: onPhoto ? saiOnPhoto(uPal.ink) : undefined,
+      textShadow: saiShadow(),
+      background: onPhoto ? 'rgba(16, 13, 8, 0.35)' : undefined
     }
   }, "\u300C", card.key, "\u300D"), unit.mission && unit.mission.lead && /*#__PURE__*/React.createElement("p", {
     style: {
       margin: narrow ? '24px 0 0' : '34px 0 0',
-      maxWidth: 760,
+      maxWidth: 820,
       fontFamily: uFont.jpAlt,
-      fontSize: narrow ? 20 : 30,
+      fontSize: narrow ? 21 : 34,
       lineHeight: 1.75,
-      letterSpacing: '0.04em'
+      letterSpacing: '0.04em',
+      color: onPhoto ? saiOnPhoto(uPal.ink) : undefined,
+      textShadow: saiShadow()
     }
   }, unit.mission.lead)));
 }
 
-// 活動の目的と思い。事業の中身を見る前に、何のためにやっているかを置く
+// 帯の見出し。和紙の面の中で使う。
+function UnitHead({
+  en,
+  title,
+  lead,
+  color,
+  narrow
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: narrow ? 22 : 32
+    }
+  }, en && /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.mono,
+      fontSize: 10,
+      letterSpacing: 4,
+      color: uPal.muted
+    }
+  }, en), /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontWeight: 400,
+      margin: '10px 0 0',
+      fontSize: narrow ? 24 : 34,
+      color: uPal.ink,
+      letterSpacing: '0.06em'
+    }
+  }, title), lead && /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: '12px 0 0',
+      maxWidth: 760,
+      fontFamily: uFont.jpSerif,
+      fontSize: narrow ? 13.5 : 14.5,
+      lineHeight: 2,
+      color: uPal.muted
+    }
+  }, lead), /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 46,
+      height: 2,
+      background: color,
+      marginTop: narrow ? 16 : 22
+    }
+  }));
+}
+
+// 活動の目的と思い。事業の中身を見る前に、何のためにやっているかを置く。
 function UnitMission({
   unit,
   narrow
@@ -177,10 +272,10 @@ function UnitMission({
   const m = unit.mission;
   if (!m || !m.body || !m.body.length) return null;
   return /*#__PURE__*/React.createElement("div", {
-    style: {
+    style: uPanel({
       background: uPal.paper,
       padding: narrow ? '40px 24px 44px' : '84px 56px 88px'
-    }
+    })
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       maxWidth: 1040,
@@ -210,6 +305,684 @@ function UnitMission({
       color: uPal.ink
     }
   }, line)))));
+}
+
+// 二つの入口（Re.Event）。どちらの用で来たのかを、最初に選んでもらう。
+function UnitChoice({
+  block,
+  unit,
+  narrow
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: uPanel({
+      background: uPal.paperDeep,
+      padding: narrow ? '40px 24px 44px' : '84px 56px 88px'
+    })
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 1040,
+      margin: '0 auto'
+    }
+  }, /*#__PURE__*/React.createElement(UnitHead, {
+    en: "TWO WAYS IN",
+    title: block.title,
+    lead: block.lead,
+    color: unit.color,
+    narrow: narrow
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: narrow ? '1fr' : 'repeat(2, minmax(0, 1fr))',
+      gap: narrow ? 14 : 22
+    }
+  }, block.items.map(it => {
+    const g = (unit.groups || []).find(x => x.name === it.tag);
+    return /*#__PURE__*/React.createElement("div", {
+      key: it.tag,
+      style: {
+        background: uPal.paper,
+        borderTop: `3px solid ${unit.color}`,
+        padding: narrow ? '20px 18px 22px' : '30px 28px 32px'
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontFamily: uFont.jpSerif,
+        fontSize: 11,
+        letterSpacing: 2,
+        color: unit.color
+      }
+    }, it.to), /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontFamily: uFont.jpAlt,
+        fontSize: narrow ? 28 : 36,
+        color: uPal.ink,
+        letterSpacing: '0.03em',
+        marginTop: 8
+      }
+    }, it.tag), /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontFamily: uFont.jpSerif,
+        fontSize: 12.5,
+        letterSpacing: 3,
+        color: uPal.muted,
+        marginTop: 4
+      }
+    }, it.jp), /*#__PURE__*/React.createElement("p", {
+      style: {
+        margin: '16px 0 0',
+        fontFamily: uFont.jpSerif,
+        fontSize: narrow ? 13.5 : 14,
+        lineHeight: 2,
+        color: uPal.ink
+      }
+    }, it.body), g && /*#__PURE__*/React.createElement("ul", {
+      style: {
+        listStyle: 'none',
+        margin: '18px 0 0',
+        padding: 0
+      }
+    }, g.items.map((x, i) => /*#__PURE__*/React.createElement("li", {
+      key: x,
+      style: {
+        fontFamily: uFont.jpSerif,
+        fontSize: 13,
+        lineHeight: 1.8,
+        color: uPal.ink,
+        padding: '8px 0',
+        borderTop: i === 0 ? `1px solid ${uPal.ink}1f` : `1px solid ${uPal.ink}14`,
+        display: 'flex',
+        gap: 10
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: unit.color
+      }
+    }, "\u2014"), x))));
+  }))));
+}
+
+// 三つのクラス（Re.Lab）。右へ行くほど上がる階段で見せる。
+function UnitTiers({
+  block,
+  unit,
+  narrow
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: uPanel({
+      background: uPal.paperDeep,
+      padding: narrow ? '40px 24px 44px' : '84px 56px 88px'
+    })
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 1040,
+      margin: '0 auto'
+    }
+  }, /*#__PURE__*/React.createElement(UnitHead, {
+    en: "CLASSES",
+    title: block.title,
+    lead: block.lead,
+    color: unit.color,
+    narrow: narrow
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: narrow ? '1fr' : 'repeat(3, minmax(0, 1fr))',
+      gap: narrow ? 14 : 18,
+      alignItems: 'start'
+    }
+  }, block.items.map((it, i) => {
+    // 台本のグループ名は日本語（グロース）と英語（Growth）の両方があるので、どちらでも拾う
+    const g = (unit.groups || []).find(x => x.name.toLowerCase() === it.name.toLowerCase() || x.name === it.jp);
+    const top = narrow ? 0 : (2 - i) * 26;
+    const strong = i === 2;
+    return /*#__PURE__*/React.createElement("div", {
+      key: it.name,
+      style: {
+        marginTop: top,
+        background: strong ? unit.color : uPal.paper,
+        color: strong ? uPal.paper : uPal.ink,
+        border: `1px solid ${strong ? unit.color : uPal.ink + '22'}`,
+        padding: narrow ? '20px 18px 22px' : '26px 24px 28px'
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontFamily: uFont.mono,
+        fontSize: 10,
+        letterSpacing: 3,
+        opacity: 0.8
+      }
+    }, it.name), /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontFamily: uFont.jpAlt,
+        fontSize: narrow ? 22 : 26,
+        letterSpacing: '0.04em',
+        marginTop: 6
+      }
+    }, it.jp), /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: 'inline-block',
+        marginTop: 10,
+        padding: '4px 10px',
+        border: `1px solid ${strong ? 'rgba(241,234,216,0.6)' : unit.color + '66'}`,
+        color: strong ? uPal.paper : unit.color,
+        fontFamily: uFont.jpSerif,
+        fontSize: 11,
+        letterSpacing: 2
+      }
+    }, it.cond), /*#__PURE__*/React.createElement("p", {
+      style: {
+        margin: '14px 0 0',
+        fontFamily: uFont.jpSerif,
+        fontSize: 13,
+        lineHeight: 1.95,
+        opacity: strong ? 0.95 : 1
+      }
+    }, it.body), g && /*#__PURE__*/React.createElement("ul", {
+      style: {
+        listStyle: 'none',
+        margin: '16px 0 0',
+        padding: 0
+      }
+    }, g.items.map(x => /*#__PURE__*/React.createElement("li", {
+      key: x,
+      style: {
+        fontFamily: uFont.jpSerif,
+        fontSize: 12.5,
+        lineHeight: 1.75,
+        padding: '7px 0',
+        borderTop: `1px solid ${strong ? 'rgba(241,234,216,0.28)' : uPal.ink + '14'}`,
+        opacity: strong ? 0.95 : 1
+      }
+    }, x))));
+  }))));
+}
+
+// 料金（Re.Lab）
+function UnitPrice({
+  block,
+  unit,
+  narrow
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: uPanel({
+      background: uPal.paper,
+      padding: narrow ? '40px 24px 44px' : '84px 56px 88px'
+    })
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 1040,
+      margin: '0 auto'
+    }
+  }, /*#__PURE__*/React.createElement(UnitHead, {
+    en: "PRICE",
+    title: block.title,
+    lead: block.lead,
+    color: unit.color,
+    narrow: narrow
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: narrow ? '1fr' : 'repeat(3, minmax(0, 1fr))',
+      gap: narrow ? 12 : 18
+    }
+  }, block.items.map(it => /*#__PURE__*/React.createElement("div", {
+    key: it.term,
+    style: {
+      border: `1px solid ${uPal.ink}22`,
+      padding: narrow ? '18px 18px 20px' : '26px 24px 28px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontSize: 13,
+      letterSpacing: 3,
+      color: uPal.muted
+    }
+  }, it.term), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'baseline',
+      gap: 6,
+      marginTop: 10
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: uFont.enSerif,
+      fontSize: narrow ? 36 : 46,
+      color: unit.color,
+      lineHeight: 1
+    }
+  }, "\xA5", it.monthly), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontSize: 12,
+      color: uPal.muted
+    }
+  }, "\uFF0F\u6708")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 10,
+      fontFamily: uFont.jpSerif,
+      fontSize: 12,
+      color: uPal.muted
+    }
+  }, "\u7DCF\u984D \xA5", it.total)))), block.note && /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: narrow ? '20px 0 0' : '28px 0 0',
+      maxWidth: 820,
+      fontFamily: uFont.jpSerif,
+      fontSize: 12.5,
+      lineHeight: 2,
+      color: uPal.muted
+    }
+  }, block.note)));
+}
+
+// これまでのイベント（Re.Event）。本体サイトと同じ events の記録を使う。
+function UnitGallery({
+  block,
+  unit,
+  narrow
+}) {
+  // 本体サイトの「歩み」と同じ記録を使う
+  const rows = window.siteData.timeline || [];
+  if (!rows.length) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    style: uPanel({
+      background: uPal.paper,
+      padding: narrow ? '40px 24px 44px' : '84px 56px 88px'
+    })
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 1040,
+      margin: '0 auto'
+    }
+  }, /*#__PURE__*/React.createElement(UnitHead, {
+    en: "TRACK RECORD",
+    title: block.title,
+    lead: block.lead,
+    color: unit.color,
+    narrow: narrow
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(4, minmax(0, 1fr))',
+      gap: narrow ? 10 : 16
+    }
+  }, rows.map(r => /*#__PURE__*/React.createElement("div", {
+    key: r[0] + r[1],
+    style: {
+      background: uPal.paperDeep,
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: '100%',
+      aspectRatio: '3/4',
+      overflow: 'hidden',
+      background: uPal.ink + '0d'
+    }
+  }, /*#__PURE__*/React.createElement("img", {
+    src: uAsset(r[3]),
+    alt: r[1],
+    loading: "lazy",
+    style: {
+      width: '100%',
+      height: '100%',
+      objectFit: 'contain',
+      display: 'block'
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: narrow ? '10px 10px 12px' : '12px 14px 14px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.mono,
+      fontSize: 10,
+      letterSpacing: 2,
+      color: unit.color
+    }
+  }, r[0]), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontSize: narrow ? 12.5 : 13.5,
+      lineHeight: 1.6,
+      color: uPal.ink,
+      marginTop: 5
+    }
+  }, r[1]), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontSize: 11,
+      color: uPal.muted,
+      marginTop: 4
+    }
+  }, r[2])))))));
+}
+
+// 日本列島の略図。海岸線の正確さではなく、どこに居るかが分かることを目的にしている。
+// 点の位置は実際の緯度経度（経度128〜146度、緯度45.5〜30.5度）を当てはめている。
+function UnitJapan({
+  points,
+  labels,
+  color,
+  size,
+  paper
+}) {
+  const s = size || 460;
+  const ink = 'currentColor';
+  const jp = window.SAI_JAPAN;
+  if (!jp) return null;
+  const fr = jp.frame || [60, 60, 940, 940];
+  const lb = jp.locatorBox || [90, 90, 230, 230];
+  const lr = jp.locatorRect;
+  const grid = jp.grid || {
+    x: [],
+    y: []
+  };
+  // 海岸線は細い輪郭で見せる。地を濃く塗らないのは、拠点の印を主役にするため。
+  const land = {
+    fill: ink,
+    fillOpacity: 0.06,
+    stroke: ink,
+    strokeOpacity: 0.5,
+    strokeWidth: 1.1,
+    strokeLinejoin: 'round'
+  };
+  return /*#__PURE__*/React.createElement("svg", {
+    viewBox: "0 0 1000 1000",
+    width: s,
+    height: s,
+    role: "img",
+    "aria-label": "\u62E0\u70B9\u306E\u4F4D\u7F6E\u56F3\uFF08\u6771\u65E5\u672C\uFF09",
+    style: {
+      display: 'block',
+      maxWidth: '100%'
+    }
+  }, /*#__PURE__*/React.createElement("defs", null, /*#__PURE__*/React.createElement("clipPath", {
+    id: "sai-japan-frame"
+  }, /*#__PURE__*/React.createElement("rect", {
+    x: fr[0],
+    y: fr[1],
+    width: fr[2] - fr[0],
+    height: fr[3] - fr[1]
+  }))), /*#__PURE__*/React.createElement("g", {
+    clipPath: "url(#sai-japan-frame)"
+  }, /*#__PURE__*/React.createElement("g", {
+    stroke: ink,
+    fill: "none",
+    strokeOpacity: "0.055",
+    strokeWidth: "1"
+  }, grid.x.map(x => /*#__PURE__*/React.createElement("line", {
+    key: 'gx' + x,
+    x1: x,
+    y1: fr[1],
+    x2: x,
+    y2: fr[3]
+  })), grid.y.map(y => /*#__PURE__*/React.createElement("line", {
+    key: 'gy' + y,
+    x1: fr[0],
+    y1: y,
+    x2: fr[2],
+    y2: y
+  }))), /*#__PURE__*/React.createElement("path", _extends({
+    d: jp.east
+  }, land))), /*#__PURE__*/React.createElement("g", {
+    stroke: ink,
+    fill: "none"
+  }, /*#__PURE__*/React.createElement("rect", {
+    x: fr[0],
+    y: fr[1],
+    width: fr[2] - fr[0],
+    height: fr[3] - fr[1],
+    strokeOpacity: "0.16",
+    strokeWidth: "1"
+  }), /*#__PURE__*/React.createElement("g", {
+    strokeOpacity: "0.3",
+    strokeWidth: "1.4"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: `M${fr[0]} ${fr[1] + 36} V${fr[1]} H${fr[0] + 36}`
+  }), /*#__PURE__*/React.createElement("path", {
+    d: `M${fr[2] - 36} ${fr[1]} H${fr[2]} V${fr[1] + 36}`
+  }), /*#__PURE__*/React.createElement("path", {
+    d: `M${fr[2]} ${fr[3] - 36} V${fr[3]} H${fr[2] - 36}`
+  }), /*#__PURE__*/React.createElement("path", {
+    d: `M${fr[0] + 36} ${fr[3]} H${fr[0]} V${fr[3] - 36}`
+  }))), jp.locator && /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("rect", {
+    x: lb[0] - 14,
+    y: lb[1] - 14,
+    width: lb[2] - lb[0] + 28,
+    height: lb[3] - lb[1] + 28,
+    fill: paper || 'none',
+    fillOpacity: paper ? 0.92 : 0,
+    stroke: ink,
+    strokeOpacity: "0.18",
+    strokeWidth: "1"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: jp.locator,
+    fill: ink,
+    fillOpacity: "0.1",
+    stroke: ink,
+    strokeOpacity: "0.32",
+    strokeWidth: "0.8"
+  }), lr && /*#__PURE__*/React.createElement("rect", {
+    x: lr[0],
+    y: lr[1],
+    width: lr[2],
+    height: lr[3],
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2",
+    opacity: "0.85"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: lb[0] - 14,
+    y: lb[3] + 32,
+    fill: ink,
+    opacity: "0.4",
+    style: {
+      fontFamily: '"Zen Old Mincho", serif',
+      fontSize: 17,
+      letterSpacing: 2
+    }
+  }, "\u62E1\u5927\u3057\u3066\u3044\u308B\u7BC4\u56F2")), (labels || []).map(l => l.lx == null ? null : /*#__PURE__*/React.createElement("line", {
+    key: 'l-' + l.text,
+    x1: l.lx * 1000,
+    y1: l.ly * 1000,
+    x2: l.x * 1000,
+    y2: l.y * 1000 - 8,
+    stroke: ink,
+    strokeOpacity: "0.3",
+    strokeWidth: "1"
+  })), (labels || []).map(l => /*#__PURE__*/React.createElement("text", {
+    key: l.text,
+    x: l.x * 1000,
+    y: l.y * 1000,
+    textAnchor: l.anchor || 'start',
+    fill: ink,
+    opacity: "0.72",
+    style: {
+      fontFamily: '"Zen Old Mincho", serif',
+      fontSize: 24,
+      letterSpacing: 4
+    }
+  }, l.text)), points.map(p => {
+    const cx = p.mx * 1000;
+    const cy = p.my * 1000;
+    const akiya = p.kind === 'akiya';
+    return /*#__PURE__*/React.createElement("g", {
+      key: p.name
+    }, akiya && /*#__PURE__*/React.createElement("circle", {
+      cx: cx,
+      cy: cy,
+      r: "17",
+      fill: "none",
+      stroke: color,
+      strokeWidth: "1.3",
+      opacity: "0.6"
+    }), /*#__PURE__*/React.createElement("circle", {
+      cx: cx,
+      cy: cy,
+      r: akiya ? 6.5 : 5,
+      fill: akiya ? color : ink,
+      opacity: akiya ? 1 : 0.65
+    }));
+  }));
+}
+
+// 拠点と、いま（Re.Nova）
+function UnitMap({
+  block,
+  unit,
+  narrow
+}) {
+  const akiya = block.points.filter(p => p.kind === 'akiya');
+  const area = block.points.filter(p => p.kind !== 'akiya');
+  const Row = ({
+    p
+  }) => /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: narrow ? '1fr' : '150px 1fr',
+      gap: narrow ? 6 : 20,
+      padding: narrow ? '14px 0' : '18px 0',
+      borderTop: `1px solid ${uPal.ink}1f`
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpAlt,
+      fontSize: narrow ? 18 : 20,
+      color: uPal.ink,
+      letterSpacing: '0.04em'
+    }
+  }, p.name), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontSize: 11,
+      color: uPal.muted,
+      marginTop: 3
+    }
+  }, p.pref)), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'inline-block',
+      padding: '3px 9px',
+      marginBottom: 8,
+      background: p.kind === 'akiya' ? unit.color : 'transparent',
+      color: p.kind === 'akiya' ? uPal.paper : unit.color,
+      border: `1px solid ${unit.color}${p.kind === 'akiya' ? '' : '66'}`,
+      fontFamily: uFont.jpSerif,
+      fontSize: 10.5,
+      letterSpacing: 2
+    }
+  }, p.state), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: 0,
+      fontFamily: uFont.jpSerif,
+      fontSize: narrow ? 13 : 13.5,
+      lineHeight: 1.95,
+      color: uPal.ink
+    }
+  }, p.body)));
+  return /*#__PURE__*/React.createElement("div", {
+    style: uPanel({
+      background: uPal.paperDeep,
+      padding: narrow ? '40px 24px 44px' : '84px 56px 88px'
+    })
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 1040,
+      margin: '0 auto'
+    }
+  }, /*#__PURE__*/React.createElement(UnitHead, {
+    en: "WHERE WE ARE",
+    title: block.title,
+    lead: block.lead,
+    color: unit.color,
+    narrow: narrow
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: narrow ? '1fr' : '420px 1fr',
+      gap: narrow ? 20 : 44,
+      alignItems: 'start'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: uPal.ink
+    }
+  }, /*#__PURE__*/React.createElement(UnitJapan, {
+    points: block.points,
+    labels: block.labels,
+    color: unit.color,
+    paper: uPal.paper,
+    size: narrow ? 320 : 440
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 18,
+      marginTop: 10,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      fontFamily: uFont.jpSerif,
+      fontSize: 11,
+      letterSpacing: 1.5,
+      color: uPal.muted
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 7,
+      height: 7,
+      borderRadius: 4,
+      background: unit.color,
+      display: 'inline-block',
+      boxShadow: `0 0 0 4px ${unit.color}33`
+    }
+  }), "\u7A7A\u304D\u5BB6\u306E\u6848\u4EF6"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      fontFamily: uFont.jpSerif,
+      fontSize: 11,
+      letterSpacing: 1.5,
+      color: uPal.muted
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 5,
+      height: 5,
+      borderRadius: 3,
+      background: uPal.ink,
+      opacity: 0.6,
+      display: 'inline-block'
+    }
+  }), "\u6D3B\u52D5\u3057\u3066\u3044\u308B\u5730\u57DF"))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontSize: 12,
+      letterSpacing: 3,
+      color: unit.color,
+      marginBottom: 6
+    }
+  }, "\u7A7A\u304D\u5BB6\u306E\u6848\u4EF6"), akiya.map(p => /*#__PURE__*/React.createElement(Row, {
+    key: p.name,
+    p: p
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontSize: 12,
+      letterSpacing: 3,
+      color: uPal.muted,
+      margin: '26px 0 6px'
+    }
+  }, "\u6D3B\u52D5\u3057\u3066\u3044\u308B\u5730\u57DF"), area.map(p => /*#__PURE__*/React.createElement(Row, {
+    key: p.name,
+    p: p
+  }))))));
 }
 function UnitGroupCard({
   group,
@@ -269,14 +1042,19 @@ function UnitBody({
   unit,
   narrow
 }) {
-  const sections = uSections(unit.groups);
+  // 上の帯で見せたグループは、ここでは繰り返さない
+  const covered = [];
+  (unit.blocks || []).forEach(b => (b.coverGroups || []).forEach(n => covered.push(n.toLowerCase())));
+  const groups = (unit.groups || []).filter(g => covered.indexOf(g.name.toLowerCase()) === -1);
+  if (!groups.length) return null;
+  const sections = uSections(groups);
   const cols = Math.min(Math.max.apply(null, sections.map(sec => sec.groups.length)), 3);
   let n = 0;
   return /*#__PURE__*/React.createElement("div", {
-    style: {
+    style: uPanel({
       background: uPal.paperDeep,
       padding: narrow ? '36px 24px 44px' : '72px 56px 88px'
-    }
+    })
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       maxWidth: 1040,
@@ -307,7 +1085,7 @@ function UnitBody({
       letterSpacing: 3,
       color: uPal.muted
     }
-  }, unit.groups.length, " \u9818\u57DF")), sections.map(sec => /*#__PURE__*/React.createElement("div", {
+  }, groups.length, " \u9818\u57DF")), sections.map(sec => /*#__PURE__*/React.createElement("div", {
     key: sec.branch || 'main'
   }, sec.branch && !(sec.groups.length === 1 && sec.groups[0].name === sec.branch) && /*#__PURE__*/React.createElement("div", {
     style: {
@@ -346,10 +1124,10 @@ function UnitFoot({
 }) {
   const others = (window.siteData.businessTree.units || []).filter(u => u.slug !== unit.slug);
   return /*#__PURE__*/React.createElement("div", {
-    style: {
+    style: uPanel({
       background: uPal.paper,
       padding: narrow ? '40px 24px 56px' : '72px 56px 96px'
-    }
+    })
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       maxWidth: 1040,
@@ -425,6 +1203,38 @@ function UnitFoot({
     }
   }, u.jp)))))));
 }
+function UnitBlock({
+  block,
+  unit,
+  narrow
+}) {
+  if (block.type === 'choice') return /*#__PURE__*/React.createElement(UnitChoice, {
+    block: block,
+    unit: unit,
+    narrow: narrow
+  });
+  if (block.type === 'tiers') return /*#__PURE__*/React.createElement(UnitTiers, {
+    block: block,
+    unit: unit,
+    narrow: narrow
+  });
+  if (block.type === 'price') return /*#__PURE__*/React.createElement(UnitPrice, {
+    block: block,
+    unit: unit,
+    narrow: narrow
+  });
+  if (block.type === 'gallery') return /*#__PURE__*/React.createElement(UnitGallery, {
+    block: block,
+    unit: unit,
+    narrow: narrow
+  });
+  if (block.type === 'map') return /*#__PURE__*/React.createElement(UnitMap, {
+    block: block,
+    unit: unit,
+    narrow: narrow
+  });
+  return null;
+}
 function UnitSite() {
   const unit = uUnit();
   const narrow = uNarrow();
@@ -445,13 +1255,23 @@ function UnitSite() {
     }, "Regional Lab \u3078\u623B\u308B"));
   }
   const card = uCard(unit.tag);
+  const onPhoto = saiBackdropOn();
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      background: uPal.paper,
-      minHeight: '100vh'
+      background: onPhoto ? 'transparent' : uPal.paper,
+      minHeight: '100vh',
+      position: 'relative'
+    }
+  }, /*#__PURE__*/React.createElement(Backdrop, null), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative',
+      zIndex: 1,
+      ...saiVars(false),
+      color: 'var(--sai-ink)'
     }
   }, /*#__PURE__*/React.createElement(UnitBar, {
-    color: unit.color
+    unit: unit,
+    narrow: narrow
   }), /*#__PURE__*/React.createElement(UnitHero, {
     unit: unit,
     card: card,
@@ -459,12 +1279,18 @@ function UnitSite() {
   }), /*#__PURE__*/React.createElement(UnitMission, {
     unit: unit,
     narrow: narrow
-  }), /*#__PURE__*/React.createElement(UnitBody, {
+  }), (unit.blocks || []).map((b, i) => /*#__PURE__*/React.createElement(UnitBlock, {
+    key: b.type + i,
+    block: b,
+    unit: unit,
+    narrow: narrow
+  })), /*#__PURE__*/React.createElement(UnitBody, {
     unit: unit,
     narrow: narrow
   }), /*#__PURE__*/React.createElement(UnitFoot, {
     unit: unit,
     narrow: narrow
-  }));
+  })));
 }
+uApplyPhotos(uUnit());
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(UnitSite));
