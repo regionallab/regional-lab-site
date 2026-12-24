@@ -111,13 +111,10 @@ function UnitHero({ unit, card, narrow }) {
       position: 'relative',
     }}>
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
-        <div style={{
-          fontFamily: uFont.mono, fontSize: 10.5, letterSpacing: 4,
-          color: onPhoto ? saiOnPhoto(uPal.muted) : undefined, opacity: onPhoto ? 0.95 : 0.75, textShadow: saiShadow(),
-        }}>REGIONAL LAB / BUSINESS</div>
         <h1 style={{
-          fontFamily: uFont.jpAlt, fontWeight: 400, margin: narrow ? '14px 0 0' : '18px 0 0',
+          fontFamily: uFont.jpAlt, fontWeight: 400, margin: 0,
           fontSize: narrow ? 46 : 96, letterSpacing: '0.03em', lineHeight: 1.1,
+          marginTop: 0,
           color: onPhoto ? saiOnPhoto(unit.color) : undefined, textShadow: saiShadow(),
         }}>{unit.tag}</h1>
         <div style={{
@@ -147,12 +144,11 @@ function UnitHero({ unit, card, narrow }) {
 }
 
 // 帯の見出し。和紙の面の中で使う。
-function UnitHead({ en, title, lead, color, narrow }) {
+function UnitHead({ title, lead, color, narrow }) {
   return (
     <div style={{ marginBottom: narrow ? 22 : 32 }}>
-      {en && <div style={{ fontFamily: uFont.mono, fontSize: 10, letterSpacing: 4, color: uPal.muted }}>{en}</div>}
       <h2 style={{
-        fontFamily: uFont.jpSerif, fontWeight: 400, margin: '10px 0 0',
+        fontFamily: uFont.jpSerif, fontWeight: 400, margin: 0,
         fontSize: narrow ? 24 : 34, color: uPal.ink, letterSpacing: '0.06em',
       }}>{title}</h2>
       {lead && (
@@ -161,7 +157,7 @@ function UnitHead({ en, title, lead, color, narrow }) {
           fontFamily: uFont.jpSerif, fontSize: narrow ? 13.5 : 14.5, lineHeight: 2, color: uPal.muted,
         }}>{lead}</p>
       )}
-      <div style={{ width: 46, height: 2, background: color, marginTop: narrow ? 16 : 22 }} />
+      <div style={{ width: 38, height: 1, background: color, marginTop: narrow ? 16 : 22, opacity: 0.8 }} />
     </div>
   );
 }
@@ -173,7 +169,7 @@ function UnitMission({ unit, narrow }) {
   return (
     <div style={uPanel({ background: uPal.paper, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
-        <div style={{ fontFamily: uFont.mono, fontSize: 10, letterSpacing: 4, color: uPal.muted }}>MISSION</div>
+        <div style={{ fontFamily: uFont.jpSerif, fontSize: 12.5, letterSpacing: 4, color: uPal.muted }}>この事業について</div>
         <div style={{
           marginTop: narrow ? 18 : 26, borderLeft: `3px solid ${unit.color}`,
           paddingLeft: narrow ? 18 : 30, maxWidth: 820,
@@ -196,7 +192,7 @@ function UnitChoice({ block, unit, narrow }) {
   return (
     <div style={uPanel({ background: uPal.paperDeep, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
-        <UnitHead en="TWO WAYS IN" title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
+        <UnitHead title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
         <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : 'repeat(2, minmax(0, 1fr))', gap: narrow ? 16 : 26 }}>
           {block.items.map((it, n) => {
             // list を持つものはそれを、なければ同名の中身一覧を出す
@@ -208,43 +204,30 @@ function UnitChoice({ block, unit, narrow }) {
                 position: 'relative', display: 'flex', flexDirection: 'column',
               }}>
                 {/* 通し番号と、事業色の帯 */}
-                <span style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: 3, background: unit.color }} />
-                <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
-                  <div style={{ fontFamily: uFont.jpSerif, fontSize: 11, letterSpacing: 2, color: unit.color }}>{it.to}</div>
-                  <div style={{ fontFamily: uFont.mono, fontSize: 10.5, letterSpacing: 3, color: uPal.muted }}>{'0' + (n + 1)}</div>
-                </div>
+                <span style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: 1, background: unit.color, opacity: 0.75 }} />
+                <div style={{ fontFamily: uFont.jpSerif, fontSize: 11.5, letterSpacing: 2, color: unit.color }}>{it.to}</div>
                 <div style={{ fontFamily: uFont.jpAlt, fontSize: narrow ? 30 : 40, color: uPal.ink, letterSpacing: '0.03em', marginTop: 10, lineHeight: 1.15 }}>{it.tag}</div>
                 <div style={{ fontFamily: uFont.jpSerif, fontSize: 12.5, letterSpacing: 3, color: uPal.muted, marginTop: 6 }}>{it.jp}</div>
                 {it.meta && (
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 14 }}>
-                    {it.meta.map((m) => (
-                      <span key={m} style={{
-                        padding: '4px 10px', border: `1px solid ${unit.color}59`, color: unit.color,
-                        fontFamily: uFont.jpSerif, fontSize: 10.5, letterSpacing: 1.5,
-                      }}>{m}</span>
-                    ))}
-                  </div>
+                  <div style={{
+                    marginTop: 14, paddingTop: 12, borderTop: `1px solid ${uPal.ink}1f`,
+                    fontFamily: uFont.jpSerif, fontSize: 12, letterSpacing: 1.5, color: uPal.muted,
+                  }}>{it.meta.join('　／　')}</div>
                 )}
                 <p style={{ margin: '16px 0 0', fontFamily: uFont.jpSerif, fontSize: narrow ? 13.5 : 14, lineHeight: 2, color: uPal.ink }}>{it.body}</p>
                 {it.listTitle && (
                   <div style={{
-                    display: 'flex', alignItems: 'center', gap: 12, margin: '26px 0 2px',
-                    fontFamily: uFont.jpSerif, fontSize: 11.5, letterSpacing: 3, color: unit.color,
-                  }}>
-                    {it.listTitle}
-                    <span style={{ flex: 1, height: 1, background: `${unit.color}3d` }} />
-                  </div>
+                    margin: '26px 0 2px', fontFamily: uFont.jpSerif, fontSize: 12, letterSpacing: 3, color: unit.color,
+                  }}>{it.listTitle}</div>
                 )}
                 {rows && (
                   <ul style={{ listStyle: 'none', margin: '10px 0 0', padding: 0 }}>
                     {rows.map((x, i) => (
                       <li key={x.name} style={{
                         padding: '12px 0', borderTop: `1px solid ${uPal.ink}${i === 0 ? '1f' : '14'}`,
-                        display: 'grid', gridTemplateColumns: '18px 1fr', gap: 10,
+                        display: 'grid', gridTemplateColumns: '14px 1fr', gap: 10,
                       }}>
-                        <span style={{ fontFamily: uFont.mono, fontSize: 10, color: unit.color, paddingTop: 4 }}>
-                          {(i + 1 < 10 ? '0' : '') + (i + 1)}
-                        </span>
+                        <span style={{ color: unit.color, fontSize: 13, paddingTop: 3, lineHeight: 1.4 }}>・</span>
                         <span>
                           <span style={{ fontFamily: uFont.jpAlt, fontSize: narrow ? 14.5 : 15.5, color: uPal.ink, letterSpacing: '0.04em' }}>{x.name}</span>
                           {x.body && (
@@ -270,7 +253,7 @@ function UnitPyramid({ block, unit, narrow }) {
   return (
     <div style={uPanel({ background: uPal.paperDeep, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
-        <UnitHead en="THREE CLASSES" title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
+        <UnitHead title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
 
         {/* 積み上げの図。上にいくほど幅が狭く、色が濃くなる */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: narrow ? 8 : 10 }}>
@@ -354,7 +337,7 @@ function UnitTiers({ block, unit, narrow }) {
   return (
     <div style={uPanel({ background: uPal.paperDeep, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
-        <UnitHead en="CLASSES" title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
+        <UnitHead title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
         <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : 'repeat(3, minmax(0, 1fr))', gap: narrow ? 14 : 18, alignItems: 'start' }}>
           {block.items.map((it, i) => {
             // 台本のグループ名は日本語（グロース）と英語（Growth）の両方があるので、どちらでも拾う
@@ -402,7 +385,7 @@ function UnitPrice({ block, unit, narrow }) {
   return (
     <div style={uPanel({ background: uPal.paper, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
-        <UnitHead en="PRICE" title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
+        <UnitHead title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
         <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : 'repeat(3, minmax(0, 1fr))', gap: narrow ? 12 : 18 }}>
           {block.items.map((it) => (
             <div key={it.term} style={{ border: `1px solid ${uPal.ink}22`, padding: narrow ? '18px 18px 20px' : '26px 24px 28px' }}>
@@ -435,7 +418,7 @@ function UnitGallery({ block, unit, narrow }) {
   return (
     <div style={uPanel({ background: uPal.paper, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
-        <UnitHead en="TRACK RECORD" title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
+        <UnitHead title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
         <div style={{
           display: 'grid',
           gridTemplateColumns: narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(4, minmax(0, 1fr))',
@@ -545,12 +528,12 @@ function UnitJapan({ points, labels, color, size, paper }) {
 function UnitMap({ block, unit, narrow }) {
   const Row = ({ p, n }) => (
     <div style={{
-      display: 'grid', gridTemplateColumns: narrow ? '1fr' : '34px 1fr', gap: narrow ? 6 : 16,
+      display: 'grid', gridTemplateColumns: narrow ? '1fr' : '22px 1fr', gap: narrow ? 6 : 14,
       padding: narrow ? '18px 0' : '22px 0', borderTop: `1px solid ${uPal.ink}1f`,
     }}>
       {!narrow && (
-        <div style={{ fontFamily: uFont.mono, fontSize: 11, letterSpacing: 1, color: unit.color, paddingTop: 6 }}>
-          {(n < 10 ? '0' : '') + n}
+        <div style={{ paddingTop: 12 }}>
+          <span style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 4, background: unit.color }} />
         </div>
       )}
       <div>
@@ -569,7 +552,7 @@ function UnitMap({ block, unit, narrow }) {
   return (
     <div style={uPanel({ background: uPal.paperDeep, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
-        <UnitHead en="WHERE WE WORK" title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
+        <UnitHead title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
         <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : '420px 1fr', gap: narrow ? 20 : 44, alignItems: 'start' }}>
           <div style={{ color: uPal.ink }}>
             <UnitJapan points={block.points} labels={block.labels} color={unit.color} paper={uPal.paper} size={narrow ? 320 : 440} />
@@ -658,7 +641,7 @@ function UnitCraft({ block, unit, narrow }) {
   return (
     <div style={uPanel({ background: uPal.paperDeep, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
-        <UnitHead en="THE CLOTH" title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
+        <UnitHead title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
         {/* 映像の場所。素材が入るまでは、空けていることが分かる佇まいにしておく */}
         <figure style={{ margin: '0 0 ' + (narrow ? '32px' : '48px') }}>
           <div style={{
@@ -716,11 +699,11 @@ function UnitRoadmap({ block, unit, narrow }) {
   return (
     <div style={uPanel({ background: uPal.paper, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
-        <UnitHead en="THE ROAD" title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
+        <UnitHead title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
         <div style={{ position: 'relative' }}>
           {/* 一本の線で、年をつなぐ */}
-          {!narrow && <div style={{ position: 'absolute', left: 0, right: 0, top: 11, height: 1, background: `${unit.color}3d` }} />}
-          <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : 'repeat(4, 1fr)', gap: narrow ? 0 : 28 }}>
+          {!narrow && <div style={{ position: 'absolute', left: 5, width: `calc(${((block.items.length - 1) / block.items.length) * 100}% + 10px)`, top: 11, height: 1, background: `${unit.color}3d` }} />}
+          <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : `repeat(${Math.min(block.items.length, 4)}, 1fr)`, gap: narrow ? 0 : 48 }}>
             {block.items.map((it) => (
               <div key={it.when} style={{
                 position: 'relative', paddingTop: narrow ? 0 : 34,
@@ -768,15 +751,12 @@ function UnitGroupCard({ group, color, n, narrow }) {
   return (
     <div style={{ background: uPal.paper, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
       <div style={{
-        background: color, color: uPal.paper, padding: '10px 14px',
+        padding: '2px 0 12px', borderBottom: `1px solid ${color}`,
         display: 'flex', alignItems: 'baseline', gap: 10,
       }}>
-        <span style={{ fontFamily: uFont.mono, fontSize: 10, letterSpacing: 2, opacity: 0.8 }}>
-          {(n < 10 ? '0' : '') + n}
-        </span>
-        <span style={{ fontFamily: uFont.jpSerif, fontSize: narrow ? 14 : 15, letterSpacing: 2 }}>{group.name}</span>
+        <span style={{ fontFamily: uFont.jpAlt, fontSize: narrow ? 16 : 18, letterSpacing: 2, color: color }}>{group.name}</span>
       </div>
-      <ul style={{ listStyle: 'none', margin: 0, padding: '2px 14px 6px', background: color + '0f' }}>
+      <ul style={{ listStyle: 'none', margin: 0, padding: '2px 0 6px' }}>
         {group.items.map((it, i) => (
           <li key={it} style={{
             fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13.5, lineHeight: 1.85, color: uPal.ink,
@@ -789,7 +769,8 @@ function UnitGroupCard({ group, color, n, narrow }) {
 }
 
 function UnitBody({ unit, narrow }) {
-  // 上の帯で見せたグループは、ここでは繰り返さない
+  // 上の帯で中身まで見せている事業は、ここで繰り返さない
+  if (unit.hideBody) return null;
   const covered = [];
   (unit.blocks || []).forEach((b) => (b.coverGroups || []).forEach((n) => covered.push(n.toLowerCase())));
   const groups = (unit.groups || []).filter((g) => covered.indexOf(g.name.toLowerCase()) === -1);
@@ -805,17 +786,14 @@ function UnitBody({ unit, narrow }) {
           <h2 style={{ fontFamily: uFont.jpSerif, fontWeight: 400, margin: 0, fontSize: narrow ? 24 : 34, color: uPal.ink, letterSpacing: '0.06em' }}>
             事業の中身
           </h2>
-          <span style={{ fontFamily: uFont.mono, fontSize: 10, letterSpacing: 3, color: uPal.muted }}>
-            {groups.length} 領域
-          </span>
         </div>
         {sections.map((sec) => (
           <div key={sec.branch || 'main'}>
             {sec.branch && !(sec.groups.length === 1 && sec.groups[0].name === sec.branch) && (
               <div style={{ marginBottom: 12 }}>
                 <span style={{
-                  fontFamily: uFont.mono, fontSize: 10, letterSpacing: 3,
-                  color: uPal.paper, background: unit.color, padding: '4px 12px',
+                  fontFamily: uFont.jpSerif, fontSize: 12, letterSpacing: 3,
+                  color: unit.color, borderBottom: `1px solid ${unit.color}59`, paddingBottom: 5,
                 }}>{sec.branch}</span>
               </div>
             )}
@@ -853,7 +831,7 @@ function UnitFoot({ unit, narrow }) {
         </div>
 
         <div style={{ marginTop: narrow ? 36 : 56, borderTop: `1px solid ${uPal.ink}22`, paddingTop: 22 }}>
-          <div style={{ fontFamily: uFont.mono, fontSize: 10, letterSpacing: 3, color: uPal.muted }}>OTHER BUSINESSES</div>
+          <div style={{ fontFamily: uFont.jpSerif, fontSize: 12.5, letterSpacing: 3, color: uPal.muted }}>ほかの事業</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: narrow ? 14 : 24, marginTop: 14 }}>
             {others.map((u) => (
               <a key={u.slug} href={u.site} style={{

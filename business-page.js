@@ -73,22 +73,14 @@ function BizGate({
     style: {
       position: 'relative',
       display: 'grid',
-      gridTemplateColumns: '84px 1fr 340px',
+      gridTemplateColumns: card.img ? '1fr 340px' : '1fr auto',
       alignItems: 'center',
-      gap: 28,
-      padding: '34px 0 34px 34px',
+      gap: 36,
+      padding: card.img ? '34px 0 34px 44px' : '34px 56px 34px 44px',
       minHeight: 196,
       boxSizing: 'border-box'
     }
   }, /*#__PURE__*/React.createElement("span", {
-    className: "biz-gate-ink",
-    style: {
-      fontFamily: bizFont.mono,
-      fontSize: 12,
-      letterSpacing: 3,
-      color: unit.color
-    }
-  }, bizPad(index + 1)), /*#__PURE__*/React.createElement("span", {
     style: {
       display: 'block',
       minWidth: 0
@@ -145,7 +137,19 @@ function BizGate({
     style: {
       display: 'inline-block'
     }
-  }, "\u2192"))), /*#__PURE__*/React.createElement("span", null)));
+  }, "\u2192"))), card.img ? /*#__PURE__*/React.createElement("span", null) : card.key ? /*#__PURE__*/React.createElement("span", {
+    className: "biz-gate-ink",
+    style: {
+      fontFamily: bizFont.jpSerif,
+      fontSize: 19,
+      letterSpacing: '0.2em',
+      color: unit.color,
+      opacity: 0.85,
+      whiteSpace: 'nowrap',
+      borderLeft: `1px solid ${unit.color}40`,
+      paddingLeft: 36
+    }
+  }, "\u300C", card.key, "\u300D") : /*#__PURE__*/React.createElement("span", null)));
 }
 function SaiBusinessPage() {
   const t = window.siteData.businessTree;

@@ -629,7 +629,7 @@ function MobileHome() {
       padding: 20,
       position: 'relative'
     }
-  }, s.img ? /*#__PURE__*/React.createElement("div", {
+  }, s.img && /*#__PURE__*/React.createElement("div", {
     style: {
       width: '100%',
       aspectRatio: '16/10',
@@ -645,21 +645,7 @@ function MobileHome() {
       objectFit: 'cover',
       display: 'block'
     }
-  })) : /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: '100%',
-      aspectRatio: '16/10',
-      marginTop: 8,
-      background: `linear-gradient(135deg, ${s.accent}22 0%, ${s.accent}44 100%)`,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontFamily: mFont.mono,
-      fontSize: 10,
-      letterSpacing: 3,
-      color: s.accent
-    }
-  }, s.en), /*#__PURE__*/React.createElement("div", {
+  })), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 18,
       fontFamily: mFont.jpAlt,
@@ -2109,19 +2095,11 @@ function MobileBusiness() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: mFont.mono,
-        fontSize: 10,
-        letterSpacing: 3,
-        color: u.color
-      }
-    }, (i + 1 < 10 ? '0' : '') + (i + 1)), /*#__PURE__*/React.createElement("div", {
-      style: {
         fontFamily: mFont.jpAlt,
         fontSize: 28,
         color: u.color,
         letterSpacing: '0.04em',
-        lineHeight: 1.15,
-        marginTop: 6
+        lineHeight: 1.15
       }
     }, u.tag), /*#__PURE__*/React.createElement("div", {
       style: {

@@ -268,13 +268,9 @@ function MobileHome() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
           {business.map((s, i) => (
             <div key={s.tag} style={{ ...saiVars(true), color: 'var(--sai-ink)', textShadow: 'none', background: mPalette.paperDeep, padding: 20, position: 'relative' }}>
-              {s.img ? (
+              {s.img && (
                 <div style={{ width: '100%', aspectRatio: '16/10', overflow: 'hidden', marginTop: 8 }}>
                   <img src={s.img} alt={s.tag} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                </div>
-              ) : (
-                <div style={{ width: '100%', aspectRatio: '16/10', marginTop: 8, background: `linear-gradient(135deg, ${s.accent}22 0%, ${s.accent}44 100%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: mFont.mono, fontSize: 10, letterSpacing: 3, color: s.accent }}>
-                  {s.en}
                 </div>
               )}
               <div style={{ marginTop: 18, fontFamily: mFont.jpAlt, fontSize: 26, color: s.accent, letterSpacing: 1 }}>{s.tag}</div>
@@ -872,10 +868,7 @@ function MobileBusiness() {
                 </div>
               )}
               <div style={{ padding: '16px 18px 20px' }}>
-                <div style={{ fontFamily: mFont.mono, fontSize: 10, letterSpacing: 3, color: u.color }}>
-                  {(i + 1 < 10 ? '0' : '') + (i + 1)}
-                </div>
-                <div style={{ fontFamily: mFont.jpAlt, fontSize: 28, color: u.color, letterSpacing: '0.04em', lineHeight: 1.15, marginTop: 6 }}>{u.tag}</div>
+                <div style={{ fontFamily: mFont.jpAlt, fontSize: 28, color: u.color, letterSpacing: '0.04em', lineHeight: 1.15 }}>{u.tag}</div>
                 <div style={{ fontFamily: mFont.jpSerif, fontSize: 12.5, letterSpacing: 3, color: 'var(--sai-muted)', marginTop: 4 }}>{u.jp}</div>
                 {summary && (
                   <p style={{ margin: '12px 0 0', fontFamily: mFont.jpSerif, fontSize: 13, lineHeight: 1.95, color: 'var(--sai-ink)', opacity: 0.88 }}>

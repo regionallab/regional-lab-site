@@ -166,23 +166,15 @@ function UnitHero({
       maxWidth: 1040,
       margin: '0 auto'
     }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: uFont.mono,
-      fontSize: 10.5,
-      letterSpacing: 4,
-      color: onPhoto ? saiOnPhoto(uPal.muted) : undefined,
-      opacity: onPhoto ? 0.95 : 0.75,
-      textShadow: saiShadow()
-    }
-  }, "REGIONAL LAB / BUSINESS"), /*#__PURE__*/React.createElement("h1", {
+  }, /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: uFont.jpAlt,
       fontWeight: 400,
-      margin: narrow ? '14px 0 0' : '18px 0 0',
+      margin: 0,
       fontSize: narrow ? 46 : 96,
       letterSpacing: '0.03em',
       lineHeight: 1.1,
+      marginTop: 0,
       color: onPhoto ? saiOnPhoto(unit.color) : undefined,
       textShadow: saiShadow()
     }
@@ -225,7 +217,6 @@ function UnitHero({
 
 // 帯の見出し。和紙の面の中で使う。
 function UnitHead({
-  en,
   title,
   lead,
   color,
@@ -235,18 +226,11 @@ function UnitHead({
     style: {
       marginBottom: narrow ? 22 : 32
     }
-  }, en && /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: uFont.mono,
-      fontSize: 10,
-      letterSpacing: 4,
-      color: uPal.muted
-    }
-  }, en), /*#__PURE__*/React.createElement("h2", {
+  }, /*#__PURE__*/React.createElement("h2", {
     style: {
       fontFamily: uFont.jpSerif,
       fontWeight: 400,
-      margin: '10px 0 0',
+      margin: 0,
       fontSize: narrow ? 24 : 34,
       color: uPal.ink,
       letterSpacing: '0.06em'
@@ -262,10 +246,11 @@ function UnitHead({
     }
   }, lead), /*#__PURE__*/React.createElement("div", {
     style: {
-      width: 46,
-      height: 2,
+      width: 38,
+      height: 1,
       background: color,
-      marginTop: narrow ? 16 : 22
+      marginTop: narrow ? 16 : 22,
+      opacity: 0.8
     }
   }));
 }
@@ -289,12 +274,12 @@ function UnitMission({
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: uFont.mono,
-      fontSize: 10,
+      fontFamily: uFont.jpSerif,
+      fontSize: 12.5,
       letterSpacing: 4,
       color: uPal.muted
     }
-  }, "MISSION"), /*#__PURE__*/React.createElement("div", {
+  }, "\u3053\u306E\u4E8B\u696D\u306B\u3064\u3044\u3066"), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: narrow ? 18 : 26,
       borderLeft: `3px solid ${unit.color}`,
@@ -330,7 +315,6 @@ function UnitChoice({
       margin: '0 auto'
     }
   }, /*#__PURE__*/React.createElement(UnitHead, {
-    en: "TWO WAYS IN",
     title: block.title,
     lead: block.lead,
     color: unit.color,
@@ -362,31 +346,18 @@ function UnitChoice({
         left: 0,
         top: 0,
         width: '100%',
-        height: 3,
-        background: unit.color
+        height: 1,
+        background: unit.color,
+        opacity: 0.75
       }
     }), /*#__PURE__*/React.createElement("div", {
       style: {
-        display: 'flex',
-        alignItems: 'baseline',
-        justifyContent: 'space-between',
-        gap: 12
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
         fontFamily: uFont.jpSerif,
-        fontSize: 11,
+        fontSize: 11.5,
         letterSpacing: 2,
         color: unit.color
       }
     }, it.to), /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontFamily: uFont.mono,
-        fontSize: 10.5,
-        letterSpacing: 3,
-        color: uPal.muted
-      }
-    }, '0' + (n + 1))), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: uFont.jpAlt,
         fontSize: narrow ? 30 : 40,
@@ -405,22 +376,15 @@ function UnitChoice({
       }
     }, it.jp), it.meta && /*#__PURE__*/React.createElement("div", {
       style: {
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: 6,
-        marginTop: 14
-      }
-    }, it.meta.map(m => /*#__PURE__*/React.createElement("span", {
-      key: m,
-      style: {
-        padding: '4px 10px',
-        border: `1px solid ${unit.color}59`,
-        color: unit.color,
+        marginTop: 14,
+        paddingTop: 12,
+        borderTop: `1px solid ${uPal.ink}1f`,
         fontFamily: uFont.jpSerif,
-        fontSize: 10.5,
-        letterSpacing: 1.5
+        fontSize: 12,
+        letterSpacing: 1.5,
+        color: uPal.muted
       }
-    }, m))), /*#__PURE__*/React.createElement("p", {
+    }, it.meta.join('　／　')), /*#__PURE__*/React.createElement("p", {
       style: {
         margin: '16px 0 0',
         fontFamily: uFont.jpSerif,
@@ -430,22 +394,13 @@ function UnitChoice({
       }
     }, it.body), it.listTitle && /*#__PURE__*/React.createElement("div", {
       style: {
-        display: 'flex',
-        alignItems: 'center',
-        gap: 12,
         margin: '26px 0 2px',
         fontFamily: uFont.jpSerif,
-        fontSize: 11.5,
+        fontSize: 12,
         letterSpacing: 3,
         color: unit.color
       }
-    }, it.listTitle, /*#__PURE__*/React.createElement("span", {
-      style: {
-        flex: 1,
-        height: 1,
-        background: `${unit.color}3d`
-      }
-    })), rows && /*#__PURE__*/React.createElement("ul", {
+    }, it.listTitle), rows && /*#__PURE__*/React.createElement("ul", {
       style: {
         listStyle: 'none',
         margin: '10px 0 0',
@@ -457,17 +412,17 @@ function UnitChoice({
         padding: '12px 0',
         borderTop: `1px solid ${uPal.ink}${i === 0 ? '1f' : '14'}`,
         display: 'grid',
-        gridTemplateColumns: '18px 1fr',
+        gridTemplateColumns: '14px 1fr',
         gap: 10
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: uFont.mono,
-        fontSize: 10,
         color: unit.color,
-        paddingTop: 4
+        fontSize: 13,
+        paddingTop: 3,
+        lineHeight: 1.4
       }
-    }, (i + 1 < 10 ? '0' : '') + (i + 1)), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
+    }, "\u30FB"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: uFont.jpAlt,
         fontSize: narrow ? 14.5 : 15.5,
@@ -504,7 +459,6 @@ function UnitPyramid({
       margin: '0 auto'
     }
   }, /*#__PURE__*/React.createElement(UnitHead, {
-    en: "THREE CLASSES",
     title: block.title,
     lead: block.lead,
     color: unit.color,
@@ -693,7 +647,6 @@ function UnitTiers({
       margin: '0 auto'
     }
   }, /*#__PURE__*/React.createElement(UnitHead, {
-    en: "CLASSES",
     title: block.title,
     lead: block.lead,
     color: unit.color,
@@ -789,7 +742,6 @@ function UnitPrice({
       margin: '0 auto'
     }
   }, /*#__PURE__*/React.createElement(UnitHead, {
-    en: "PRICE",
     title: block.title,
     lead: block.lead,
     color: unit.color,
@@ -872,7 +824,6 @@ function UnitGallery({
       margin: '0 auto'
     }
   }, /*#__PURE__*/React.createElement(UnitHead, {
-    en: "TRACK RECORD",
     title: block.title,
     lead: block.lead,
     color: unit.color,
@@ -1116,20 +1067,24 @@ function UnitMap({
   }) => /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
-      gridTemplateColumns: narrow ? '1fr' : '34px 1fr',
-      gap: narrow ? 6 : 16,
+      gridTemplateColumns: narrow ? '1fr' : '22px 1fr',
+      gap: narrow ? 6 : 14,
       padding: narrow ? '18px 0' : '22px 0',
       borderTop: `1px solid ${uPal.ink}1f`
     }
   }, !narrow && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: uFont.mono,
-      fontSize: 11,
-      letterSpacing: 1,
-      color: unit.color,
-      paddingTop: 6
+      paddingTop: 12
     }
-  }, (n < 10 ? '0' : '') + n), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'inline-block',
+      width: 7,
+      height: 7,
+      borderRadius: 4,
+      background: unit.color
+    }
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       alignItems: 'baseline',
@@ -1180,7 +1135,6 @@ function UnitMap({
       margin: '0 auto'
     }
   }, /*#__PURE__*/React.createElement(UnitHead, {
-    en: "WHERE WE WORK",
     title: block.title,
     lead: block.lead,
     color: unit.color,
@@ -1350,7 +1304,6 @@ function UnitCraft({
       margin: '0 auto'
     }
   }, /*#__PURE__*/React.createElement(UnitHead, {
-    en: "THE CLOTH",
     title: block.title,
     lead: block.lead,
     color: unit.color,
@@ -1504,7 +1457,6 @@ function UnitRoadmap({
       margin: '0 auto'
     }
   }, /*#__PURE__*/React.createElement(UnitHead, {
-    en: "THE ROAD",
     title: block.title,
     lead: block.lead,
     color: unit.color,
@@ -1516,8 +1468,8 @@ function UnitRoadmap({
   }, !narrow && /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'absolute',
-      left: 0,
-      right: 0,
+      left: 5,
+      width: `calc(${(block.items.length - 1) / block.items.length * 100}% + 10px)`,
       top: 11,
       height: 1,
       background: `${unit.color}3d`
@@ -1525,8 +1477,8 @@ function UnitRoadmap({
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
-      gridTemplateColumns: narrow ? '1fr' : 'repeat(4, 1fr)',
-      gap: narrow ? 0 : 28
+      gridTemplateColumns: narrow ? '1fr' : `repeat(${Math.min(block.items.length, 4)}, 1fr)`,
+      gap: narrow ? 0 : 48
     }
   }, block.items.map(it => /*#__PURE__*/React.createElement("div", {
     key: it.when,
@@ -1641,32 +1593,24 @@ function UnitGroupCard({
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      background: color,
-      color: uPal.paper,
-      padding: '10px 14px',
+      padding: '2px 0 12px',
+      borderBottom: `1px solid ${color}`,
       display: 'flex',
       alignItems: 'baseline',
       gap: 10
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: uFont.mono,
-      fontSize: 10,
+      fontFamily: uFont.jpAlt,
+      fontSize: narrow ? 16 : 18,
       letterSpacing: 2,
-      opacity: 0.8
-    }
-  }, (n < 10 ? '0' : '') + n), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: uFont.jpSerif,
-      fontSize: narrow ? 14 : 15,
-      letterSpacing: 2
+      color: color
     }
   }, group.name)), /*#__PURE__*/React.createElement("ul", {
     style: {
       listStyle: 'none',
       margin: 0,
-      padding: '2px 14px 6px',
-      background: color + '0f'
+      padding: '2px 0 6px'
     }
   }, group.items.map((it, i) => /*#__PURE__*/React.createElement("li", {
     key: it,
@@ -1684,7 +1628,8 @@ function UnitBody({
   unit,
   narrow
 }) {
-  // 上の帯で見せたグループは、ここでは繰り返さない
+  // 上の帯で中身まで見せている事業は、ここで繰り返さない
+  if (unit.hideBody) return null;
   const covered = [];
   (unit.blocks || []).forEach(b => (b.coverGroups || []).forEach(n => covered.push(n.toLowerCase())));
   const groups = (unit.groups || []).filter(g => covered.indexOf(g.name.toLowerCase()) === -1);
@@ -1720,14 +1665,7 @@ function UnitBody({
       color: uPal.ink,
       letterSpacing: '0.06em'
     }
-  }, "\u4E8B\u696D\u306E\u4E2D\u8EAB"), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: uFont.mono,
-      fontSize: 10,
-      letterSpacing: 3,
-      color: uPal.muted
-    }
-  }, groups.length, " \u9818\u57DF")), sections.map(sec => /*#__PURE__*/React.createElement("div", {
+  }, "\u4E8B\u696D\u306E\u4E2D\u8EAB")), sections.map(sec => /*#__PURE__*/React.createElement("div", {
     key: sec.branch || 'main'
   }, sec.branch && !(sec.groups.length === 1 && sec.groups[0].name === sec.branch) && /*#__PURE__*/React.createElement("div", {
     style: {
@@ -1735,12 +1673,12 @@ function UnitBody({
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: uFont.mono,
-      fontSize: 10,
+      fontFamily: uFont.jpSerif,
+      fontSize: 12,
       letterSpacing: 3,
-      color: uPal.paper,
-      background: unit.color,
-      padding: '4px 12px'
+      color: unit.color,
+      borderBottom: `1px solid ${unit.color}59`,
+      paddingBottom: 5
     }
   }, sec.branch)), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -1811,12 +1749,12 @@ function UnitFoot({
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: uFont.mono,
-      fontSize: 10,
+      fontFamily: uFont.jpSerif,
+      fontSize: 12.5,
       letterSpacing: 3,
       color: uPal.muted
     }
-  }, "OTHER BUSINESSES"), /*#__PURE__*/React.createElement("div", {
+  }, "\u307B\u304B\u306E\u4E8B\u696D"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       flexWrap: 'wrap',

@@ -221,13 +221,10 @@ function SaiBusiness() {
       {/* 五事業は横一列。箱で囲わず、細い縦罫で柱のように立てる。
          一画面で五つを見渡せることが、この並びの目的。 */}
       <div className="sai-pillars">
-        {items.map((s, i) => (
+        {items.map((s) => (
           <a key={s.tag} href={s.site} className="sai-pillar" style={{ '--p-accent': saiOnPhoto(s.accent), color: 'inherit', textDecoration: 'none' }}>
             <span className="sai-pillar-rule" />
             <span className="sai-pillar-cap" />
-            <span className="sai-pillar-num" style={{ fontFamily: saiFont.mono, color: ink }}>
-              {'0' + (i + 1)}
-            </span>
             <span className="sai-pillar-tag" style={{ fontFamily: saiFont.jpAlt, color: saiOnPhoto(s.accent) }}>{s.tag}</span>
             <span className="sai-pillar-jp" style={{ fontFamily: saiFont.jpSerif, color: ink }}>{s.jp}</span>
             <span className="sai-pillar-body" style={{ fontFamily: saiFont.jpSerif, color: ink }}>
@@ -275,7 +272,6 @@ function SaiBusiness() {
         }
         .sai-pillar:hover .sai-pillar-cap,
         .sai-pillar:focus-visible .sai-pillar-cap { height: 100%; }
-        .sai-pillar-num { font-size: 10.5px; letter-spacing: 3px; opacity: 0.4; }
         .sai-pillar-tag {
           font-size: 25px; letter-spacing: 0.02em; white-space: nowrap;
           margin-top: 16px; line-height: 1.2;

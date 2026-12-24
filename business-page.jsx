@@ -40,13 +40,9 @@ function BizGate({ unit, index }) {
       )}
 
       <span style={{
-        position: 'relative', display: 'grid', gridTemplateColumns: '84px 1fr 340px',
-        alignItems: 'center', gap: 28, padding: '34px 0 34px 34px', minHeight: 196, boxSizing: 'border-box',
+        position: 'relative', display: 'grid', gridTemplateColumns: card.img ? '1fr 340px' : '1fr auto',
+        alignItems: 'center', gap: 36, padding: card.img ? '34px 0 34px 44px' : '34px 56px 34px 44px', minHeight: 196, boxSizing: 'border-box',
       }}>
-        <span className="biz-gate-ink" style={{
-          fontFamily: bizFont.mono, fontSize: 12, letterSpacing: 3, color: unit.color,
-        }}>{bizPad(index + 1)}</span>
-
         <span style={{ display: 'block', minWidth: 0 }}>
           <span style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
             <span className="biz-gate-tag" style={{
@@ -73,7 +69,15 @@ function BizGate({ unit, index }) {
           </span>
         </span>
 
-        <span />
+        {card.img ? <span /> : (
+          card.key ? (
+            <span className="biz-gate-ink" style={{
+              fontFamily: bizFont.jpSerif, fontSize: 19, letterSpacing: '0.2em',
+              color: unit.color, opacity: 0.85, whiteSpace: 'nowrap',
+              borderLeft: `1px solid ${unit.color}40`, paddingLeft: 36,
+            }}>「{card.key}」</span>
+          ) : <span />
+        )}
       </span>
     </a>
   );

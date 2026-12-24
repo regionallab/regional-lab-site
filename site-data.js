@@ -89,8 +89,7 @@ window.siteDataJa = {
     body: ['行政・地元企業・地元住人との参画で、', '地域課題を扱うアイデアソンやビジコンを開催。', '学生に「人生の分岐点」となる経験を提供します。'],
     accent: SITE_COLORS.akane,
     key: '人生の分岐点',
-    site: '/re-event/',
-    img: 'assets/re-event.jpg'
+    site: '/re-event/'
   }, {
     tag: 'Re.Lab',
     jp: 'コミュニティ事業',
@@ -98,8 +97,7 @@ window.siteDataJa = {
     body: ['招待制・審査制のコミュニティで、', 'ビジネス知識、企業研究、社長1on1、コーチング等提供。', '卒業後、必ず何者かになっている。', 'そんな未来を確約します。'],
     accent: SITE_COLORS.ai,
     key: '何者かになる',
-    site: '/re-lab/',
-    img: 'assets/re-lab.jpg'
+    site: '/re-lab/'
   }, {
     tag: 'Regional.',
     jp: 'アパレル事業',
@@ -107,8 +105,7 @@ window.siteDataJa = {
     body: ['地方の伝統産品を現代の需要へと再構築。', '日本を代表する誇れるブランドとして、', '伝統と未来を形にして残します。'],
     accent: SITE_COLORS.koke,
     key: '形として残す',
-    site: '/regional/',
-    img: 'assets/regional.jpg'
+    site: '/regional/'
   }, {
     tag: 'Re.Com',
     jp: 'DX&AX事業',
@@ -116,8 +113,7 @@ window.siteDataJa = {
     body: ['地方のアナログの価値を見出しながらも、', 'アナログにより生まれている地方課題を、', 'その価値を残しながら解決していきます。'],
     accent: '#8a6d3b',
     key: '価値を捉える',
-    site: '/re-com/',
-    img: 'assets/re-com.png'
+    site: '/re-com/'
   }, {
     tag: 'Re.Nova',
     jp: '空き家再生事業',
@@ -125,8 +121,7 @@ window.siteDataJa = {
     body: ['使われなくなった家を、もう一度まちへ返す。', '空き家の利活用と再生からまちづくりを進め、', '地域の彩りを取りもどします。'],
     accent: SITE_COLORS.taisha,
     key: '彩りを取りもどす',
-    site: '/re-nova/',
-    img: 'assets/re-nova.jpg'
+    site: '/re-nova/'
   }],
   // ----- 歩み / TIMELINE (Home) -----
   timeline: [['2024.12', '地方創生アイデアソン', 'Online', 'assets/event-2024-12.jpg'], ['2025.03', '地方創生ビジコン', '東京スクエアガーデン', 'assets/event-2025-03.jpg'], ['2025.09', '第1回ビジコン in 秋保', '宮城・蘭亭旅館', 'assets/event-2025-09-akiu.jpg'], ['2025.09', '地域創生×国際交流', 'Online', 'assets/event-2025-09-kokusai.jpg'], ['2025.12', '地方産品大忘年会', '東京スクエアガーデン', 'assets/event-2025-12.jpg'], ['2026.03', '第2回ビジコン in 蔵王', 'メルキュール宮城蔵王', 'assets/event-2026-03.jpg'], ['2026.08', 'Event Lab オンライン交流会', 'Online', 'assets/event-2026-08.jpg'], ['2026.09', '親子でDIY in 浦佐', 'URASA HOTEIYA', 'assets/event-2026-09-diy.jpg'], ['2026.09', '第2回 次につながる交流会', 'Online', 'assets/event-2026-09-meetup.jpg'], ['2026.10', '湯沢の旅 フィールドワーク', '新潟・湯沢町', 'assets/event-2026-10-yuzawa.jpg'], ['2026.11', '六日町松下村塾 プレリリース', 'ハイブリッド開催', 'assets/event-2026-11-shokasonjuku.jpg']],
@@ -186,7 +181,7 @@ window.siteDataJa = {
     }, {
       tag: 'Re.Lab',
       jp: 'コミュニティ事業',
-      body: 'ビジネス教育を軸とした会員コミュニティ。無料のグロース、審査制のスタンダード、招待制のプライム、参加費無料の六日町松下村塾、そしてToB向けプログラムで、実践できる人を育てます。',
+      body: 'ビジネス教育を軸とした会員コミュニティ。土台のグロース、定員60名のスタンダード、定員20名のプライム、六日町松下村塾、そしてToB向けプログラムで、実践できる人を育てます。',
       color: SITE_COLORS.ai
     }, {
       tag: 'Regional.',
@@ -216,6 +211,7 @@ window.siteDataJa = {
       color: SITE_COLORS.ai,
       slug: 're-event',
       site: '/re-event/',
+      hideBody: true,
       // 背景に流す写真。本体サイトと同じ仕組みで、事業ごとに差し替える
       photos: ['assets/bg-08-nyudougumo.jpg', 'assets/bg-07-yuzawa.jpg'],
       blocks: [{
@@ -286,6 +282,7 @@ window.siteDataJa = {
       color: SITE_COLORS.koke,
       slug: 're-lab',
       site: '/re-lab/',
+      hideBody: true,
       photos: ['assets/bg-04-ropeway.jpg', 'assets/bg-06-hakkaisan.jpg'],
       blocks: [{
         type: 'pyramid',
@@ -355,6 +352,7 @@ window.siteDataJa = {
       color: SITE_COLORS.akane,
       slug: 'regional',
       site: '/regional/',
+      hideBody: true,
       // 背景に流す写真。本体サイトと同じ仕組みで、事業ごとに差し替える
       photos: ['assets/bg-01-taki-fuchi.jpg', 'assets/bg-05-kawara-taki.jpg'],
       // 和の文様を薄く重ねるページ。伝統工芸の上品さを、文字を読む前に目で伝えるため
@@ -388,23 +386,15 @@ window.siteDataJa = {
       }, {
         type: 'roadmap',
         title: 'これからの段取り',
-        lead: '新しく立ち上げる事業です。国内で物語と品質を固めてから、海を渡ります。',
+        lead: 'まず売る場所をつくり、そのうえで自分たちのブランドを出します。',
         items: [{
+          when: '2027',
+          name: '伝統工芸品の販路開拓支援',
+          body: '各地の伝統工芸品に販路をつくる仕事を、国内と国外で進めます。まずは、職人と産地のものが売れる道を開くところから。'
+        }, {
           when: '2028',
-          name: '伝統工芸×アパレルをリリース',
-          body: 'まずは富裕層に向けて。職人と産地との関係を結び、塩沢織のカジュアルウェアを世に出します。'
-        }, {
-          when: '2029',
-          name: '国内市場へ',
-          body: '自社一〇〇パーセントの体制で、国内の販路を広げます。'
-        }, {
-          when: '2030',
-          name: '海外へ',
-          body: '現地に拠点を持つ協力者と組み、シンガポールを橋頭堡に販路を開きます。'
-        }, {
-          when: '2031',
-          name: '国内と海外で成熟',
-          body: '日本の伝統工芸を、日常着として世界の暮らしに置く。'
+          name: '自社ブランドを確立',
+          body: '開いた販路の上に、自分たちのブランドを確立します。国内・国外のどちらでも販売していきます。'
         }]
       }],
       // 事業の主旨と活動目的（木寺の原文をそのまま）
@@ -425,6 +415,7 @@ window.siteDataJa = {
       color: '#8a6d3b',
       slug: 're-com',
       site: '/re-com/',
+      hideBody: true,
       // 背景に流す写真。本体サイトと同じ仕組みで、事業ごとに差し替える
       photos: ['assets/bg-02-dam-lake.jpg', 'assets/bg-03-emerald-fuchi.jpg'],
       blocks: [{
@@ -462,6 +453,7 @@ window.siteDataJa = {
       color: SITE_COLORS.taisha,
       slug: 're-nova',
       site: '/re-nova/',
+      hideBody: true,
       photos: ['assets/bg-06-hakkaisan.jpg', 'assets/bg-07-yuzawa.jpg'],
       blocks: [{
         type: 'map',

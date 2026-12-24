@@ -465,7 +465,7 @@ function SaiBusiness() {
     }
   }, window.t('柱')))), /*#__PURE__*/React.createElement("div", {
     className: "sai-pillars"
-  }, items.map((s, i) => /*#__PURE__*/React.createElement("a", {
+  }, items.map(s => /*#__PURE__*/React.createElement("a", {
     key: s.tag,
     href: s.site,
     className: "sai-pillar",
@@ -479,12 +479,6 @@ function SaiBusiness() {
   }), /*#__PURE__*/React.createElement("span", {
     className: "sai-pillar-cap"
   }), /*#__PURE__*/React.createElement("span", {
-    className: "sai-pillar-num",
-    style: {
-      fontFamily: saiFont.mono,
-      color: ink
-    }
-  }, '0' + (i + 1)), /*#__PURE__*/React.createElement("span", {
     className: "sai-pillar-tag",
     style: {
       fontFamily: saiFont.jpAlt,
@@ -545,7 +539,6 @@ function SaiBusiness() {
         }
         .sai-pillar:hover .sai-pillar-cap,
         .sai-pillar:focus-visible .sai-pillar-cap { height: 100%; }
-        .sai-pillar-num { font-size: 10.5px; letter-spacing: 3px; opacity: 0.4; }
         .sai-pillar-tag {
           font-size: 25px; letter-spacing: 0.02em; white-space: nowrap;
           margin-top: 16px; line-height: 1.2;

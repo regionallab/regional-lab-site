@@ -77,27 +77,27 @@ window.siteDataJa = {
     {
       tag: 'Re.Event', jp: 'イベント事業', en: 'Events / Co-creation',
       body: ['行政・地元企業・地元住人との参画で、', '地域課題を扱うアイデアソンやビジコンを開催。', '学生に「人生の分岐点」となる経験を提供します。'],
-      accent: SITE_COLORS.akane, key: '人生の分岐点', site: '/re-event/', img: 'assets/re-event.jpg',
+      accent: SITE_COLORS.akane, key: '人生の分岐点', site: '/re-event/',
     },
     {
       tag: 'Re.Lab', jp: 'コミュニティ事業', en: 'Community / Coaching',
       body: ['招待制・審査制のコミュニティで、', 'ビジネス知識、企業研究、社長1on1、コーチング等提供。', '卒業後、必ず何者かになっている。', 'そんな未来を確約します。'],
-      accent: SITE_COLORS.ai, key: '何者かになる', site: '/re-lab/', img: 'assets/re-lab.jpg',
+      accent: SITE_COLORS.ai, key: '何者かになる', site: '/re-lab/',
     },
     {
       tag: 'Regional.', jp: 'アパレル事業', en: 'Apparel / Heritage',
       body: ['地方の伝統産品を現代の需要へと再構築。', '日本を代表する誇れるブランドとして、', '伝統と未来を形にして残します。'],
-      accent: SITE_COLORS.koke, key: '形として残す', site: '/regional/', img: 'assets/regional.jpg',
+      accent: SITE_COLORS.koke, key: '形として残す', site: '/regional/',
     },
     {
       tag: 'Re.Com', jp: 'DX&AX事業', en: 'DX & AX / Digital Shift',
       body: ['地方のアナログの価値を見出しながらも、', 'アナログにより生まれている地方課題を、', 'その価値を残しながら解決していきます。'],
-      accent: '#8a6d3b', key: '価値を捉える', site: '/re-com/', img: 'assets/re-com.png',
+      accent: '#8a6d3b', key: '価値を捉える', site: '/re-com/',
     },
     {
       tag: 'Re.Nova', jp: '空き家再生事業', en: 'Renovation / Machizukuri',
       body: ['使われなくなった家を、もう一度まちへ返す。', '空き家の利活用と再生からまちづくりを進め、', '地域の彩りを取りもどします。'],
-      accent: SITE_COLORS.taisha, key: '彩りを取りもどす', site: '/re-nova/', img: 'assets/re-nova.jpg',
+      accent: SITE_COLORS.taisha, key: '彩りを取りもどす', site: '/re-nova/',
     },
   ],
 
@@ -158,7 +158,7 @@ window.siteDataJa = {
     },
     services: [
       { tag: 'Re.Event', jp: 'イベント事業', body: '地方創生ビジコンやアイデアソン、地方産品交流会などの企画・運営。集客OS「Event Lab」の提供とコンサルティングを含め、地域への「入口」をつくります。', color: SITE_COLORS.akane },
-      { tag: 'Re.Lab', jp: 'コミュニティ事業', body: 'ビジネス教育を軸とした会員コミュニティ。無料のグロース、審査制のスタンダード、招待制のプライム、参加費無料の六日町松下村塾、そしてToB向けプログラムで、実践できる人を育てます。', color: SITE_COLORS.ai },
+      { tag: 'Re.Lab', jp: 'コミュニティ事業', body: 'ビジネス教育を軸とした会員コミュニティ。土台のグロース、定員60名のスタンダード、定員20名のプライム、六日町松下村塾、そしてToB向けプログラムで、実践できる人を育てます。', color: SITE_COLORS.ai },
       { tag: 'Regional.', jp: 'アパレル事業', body: '地方の伝統工芸品を現代の需要へ再構築。国内はEC・店舗、海外はEC先行からシンガポールへと販路を広げ、価値を形として残します。', color: SITE_COLORS.koke },
       { tag: 'Re.Com', jp: 'DX&AX事業', body: 'コミュニティではAI人材創出・AIリテラシー研修、企業研修ではAIコンサル・AIセミナーを提供します。', color: '#8a6d3b' },
       { tag: 'Re.Nova', jp: '空き家再生事業', body: '空き家の利活用と再生を起点としたまちづくり。使われなくなった家を地域の担い手とともに再生し、町並みと暮らしに地域の彩りを取りもどします。', color: SITE_COLORS.taisha },
@@ -173,6 +173,7 @@ window.siteDataJa = {
     units: [
       {
         tag: 'Re.Event', jp: 'イベント事業', color: SITE_COLORS.ai, slug: 're-event', site: '/re-event/',
+        hideBody: true,
         // 背景に流す写真。本体サイトと同じ仕組みで、事業ごとに差し替える
         photos: ['assets/bg-08-nyudougumo.jpg', 'assets/bg-07-yuzawa.jpg'],
         blocks: [
@@ -221,6 +222,7 @@ window.siteDataJa = {
       },
       {
         tag: 'Re.Lab', jp: 'コミュニティ事業', color: SITE_COLORS.koke, slug: 're-lab', site: '/re-lab/',
+        hideBody: true,
         photos: ['assets/bg-04-ropeway.jpg', 'assets/bg-06-hakkaisan.jpg'],
         blocks: [
           {
@@ -269,6 +271,7 @@ window.siteDataJa = {
       },
       {
         tag: 'Regional.', jp: 'アパレル事業', color: SITE_COLORS.akane, slug: 'regional', site: '/regional/',
+        hideBody: true,
         // 背景に流す写真。本体サイトと同じ仕組みで、事業ごとに差し替える
         photos: ['assets/bg-01-taki-fuchi.jpg', 'assets/bg-05-kawara-taki.jpg'],
         // 和の文様を薄く重ねるページ。伝統工芸の上品さを、文字を読む前に目で伝えるため
@@ -292,12 +295,10 @@ window.siteDataJa = {
             note: '越後上布と本塩沢は、国指定伝統的工芸品の第一号に名を連ねています。それほどの格を持ちながら、全国に知られているとは言いがたい。その隔たりを埋めるのが、この事業です。',
           },
           {
-            type: 'roadmap', title: 'これからの段取り', lead: '新しく立ち上げる事業です。国内で物語と品質を固めてから、海を渡ります。',
+            type: 'roadmap', title: 'これからの段取り', lead: 'まず売る場所をつくり、そのうえで自分たちのブランドを出します。',
             items: [
-              { when: '2028', name: '伝統工芸×アパレルをリリース', body: 'まずは富裕層に向けて。職人と産地との関係を結び、塩沢織のカジュアルウェアを世に出します。' },
-              { when: '2029', name: '国内市場へ', body: '自社一〇〇パーセントの体制で、国内の販路を広げます。' },
-              { when: '2030', name: '海外へ', body: '現地に拠点を持つ協力者と組み、シンガポールを橋頭堡に販路を開きます。' },
-              { when: '2031', name: '国内と海外で成熟', body: '日本の伝統工芸を、日常着として世界の暮らしに置く。' },
+              { when: '2027', name: '伝統工芸品の販路開拓支援', body: '各地の伝統工芸品に販路をつくる仕事を、国内と国外で進めます。まずは、職人と産地のものが売れる道を開くところから。' },
+              { when: '2028', name: '自社ブランドを確立', body: '開いた販路の上に、自分たちのブランドを確立します。国内・国外のどちらでも販売していきます。' },
             ],
           },
         ],
@@ -316,6 +317,7 @@ window.siteDataJa = {
       },
       {
         tag: 'Re.Com', jp: 'DX&AX事業', color: '#8a6d3b', slug: 're-com', site: '/re-com/',
+        hideBody: true,
         // 背景に流す写真。本体サイトと同じ仕組みで、事業ごとに差し替える
         photos: ['assets/bg-02-dam-lake.jpg', 'assets/bg-03-emerald-fuchi.jpg'],
         blocks: [
@@ -342,6 +344,7 @@ window.siteDataJa = {
       },
       {
         tag: 'Re.Nova', jp: '空き家再生事業', color: SITE_COLORS.taisha, slug: 're-nova', site: '/re-nova/',
+        hideBody: true,
         photos: ['assets/bg-06-hakkaisan.jpg', 'assets/bg-07-yuzawa.jpg'],
         blocks: [
           {
