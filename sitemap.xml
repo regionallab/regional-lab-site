@@ -1,11 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- ページ切り替えを # で行う構成のため、検索エンジンに渡せる URL はトップのみです。
-     個別ページも登録したい場合は、ルーティングを /about のような実URLに変える必要があります。 -->
+<!-- トップは # でページを切り替える構成のため、本体として渡せる URL はトップのみ。
+     事業ごとの専用サイトは実URL（/re-event/ など）なので、個別に登録している。 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.regional-lab.info/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.regional-lab.info/re-event/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.regional-lab.info/re-lab/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.regional-lab.info/regional/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.regional-lab.info/re-com/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.regional-lab.info/re-nova/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

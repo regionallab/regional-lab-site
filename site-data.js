@@ -89,6 +89,7 @@ window.siteDataJa = {
     body: ['行政・地元企業・地元住人との参画で、', '地域課題を扱うアイデアソンやビジコンを開催。', '学生に「人生の分岐点」となる経験を提供します。'],
     accent: SITE_COLORS.akane,
     key: '人生の分岐点',
+    site: '/re-event/',
     img: 'assets/re-event.jpg'
   }, {
     tag: 'Re.Lab',
@@ -97,6 +98,7 @@ window.siteDataJa = {
     body: ['招待制・審査制のコミュニティで、', 'ビジネス知識、企業研究、社長1on1、コーチング等提供。', '卒業後、必ず何者かになっている。', 'そんな未来を確約します。'],
     accent: SITE_COLORS.ai,
     key: '何者かになる',
+    site: '/re-lab/',
     img: 'assets/re-lab.jpg'
   }, {
     tag: 'Regional.',
@@ -105,6 +107,7 @@ window.siteDataJa = {
     body: ['地方の伝統産品を現代の需要へと再構築。', '日本を代表する誇れるブランドとして、', '伝統と未来を形にして残します。'],
     accent: SITE_COLORS.koke,
     key: '形として残す',
+    site: '/regional/',
     img: 'assets/regional.jpg'
   }, {
     tag: 'Re.Com',
@@ -113,6 +116,7 @@ window.siteDataJa = {
     body: ['地方のアナログの価値を見出しながらも、', 'アナログにより生まれている地方課題を、', 'その価値を残しながら解決していきます。'],
     accent: '#8a6d3b',
     key: '価値を捉える',
+    site: '/re-com/',
     img: 'assets/re-com.png'
   }, {
     tag: 'Re.Nova',
@@ -121,6 +125,7 @@ window.siteDataJa = {
     body: ['使われなくなった家を、もう一度まちへ返す。', '空き家の利活用と再生からまちづくりを進め、', '地域の彩りを取りもどします。'],
     accent: SITE_COLORS.taisha,
     key: '彩りを取りもどす',
+    site: '/re-nova/',
     img: 'assets/re-nova.jpg'
   }],
   // ----- 歩み / TIMELINE (Home) -----
@@ -202,13 +207,15 @@ window.siteDataJa = {
   },
   // ----- BUSINESS OVERVIEW (事業概要ページ / 組織図) -----
   businessTree: {
-    lead: '木の根のように広がる事業構造。五つの事業が独立しながら、人と資金の循環をなしています。',
+    lead: '木の根のように広がる事業構造。五つの事業が独立しながら、人と資金の循環をなしています。それぞれの詳細は、各事業のサイトでご覧ください。',
     footer: '活動エリア：魚沼（南魚沼市・湯沢町）／宮城／東京。今後、ご縁のある各地方地域へ拡大',
     tagline: '地域・人・未来をつなぎ、それぞれに価値を見出す',
     units: [{
       tag: 'Re.Event',
       jp: 'イベント事業',
       color: SITE_COLORS.ai,
+      slug: 're-event',
+      site: '/re-event/',
       groups: [{
         name: 'Event Lab',
         items: ['イベント集客 OS', 'イベント開催支援サービス', '質の高い学生コミュニティ', 'eラーニング教材支援']
@@ -223,6 +230,8 @@ window.siteDataJa = {
       tag: 'Re.Lab',
       jp: 'コミュニティ事業',
       color: SITE_COLORS.koke,
+      slug: 're-lab',
+      site: '/re-lab/',
       groups: [{
         branch: 'To C',
         name: 'グロース',
@@ -248,6 +257,8 @@ window.siteDataJa = {
       tag: 'Regional.',
       jp: 'アパレル事業',
       color: SITE_COLORS.akane,
+      slug: 'regional',
+      site: '/regional/',
       groups: [{
         name: '日本市場',
         items: ['地方の伝統工芸品の加工商品販売', '各地の伝統工芸品の仲介販売', '新規ブランド商品開発＆販売', '店舗／EC']
@@ -259,6 +270,8 @@ window.siteDataJa = {
       tag: 'Re.Com',
       jp: 'DX&AX事業',
       color: '#8a6d3b',
+      slug: 're-com',
+      site: '/re-com/',
       groups: [{
         name: 'コミュニティ',
         items: ['AI人材創出', 'AIリテラシー研修', 'eラーニング教材支援']
@@ -270,6 +283,8 @@ window.siteDataJa = {
       tag: 'Re.Nova',
       jp: '空き家再生事業',
       color: SITE_COLORS.taisha,
+      slug: 're-nova',
+      site: '/re-nova/',
       groups: [{
         name: '利活用',
         items: ['空き家の調査と活用提案', '所有者と担い手のマッチング', '利活用プランの設計']

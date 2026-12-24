@@ -228,15 +228,14 @@ function SaiBusiness() {
                 ? s.body.join(window.saiLang === 'en' ? ' ' : '')
                 : s.body}
             </p>
-            <button type="button" onClick={() => window.saiGoToBusiness(i)} style={{
+            <a href={s.site} className="sai-key-link" style={{
               marginTop: 'auto', padding: '10px 14px',
               background: s.accent, color: saiPalette.paper,
-              alignSelf: 'flex-start',
+              alignSelf: 'flex-start', textDecoration: 'none',
               fontFamily: saiFont.jpSerif, fontSize: 13, letterSpacing: 3, lineHeight: 1.7,
-              border: 'none', appearance: 'none', cursor: 'pointer',
             }}>
               「{s.key}」
-            </button>
+            </a>
           </div>
         ))}
       </div>

@@ -244,7 +244,7 @@ window.siteDataEn = function () {
       }))
     },
     businessTree: {
-      lead: 'A business structure that spreads like the roots of a tree. Five businesses stand alone, yet circulate people and capital between them.',
+      lead: 'A business structure that spreads like the roots of a tree. Five businesses stand alone, yet circulate people and capital between them. Each business has its own site; the details live there.',
       footer: 'Areas of activity: Uonuma (Minamiuonuma / Yuzawa) / Miyagi / Tokyo. Expanding to other regions as relationships grow',
       tagline: 'Connecting regions, people and the future, finding value in each',
       units: ja.businessTree.units.map((u, i) => ({

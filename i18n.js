@@ -42,6 +42,7 @@ const SAI_EN = {
   '地方の未来を彩る組織へ。': 'an organization that colors the future of regional Japan.',
   // business (home)
   '五つの': 'Five ',
+  '専用サイトを見る': 'Visit the site',
   '柱': 'Pillars',
   // timeline
   '歩みは続く': 'The journey continues',

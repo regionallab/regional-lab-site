@@ -1,5 +1,6 @@
 // 自動生成ファイル — 編集しないでください。編集は business-page.jsx を直し、bash tools/build.sh を実行。
-// BUSINESS OVERVIEW — 事業概要（事業構造）ページ / デスクトップ
+// BUSINESS — 事業概要ページ / デスクトップ
+// ここは各事業の専用サイトへの入口だけを置く。中身は各事業のサイトに書く。
 const bizB = {
   paper: '#f1ead8',
   paperDeep: '#e6dcc0',
@@ -15,274 +16,136 @@ const bizFont = {
   enSerif: '"Cormorant Garamond", serif',
   mono: '"JetBrains Mono", ui-monospace, monospace'
 };
-
-// 連続する同じ branch（To C / To B 等）のグループを一つの帯にまとめる
-function bizSections(groups) {
-  const out = [];
-  groups.forEach(g => {
-    const last = out[out.length - 1];
-    if (last && last.branch === (g.branch || '')) last.groups.push(g);else out.push({
-      branch: g.branch || '',
-      groups: [g]
-    });
-  });
-  return out;
-}
-function bizCount(n) {
-  return window.saiLang === 'en' ? n + (n === 1 ? ' area' : ' areas') : n + ' 領域';
-}
 function bizPad(n) {
   return (n < 10 ? '0' : '') + n;
 }
-function bizScrollTo(id, offset) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const target = () => saiLayoutTop(el) - (offset || 24);
-  window.scrollTo({
-    top: target(),
-    behavior: reduce ? 'auto' : 'smooth'
-  });
-  // 動き終わってからもう一度測り直し、最後はその事業の頭に合わせる
-  let placed = null;
-  setTimeout(() => {
-    placed = target();
-    if (Math.abs(window.pageYOffset - placed) > 4) window.scrollTo(0, placed);
-    // 写真が遅れて入ると上の高さがまた変わるので、もう一度だけ合わせ直す。
-    // ただし、その間に読み手が自分で動かしていたら触らない。
-    setTimeout(() => {
-      if (placed == null || Math.abs(window.pageYOffset - placed) > 24) return;
-      const y = target();
-      if (Math.abs(window.pageYOffset - y) > 4) window.scrollTo(0, y);
-    }, 1000);
-  }, 900);
+
+// ホームの札に書いてある紹介文と合言葉。入口にも同じ言葉を出す。
+function bizCard(tag) {
+  return (window.siteData.business || []).find(b => b.tag === tag) || {};
 }
 
 // ---------------------------------------------------------
-// 冒頭のインデックス — 五事業を一望し、各事業へ移動する
+// 入口 — 触れるとその事業の色が左から流れ込み、専用サイトへ誘う
 // ---------------------------------------------------------
-function BizIndexCard({
+function BizGate({
   unit,
   index
 }) {
-  return /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: () => bizScrollTo('biz-' + index),
-    style: {
-      appearance: 'none',
-      textAlign: 'left',
-      cursor: 'pointer',
-      ...saiVars(true),
-      color: 'var(--sai-ink)',
-      textShadow: 'none',
-      background: bizB.paperDeep,
-      border: 'none',
-      borderTop: `4px solid ${unit.color}`,
-      padding: '22px 22px 24px',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 6,
-      minWidth: 0,
-      font: 'inherit',
-      color: 'var(--sai-ink)'
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: bizFont.jpAlt,
-      fontSize: 26,
-      color: unit.color,
-      letterSpacing: '0.04em',
-      lineHeight: 1.2
-    }
-  }, unit.tag), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: bizFont.jpSerif,
-      fontSize: 13,
-      letterSpacing: 3,
-      color: 'var(--sai-muted)'
-    }
-  }, unit.jp), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: bizFont.mono,
-      fontSize: 10,
-      letterSpacing: 2,
-      color: 'var(--sai-muted)',
-      marginTop: 6
-    }
-  }, bizCount(unit.groups.length)));
-}
-
-// ---------------------------------------------------------
-// 区分カード — 色帯の見出し ＋ 罫線区切りの項目（目次形式）
-// ---------------------------------------------------------
-function BizGroupCard({
-  group,
-  color,
-  n,
-  total
-}) {
-  return /*#__PURE__*/React.createElement("div", {
+  const card = bizCard(unit.tag);
+  const summary = Array.isArray(card.body) ? card.body.join(window.saiLang === 'en' ? ' ' : '') : card.body || '';
+  return /*#__PURE__*/React.createElement("a", {
+    className: "biz-gate",
+    href: unit.site,
     style: {
       ...saiVars(true),
-      color: 'var(--sai-ink)',
       textShadow: 'none',
-      background: bizB.paper,
-      display: 'flex',
-      flexDirection: 'column',
-      minWidth: 0
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: color,
-      color: bizB.paper,
-      padding: '11px 14px',
-      display: 'flex',
-      alignItems: 'baseline',
-      gap: 10
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: bizFont.jpSerif,
-      fontSize: 16,
-      fontWeight: 500,
-      letterSpacing: '0.06em',
-      lineHeight: 1.4
-    }
-  }, group.name)), /*#__PURE__*/React.createElement("ul", {
-    style: {
-      listStyle: 'none',
-      margin: 0,
-      padding: '2px 14px 6px',
-      background: color + '0f',
-      flex: 1
-    }
-  }, group.items.map((it, i) => /*#__PURE__*/React.createElement("li", {
-    key: it,
-    style: {
-      fontFamily: bizFont.jpSerif,
-      fontSize: 13.5,
-      lineHeight: 1.85,
-      color: 'var(--sai-ink)',
-      letterSpacing: '0.02em',
-      padding: '10px 0',
-      borderTop: i === 0 ? 'none' : `1px solid ${saiLine(bizB.ink, '18')}`
-    }
-  }, it))));
-}
-
-// ---------------------------------------------------------
-// 事業レコード
-// ---------------------------------------------------------
-function BizUnit({
-  unit,
-  index
-}) {
-  const sections = bizSections(unit.groups);
-  // ブランチ（To C / To B）が違っても同じ列グリッドに載せ、カードの見せ方を揃える
-  const bizCols = Math.min(Math.max.apply(null, sections.map(sec => sec.groups.length)), 4);
-  const summaryLines = (window.siteData.business.find(b => b.tag === unit.tag) || {}).body || [];
-  // 日本語は行をそのまま連結、英語は語の区切りが必要なので空白で連結
-  const summary = summaryLines.join(window.saiLang === 'en' ? ' ' : '');
-  let n = 0;
-  return /*#__PURE__*/React.createElement("section", {
-    id: 'biz-' + index,
-    style: {
-      ...saiVars(true),
-      color: 'var(--sai-ink)',
-      textShadow: 'none',
+      position: 'relative',
+      display: 'block',
+      overflow: 'hidden',
+      textDecoration: 'none',
       background: bizB.paperDeep,
       borderLeft: `5px solid ${unit.color}`,
-      padding: '38px 40px 40px',
+      minHeight: 196
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "biz-gate-wash",
+    "aria-hidden": "true",
+    style: {
+      position: 'absolute',
+      inset: 0,
+      background: unit.color
+    }
+  }), card.img && /*#__PURE__*/React.createElement("span", {
+    className: "biz-gate-plate",
+    "aria-hidden": "true",
+    style: {
+      position: 'absolute',
+      right: 0,
+      top: 0,
+      bottom: 0,
+      width: 320,
+      backgroundImage: `url("${card.img}")`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center'
+    }
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
       position: 'relative',
-      overflow: 'hidden'
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
       display: 'grid',
-      gridTemplateColumns: '1fr 1fr',
-      gap: 48,
-      alignItems: 'start',
-      position: 'relative'
+      gridTemplateColumns: '84px 1fr 340px',
+      alignItems: 'center',
+      gap: 28,
+      padding: '34px 0 34px 34px',
+      minHeight: 196,
+      boxSizing: 'border-box'
     }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "biz-gate-ink",
     style: {
-      display: 'flex',
-      alignItems: 'baseline',
-      gap: 18
+      fontFamily: bizFont.mono,
+      fontSize: 12,
+      letterSpacing: 3,
+      color: unit.color
+    }
+  }, bizPad(index + 1)), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'block',
+      minWidth: 0
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
+      display: 'flex',
+      alignItems: 'baseline',
+      gap: 16
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "biz-gate-tag",
+    style: {
       fontFamily: bizFont.jpAlt,
-      fontSize: 44,
+      fontSize: 46,
       color: unit.color,
       letterSpacing: '0.04em',
       lineHeight: 1.1
     }
   }, unit.tag), /*#__PURE__*/React.createElement("span", {
+    className: "biz-gate-ink",
     style: {
       fontFamily: bizFont.jpSerif,
-      fontSize: 15,
+      fontSize: 14,
       letterSpacing: 4,
-      color: 'var(--sai-muted)'
+      color: bizB.muted
     }
-  }, unit.jp))), summary && /*#__PURE__*/React.createElement("p", {
+  }, unit.jp)), summary && /*#__PURE__*/React.createElement("span", {
+    className: "biz-gate-ink",
     style: {
-      margin: 0,
+      display: 'block',
+      marginTop: 12,
+      maxWidth: 560,
       fontFamily: bizFont.jpSerif,
       fontSize: 13.5,
-      lineHeight: 2.1,
-      color: 'var(--sai-ink)',
-      opacity: 0.85,
-      borderLeft: `1px solid ${unit.color}55`,
-      paddingLeft: 20
+      lineHeight: 2,
+      color: bizB.ink,
+      opacity: 0.88
     }
-  }, summary)), /*#__PURE__*/React.createElement("div", {
+  }, summary), /*#__PURE__*/React.createElement("span", {
+    className: "biz-gate-go",
     style: {
-      height: 1,
-      background: `${saiLine(bizB.ink, '22')}`,
-      margin: '30px 0 26px'
-    }
-  }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 26
-    }
-  }, sections.map(sec => /*#__PURE__*/React.createElement("div", {
-    key: sec.branch || 'main'
-  }, sec.branch && !(sec.groups.length === 1 && sec.groups[0].name === sec.branch) && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
+      display: 'inline-flex',
       alignItems: 'center',
-      gap: 14,
-      marginBottom: 12
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: bizFont.mono,
-      fontSize: 10,
+      gap: 10,
+      marginTop: 18,
+      fontFamily: bizFont.jpSerif,
+      fontSize: 13.5,
       letterSpacing: 3,
-      color: bizB.paper,
-      background: unit.color,
-      padding: '4px 12px'
+      color: unit.color
     }
-  }, sec.branch)), /*#__PURE__*/React.createElement("div", {
+  }, window.t('専用サイトを見る'), /*#__PURE__*/React.createElement("span", {
+    className: "biz-gate-arrow",
     style: {
-      display: 'grid',
-      gridTemplateColumns: `repeat(${bizCols}, minmax(0, 1fr))`,
-      gap: 16,
-      alignItems: 'start'
+      display: 'inline-block'
     }
-  }, sec.groups.map(g => {
-    n += 1;
-    return /*#__PURE__*/React.createElement(BizGroupCard, {
-      key: g.name,
-      group: g,
-      color: unit.color,
-      n: n,
-      total: unit.groups.length
-    });
-  }))))));
+  }, "\u2192"))), /*#__PURE__*/React.createElement("span", null)));
 }
 function SaiBusinessPage() {
   const t = window.siteData.businessTree;
@@ -300,31 +163,31 @@ function SaiBusinessPage() {
     jp: window.t('事業概要'),
     en: "Business",
     lead: t.lead
-  }), /*#__PURE__*/React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("style", null, `
+        .biz-gate { transition: transform 600ms cubic-bezier(.16,.86,.3,1), box-shadow 600ms ease; }
+        .biz-gate:hover, .biz-gate:focus-visible { transform: translateX(6px); box-shadow: 0 18px 44px rgba(16,13,8,0.28); }
+        .biz-gate-wash { transform: scaleX(0); transform-origin: left center; transition: transform 820ms cubic-bezier(.16,.86,.3,1); will-change: transform; }
+        .biz-gate:hover .biz-gate-wash, .biz-gate:focus-visible .biz-gate-wash { transform: scaleX(1); }
+        .biz-gate-plate { transition: transform 1100ms cubic-bezier(.16,.86,.3,1), opacity 820ms ease; }
+        .biz-gate:hover .biz-gate-plate, .biz-gate:focus-visible .biz-gate-plate { transform: scale(1.07); opacity: 0.22; }
+        .biz-gate-tag, .biz-gate-ink, .biz-gate-go { transition: color 680ms ease, opacity 680ms ease; }
+        .biz-gate:hover .biz-gate-tag, .biz-gate:focus-visible .biz-gate-tag,
+        .biz-gate:hover .biz-gate-ink, .biz-gate:focus-visible .biz-gate-ink,
+        .biz-gate:hover .biz-gate-go, .biz-gate:focus-visible .biz-gate-go { color: ${bizB.paper} !important; opacity: 1; }
+        .biz-gate-arrow { transition: transform 620ms cubic-bezier(.16,.86,.3,1); }
+        .biz-gate:hover .biz-gate-arrow, .biz-gate:focus-visible .biz-gate-arrow { transform: translateX(10px); }
+        @media (prefers-reduced-motion: reduce) {
+          .biz-gate, .biz-gate-wash, .biz-gate-plate, .biz-gate-tag, .biz-gate-ink, .biz-gate-go, .biz-gate-arrow { transition: none; }
+        }
+      `), /*#__PURE__*/React.createElement("div", {
     className: "sai-reveal-each",
     style: {
-      padding: '64px 56px 0'
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sai-reveal-each",
-    style: {
-      display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-      gap: 16
-    }
-  }, t.units.map((u, i) => /*#__PURE__*/React.createElement(BizIndexCard, {
-    key: u.tag,
-    unit: u,
-    index: i
-  })))), /*#__PURE__*/React.createElement("div", {
-    className: "sai-reveal-each",
-    style: {
-      padding: '48px 56px 40px',
+      padding: '56px 56px 40px',
       display: 'flex',
       flexDirection: 'column',
-      gap: 28
+      gap: 18
     }
-  }, t.units.map((u, i) => /*#__PURE__*/React.createElement(BizUnit, {
+  }, t.units.map((u, i) => /*#__PURE__*/React.createElement(BizGate, {
     key: u.tag,
     unit: u,
     index: i

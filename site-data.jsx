@@ -77,27 +77,27 @@ window.siteDataJa = {
     {
       tag: 'Re.Event', jp: 'イベント事業', en: 'Events / Co-creation',
       body: ['行政・地元企業・地元住人との参画で、', '地域課題を扱うアイデアソンやビジコンを開催。', '学生に「人生の分岐点」となる経験を提供します。'],
-      accent: SITE_COLORS.akane, key: '人生の分岐点', img: 'assets/re-event.jpg',
+      accent: SITE_COLORS.akane, key: '人生の分岐点', site: '/re-event/', img: 'assets/re-event.jpg',
     },
     {
       tag: 'Re.Lab', jp: 'コミュニティ事業', en: 'Community / Coaching',
       body: ['招待制・審査制のコミュニティで、', 'ビジネス知識、企業研究、社長1on1、コーチング等提供。', '卒業後、必ず何者かになっている。', 'そんな未来を確約します。'],
-      accent: SITE_COLORS.ai, key: '何者かになる', img: 'assets/re-lab.jpg',
+      accent: SITE_COLORS.ai, key: '何者かになる', site: '/re-lab/', img: 'assets/re-lab.jpg',
     },
     {
       tag: 'Regional.', jp: 'アパレル事業', en: 'Apparel / Heritage',
       body: ['地方の伝統産品を現代の需要へと再構築。', '日本を代表する誇れるブランドとして、', '伝統と未来を形にして残します。'],
-      accent: SITE_COLORS.koke, key: '形として残す', img: 'assets/regional.jpg',
+      accent: SITE_COLORS.koke, key: '形として残す', site: '/regional/', img: 'assets/regional.jpg',
     },
     {
       tag: 'Re.Com', jp: 'DX&AX事業', en: 'DX & AX / Digital Shift',
       body: ['地方のアナログの価値を見出しながらも、', 'アナログにより生まれている地方課題を、', 'その価値を残しながら解決していきます。'],
-      accent: '#8a6d3b', key: '価値を捉える', img: 'assets/re-com.png',
+      accent: '#8a6d3b', key: '価値を捉える', site: '/re-com/', img: 'assets/re-com.png',
     },
     {
       tag: 'Re.Nova', jp: '空き家再生事業', en: 'Renovation / Machizukuri',
       body: ['使われなくなった家を、もう一度まちへ返す。', '空き家の利活用と再生からまちづくりを進め、', '地域の彩りを取りもどします。'],
-      accent: SITE_COLORS.taisha, key: '彩りを取りもどす', img: 'assets/re-nova.jpg',
+      accent: SITE_COLORS.taisha, key: '彩りを取りもどす', site: '/re-nova/', img: 'assets/re-nova.jpg',
     },
   ],
 
@@ -167,12 +167,12 @@ window.siteDataJa = {
 
   // ----- BUSINESS OVERVIEW (事業概要ページ / 組織図) -----
   businessTree: {
-    lead: '木の根のように広がる事業構造。五つの事業が独立しながら、人と資金の循環をなしています。',
+    lead: '木の根のように広がる事業構造。五つの事業が独立しながら、人と資金の循環をなしています。それぞれの詳細は、各事業のサイトでご覧ください。',
     footer: '活動エリア：魚沼（南魚沼市・湯沢町）／宮城／東京。今後、ご縁のある各地方地域へ拡大',
     tagline: '地域・人・未来をつなぎ、それぞれに価値を見出す',
     units: [
       {
-        tag: 'Re.Event', jp: 'イベント事業', color: SITE_COLORS.ai,
+        tag: 'Re.Event', jp: 'イベント事業', color: SITE_COLORS.ai, slug: 're-event', site: '/re-event/',
         groups: [
           { name: 'Event Lab', items: ['イベント集客 OS', 'イベント開催支援サービス', '質の高い学生コミュニティ', 'eラーニング教材支援'] },
           { name: 'Events', items: ['地方創生ビジネスコンテスト', '地方創生アイデアソン', '地方産品交流会', '南魚沼諸イベント'] },
@@ -180,7 +180,7 @@ window.siteDataJa = {
         ],
       },
       {
-        tag: 'Re.Lab', jp: 'コミュニティ事業', color: SITE_COLORS.koke,
+        tag: 'Re.Lab', jp: 'コミュニティ事業', color: SITE_COLORS.koke, slug: 're-lab', site: '/re-lab/',
         groups: [
           { branch: 'To C', name: 'グロース', items: ['無料コミュニティ', '経験蓄積', '情報蓄積', '自己内省サポート', 'eラーニング教材支援'] },
           { branch: 'To C', name: 'スタンダード', items: ['審査制の選抜型 有料コミュニティ', '前提必須知識', '時事会議', '企業研究会議', '社長 1on1', '1on1 コーチング', 'Event Lab の参加権利'] },
@@ -190,21 +190,21 @@ window.siteDataJa = {
         ],
       },
       {
-        tag: 'Regional.', jp: 'アパレル事業', color: SITE_COLORS.akane,
+        tag: 'Regional.', jp: 'アパレル事業', color: SITE_COLORS.akane, slug: 'regional', site: '/regional/',
         groups: [
           { name: '日本市場', items: ['地方の伝統工芸品の加工商品販売', '各地の伝統工芸品の仲介販売', '新規ブランド商品開発＆販売', '店舗／EC'] },
           { name: '海外市場', items: ['日本の伝統工芸品の加工商品販売', '日本の伝統工芸品の仲介販売', '販路地の伝統文化との融合商品開発', 'EC先行 → ポップアップ → 卸', 'シンガポール展開'] },
         ],
       },
       {
-        tag: 'Re.Com', jp: 'DX&AX事業', color: '#8a6d3b',
+        tag: 'Re.Com', jp: 'DX&AX事業', color: '#8a6d3b', slug: 're-com', site: '/re-com/',
         groups: [
           { name: 'コミュニティ', items: ['AI人材創出', 'AIリテラシー研修', 'eラーニング教材支援'] },
           { name: '企業研修', items: ['AIコンサル', 'AIセミナー'] },
         ],
       },
       {
-        tag: 'Re.Nova', jp: '空き家再生事業', color: SITE_COLORS.taisha,
+        tag: 'Re.Nova', jp: '空き家再生事業', color: SITE_COLORS.taisha, slug: 're-nova', site: '/re-nova/',
         groups: [
           { name: '利活用', items: ['空き家の調査と活用提案', '所有者と担い手のマッチング', '利活用プランの設計'] },
           { name: '再生', items: ['改修・リノベーション', '地域の担い手との共同施工', '再生後の運営支援'] },

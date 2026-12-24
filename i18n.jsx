@@ -41,6 +41,7 @@ const SAI_EN = {
 
   // business (home)
   '五つの': 'Five ',
+  '専用サイトを見る': 'Visit the site',
   '柱': 'Pillars',
 
   // timeline

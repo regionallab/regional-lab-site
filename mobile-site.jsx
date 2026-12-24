@@ -282,14 +282,13 @@ function MobileHome() {
               <p style={{ fontFamily: mFont.jpSerif, fontSize: 14, lineHeight: 2, color: 'var(--sai-ink)', marginTop: 14, margin: '14px 0 16px' }}>
                 {s.bodyText}
               </p>
-              <button type="button" onClick={() => window.saiGoToBusiness(i)} style={{
+              <a href={s.site} style={{
                 padding: '10px 14px', background: s.accent, color: mPalette.paper,
-                alignSelf: 'flex-start', display: 'inline-block',
+                alignSelf: 'flex-start', display: 'inline-block', textDecoration: 'none',
                 fontFamily: mFont.jpSerif, fontSize: 13, letterSpacing: 3, lineHeight: 1.7,
-                border: 'none', appearance: 'none', cursor: 'pointer',
               }}>
                 「{s.key}」
-              </button>
+              </a>
             </div>
           ))}
         </div>
@@ -849,91 +848,68 @@ function MobileBusiness() {
     <div className="sai-reveal-each" style={{ ...saiVars(false), background: saiBackdropOn() ? 'transparent' : mPalette.paper, color: 'var(--sai-ink)', textShadow: saiShadow() }}>
       <MobilePageHeader no="06" jp={window.t('事業概要')} en="Business" lead={t.lead} />
 
-      <div className="sai-reveal-each" style={{ padding: '32px 24px 0' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
-          {t.units.map((u, i) => (
-            <button
-              key={u.tag}
-              type="button"
-              onClick={() => mBizScrollTo('mbiz-' + i)}
-              style={{
-                appearance: 'none', textAlign: 'left', cursor: 'pointer', font: 'inherit', color: 'var(--sai-ink)',
-                ...saiVars(true), color: 'var(--sai-ink)', textShadow: 'none', background: mPalette.paperDeep, border: 'none', borderTop: `3px solid ${u.color}`,
-                padding: '14px 14px 16px', display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0,
-              }}
-            >
-              <span style={{ fontFamily: mFont.jpAlt, fontSize: 20, color: u.color, letterSpacing: '0.03em', lineHeight: 1.2 }}>{u.tag}</span>
-              <span style={{ fontFamily: mFont.jpSerif, fontSize: 11.5, letterSpacing: 2, color: 'var(--sai-muted)' }}>{u.jp}</span>
-              <span style={{ fontFamily: mFont.mono, fontSize: 9, letterSpacing: 1.5, color: 'var(--sai-muted)', marginTop: 4 }}>{mBizCount(u.groups.length)}</span>
-            </button>
-          ))}
-        </div>
-      </div>
+      <style>{`
+        .m-gate { transition: transform 420ms cubic-bezier(.16,.86,.3,1), box-shadow 420ms ease; }
+        .m-gate:active { transform: scale(0.985); box-shadow: 0 10px 26px rgba(16,13,8,0.26); }
+        .m-gate-arrow { transition: transform 520ms cubic-bezier(.16,.86,.3,1); }
+        .m-gate:active .m-gate-arrow { transform: translateX(8px); }
+        @media (prefers-reduced-motion: reduce) { .m-gate, .m-gate-arrow { transition: none; } }
+      `}</style>
 
-      <div className="sai-reveal-each" style={{ padding: '32px 24px 32px', display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <div className="sai-reveal-each" style={{ padding: '28px 24px 40px', display: 'flex', flexDirection: 'column', gap: 16 }}>
         {t.units.map((u, i) => {
-          const sections = mBizSections(u.groups);
-          const summaryLines = (window.siteData.business.find(b => b.tag === u.tag) || {}).body || [];
-          const summary = summaryLines.join(window.saiLang === 'en' ? ' ' : '');
-          let n = 0;
+          const card = (window.siteData.business || []).find((b) => b.tag === u.tag) || {};
+          const summary = Array.isArray(card.body) ? card.body.join(window.saiLang === 'en' ? ' ' : '') : (card.body || '');
           return (
-            <section key={u.tag} id={'mbiz-' + i} style={{
-              ...saiVars(true), color: 'var(--sai-ink)', textShadow: 'none', background: mPalette.paperDeep, borderLeft: `5px solid ${u.color}`,
-              padding: '20px 18px 22px', position: 'relative', overflow: 'hidden',
+            <a key={u.tag} className="m-gate" href={u.site} style={{
+              ...saiVars(true), textShadow: 'none', textDecoration: 'none', display: 'block',
+              background: mPalette.paperDeep, borderLeft: `5px solid ${u.color}`, overflow: 'hidden',
             }}>
-              <div style={{ position: 'relative' }}>
-                <div style={{ fontFamily: mFont.jpAlt, fontSize: 27, color: u.color, letterSpacing: '0.04em', lineHeight: 1.1 }}>{u.tag}</div>
-                <div style={{ fontFamily: mFont.jpSerif, fontSize: 12.5, letterSpacing: 3, color: 'var(--sai-muted)', marginTop: 3 }}>{u.jp}</div>
+              {/* 事業の色板。ホームの札と同じ絵を使い、どの事業かひと目で分かるようにする */}
+              {card.img && (
+                <div style={{ width: '100%', aspectRatio: '16/7', overflow: 'hidden' }}>
+                  <img src={card.img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                </div>
+              )}
+              <div style={{ padding: '16px 18px 20px' }}>
+                <div style={{ fontFamily: mFont.mono, fontSize: 10, letterSpacing: 3, color: u.color }}>
+                  {(i + 1 < 10 ? '0' : '') + (i + 1)}
+                </div>
+                <div style={{ fontFamily: mFont.jpAlt, fontSize: 28, color: u.color, letterSpacing: '0.04em', lineHeight: 1.15, marginTop: 6 }}>{u.tag}</div>
+                <div style={{ fontFamily: mFont.jpSerif, fontSize: 12.5, letterSpacing: 3, color: 'var(--sai-muted)', marginTop: 4 }}>{u.jp}</div>
                 {summary && (
-                  <p style={{
-                    margin: '14px 0 0', fontFamily: mFont.jpSerif, fontSize: 12.5, lineHeight: 1.95,
-                    color: 'var(--sai-ink)', opacity: 0.85, borderLeft: `1px solid ${u.color}55`, paddingLeft: 12,
-                  }}>{summary}</p>
+                  <p style={{ margin: '12px 0 0', fontFamily: mFont.jpSerif, fontSize: 13, lineHeight: 1.95, color: 'var(--sai-ink)', opacity: 0.88 }}>
+                    {summary}
+                  </p>
                 )}
+                <div style={{
+                  marginTop: 16, display: 'inline-flex', alignItems: 'center', gap: 10,
+                  background: u.color, color: mPalette.paper, padding: '11px 16px',
+                  fontFamily: mFont.jpSerif, fontSize: 13, letterSpacing: 3,
+                }}>
+                  {window.t('専用サイトを見る')}
+                  <span className="m-gate-arrow" style={{ display: 'inline-block' }}>→</span>
+                </div>
               </div>
-
-              <div style={{ height: 1, background: `${saiLine(mPalette.ink, '22')}`, margin: '20px 0 18px' }} />
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-                {sections.map(sec => (
-                  <div key={sec.branch || 'main'}>
-                    {sec.branch && !(sec.groups.length === 1 && sec.groups[0].name === sec.branch) && (
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-                        <span style={{ fontFamily: mFont.mono, fontSize: 9.5, letterSpacing: 2.5, color: mPalette.paper, background: u.color, padding: '3px 10px' }}>{sec.branch}</span>
-                      </div>
-                    )}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                      {sec.groups.map(g => {
-                        n += 1;
-                        return <MobileBizGroup key={g.name} group={g} color={u.color} n={n} />;
-                      })}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
+            </a>
           );
         })}
       </div>
 
-      <div className="sai-reveal-each" style={{ padding: '0 24px 40px' }}>
-        <div style={{ borderTop: `1px solid ${saiLine(mPalette.ink, '33')}`, borderBottom: `1px solid ${saiLine(mPalette.ink, '33')}`, padding: '18px 0' }}>
-          <div style={{ fontFamily: mFont.jpSerif, fontSize: 12.5, lineHeight: 1.9, color: 'var(--sai-ink)', textAlign: 'center' }}>{t.footer}</div>
+      <div className="sai-reveal-each" style={{ padding: '0 24px 56px' }}>
+        <div style={{ borderTop: `1px solid ${saiLine(mPalette.ink, '33')}`, borderBottom: `1px solid ${saiLine(mPalette.ink, '33')}`, padding: '18px 0', textAlign: 'center' }}>
+          <span style={{ fontFamily: mFont.jpSerif, fontSize: 12.5, letterSpacing: '0.04em', lineHeight: 1.9, color: 'var(--sai-ink)' }}>
+            {t.footer}
+          </span>
         </div>
-        <div style={{ marginTop: 26, textAlign: 'center', fontFamily: mFont.jpSerif, fontSize: 17, letterSpacing: '0.08em', color: 'var(--sai-ai)', lineHeight: 1.8 }}>
+        <div style={{ marginTop: 26, textAlign: 'center', fontFamily: mFont.jpSerif, fontSize: 17, letterSpacing: '0.08em', lineHeight: 1.8, color: 'var(--sai-ai)' }}>
           {t.tagline}
         </div>
       </div>
-      <MobileFooter />
     </div>
   );
 }
 
-// ----------------------------------------------------------
-// Mobile App router (matches desktop page IDs)
-// ----------------------------------------------------------
 function MobileApp({ page }) {
   switch (page) {
     case 'about':    return <MobileAbout />;
