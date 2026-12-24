@@ -8,7 +8,8 @@
 const SITE_COLORS = {
   akane: '#9a3324',
   ai: '#1f3552',
-  koke: '#5a6b3d'
+  koke: '#5a6b3d',
+  taisha: '#b87d56' // 代赭（Re.Nova）
 };
 window.siteDataJa = {
   colors: SITE_COLORS,
@@ -71,14 +72,14 @@ window.siteDataJa = {
   },
   mission: {
     heading: [['日本の', '礎', 'akane', 'として、'], ['地方の', '未来', 'ai', 'を彩る。']],
-    body: '私たちは、新潟県南魚沼市に本社を置き、魚沼エリア（南魚沼市・湯沢町）／宮城エリア／東京エリアで実装する地方創生商社です。イベント、コミュニティ、アパレル、DX&AX。四つの事業で、地方創生を立体的に描きます。'
+    body: '私たちは、新潟県南魚沼市に本社を置き、魚沼エリア（南魚沼市・湯沢町）／宮城エリア／東京エリアで実装する地方創生商社です。イベント、コミュニティ、アパレル、DX&AX、空き家再生。五つの事業で、地方創生を立体的に描きます。'
   },
   // ----- CONSULTING キャッチコピー (Home) -----
   consulting: {
     eyebrow: 'CONSULTING',
     scope: '組織 / 人事 / 地域 / 企業',
     heading: ['コンサルティングで、', '未来', 'を彩る。'],
-    body: '人事・地域・組織・企業等のコンサルティングを主とした四つの事業を展開しています。'
+    body: '人事・地域・組織・企業等のコンサルティングを主とした五つの事業を展開しています。'
   },
   // ----- 三つの柱 / BUSINESS (Home) -----
   business: [{
@@ -113,6 +114,14 @@ window.siteDataJa = {
     accent: '#8a6d3b',
     key: '価値を捉える',
     img: 'assets/re-com.png'
+  }, {
+    tag: 'Re.Nova',
+    jp: '空き家再生事業',
+    en: 'Renovation / Machizukuri',
+    body: ['使われなくなった家を、もう一度まちへ返す。', '空き家の利活用と再生からまちづくりを進め、', '地域の彩りを取りもどします。'],
+    accent: SITE_COLORS.taisha,
+    key: '彩りを取りもどす',
+    img: 'assets/re-nova.jpg'
   }],
   // ----- 歩み / TIMELINE (Home) -----
   timeline: [['2024.12', '地方創生アイデアソン', 'Online', 'assets/event-2024-12.jpg'], ['2025.03', '地方創生ビジコン', '東京スクエアガーデン', 'assets/event-2025-03.jpg'], ['2025.09', '第1回ビジコン in 秋保', '宮城・蘭亭旅館', 'assets/event-2025-09-akiu.jpg'], ['2025.09', '地域創生×国際交流', 'Online', 'assets/event-2025-09-kokusai.jpg'], ['2025.12', '地方産品大忘年会', '東京スクエアガーデン', 'assets/event-2025-12.jpg'], ['2026.03', '第2回ビジコン in 蔵王', 'メルキュール宮城蔵王', 'assets/event-2026-03.jpg'], ['2026.08', 'Event Lab オンライン交流会', 'Online', 'assets/event-2026-08.jpg'], ['2026.09', '親子でDIY in 浦佐', 'URASA HOTEIYA', 'assets/event-2026-09-diy.jpg'], ['2026.09', '第2回 次につながる交流会', 'Online', 'assets/event-2026-09-meetup.jpg'], ['2026.10', '湯沢の旅 フィールドワーク', '新潟・湯沢町', 'assets/event-2026-10-yuzawa.jpg'], ['2026.11', '六日町松下村塾 プレリリース', 'ハイブリッド開催', 'assets/event-2026-11-shokasonjuku.jpg']],
@@ -158,7 +167,7 @@ window.siteDataJa = {
   },
   // ----- COMPANY -----
   company: {
-    lead: '会社情報と、行なっている四つの事業。新潟県南魚沼市に本社を置く地方創生商社としての設計図をお示しします。',
+    lead: '会社情報と、行なっている五つの事業。新潟県南魚沼市に本社を置く地方創生商社としての設計図をお示しします。',
     info: {
       founded: '2024年10月09日',
       officers: '4名',
@@ -184,11 +193,16 @@ window.siteDataJa = {
       jp: 'DX&AX事業',
       body: 'コミュニティではAI人材創出・AIリテラシー研修、企業研修ではAIコンサル・AIセミナーを提供します。',
       color: '#8a6d3b'
+    }, {
+      tag: 'Re.Nova',
+      jp: '空き家再生事業',
+      body: '空き家の利活用と再生を起点としたまちづくり。使われなくなった家を地域の担い手とともに再生し、町並みと暮らしに地域の彩りを取りもどします。',
+      color: SITE_COLORS.taisha
     }]
   },
   // ----- BUSINESS OVERVIEW (事業概要ページ / 組織図) -----
   businessTree: {
-    lead: '木の根のように広がる事業構造。四つの事業が独立しながら、人と資金の循環をなしています。',
+    lead: '木の根のように広がる事業構造。五つの事業が独立しながら、人と資金の循環をなしています。',
     footer: '活動エリア：魚沼（南魚沼市・湯沢町）／宮城／東京。今後、ご縁のある各地方地域へ拡大',
     tagline: '地域・人・未来をつなぎ、それぞれに価値を見出す',
     units: [{
@@ -251,6 +265,20 @@ window.siteDataJa = {
       }, {
         name: '企業研修',
         items: ['AIコンサル', 'AIセミナー']
+      }]
+    }, {
+      tag: 'Re.Nova',
+      jp: '空き家再生事業',
+      color: SITE_COLORS.taisha,
+      groups: [{
+        name: '利活用',
+        items: ['空き家の調査と活用提案', '所有者と担い手のマッチング', '利活用プランの設計']
+      }, {
+        name: '再生',
+        items: ['改修・リノベーション', '地域の担い手との共同施工', '再生後の運営支援']
+      }, {
+        name: 'まちづくり',
+        items: ['町並みの再生', '地域住民との合意形成', '人が集まる場づくり']
       }]
     }]
   },

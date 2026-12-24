@@ -258,11 +258,11 @@ function MobileHome() {
         </p>
       </div>
 
-      {/* BUSINESS — 四つの柱 */}
+      {/* BUSINESS — 五つの柱 */}
       <div className="sai-reveal" style={{ padding: '64px 24px', background: saiVeil(mPalette.paper) }}>
         <div style={{ marginBottom: 36 }}>
           <h2 style={{ fontFamily: mFont.jpSerif, fontSize: 40, fontWeight: 400, margin: 0, color: saiOnPhoto(mPalette.ink), textShadow: saiShadow(), letterSpacing: '0.04em' }}>
-            {window.t('四つの')}<span style={{ color: saiOnPhoto(mPalette.akane) }}>{window.t('柱')}</span>
+            {window.t('五つの')}<span style={{ color: saiOnPhoto(mPalette.akane) }}>{window.t('柱')}</span>
           </h2>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>

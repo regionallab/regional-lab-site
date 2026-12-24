@@ -290,7 +290,7 @@ function SaiHero() {
       color: saiPalette.ink,
       margin: 0
     }
-  }, window.t('イベント、コミュニティ、アパレル、DX&AX。'), /*#__PURE__*/React.createElement("br", null), window.t('四つの事業で、地方創生を立体的に描く。'))), /*#__PURE__*/React.createElement("div", {
+  }, window.t('イベント、コミュニティ、アパレル、DX&AX、空き家再生。'), /*#__PURE__*/React.createElement("br", null), window.t('五つの事業で、地方創生を立体的に描く。'))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 12,
@@ -456,14 +456,14 @@ function SaiBusiness() {
       textShadow: saiShadow(),
       letterSpacing: '0.04em'
     }
-  }, window.t('四つの'), /*#__PURE__*/React.createElement("span", {
+  }, window.t('五つの'), /*#__PURE__*/React.createElement("span", {
     style: {
       color: saiOnPhoto(saiPalette.akane)
     }
   }, window.t('柱')))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
       gap: 24
     }
   }, items.map((s, i) => /*#__PURE__*/React.createElement("div", {

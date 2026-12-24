@@ -59,7 +59,7 @@ function bizScrollTo(id, offset) {
 }
 
 // ---------------------------------------------------------
-// 冒頭のインデックス — 四事業を一望し、各事業へ移動する
+// 冒頭のインデックス — 五事業を一望し、各事業へ移動する
 // ---------------------------------------------------------
 function BizIndexCard({
   unit,
@@ -309,7 +309,7 @@ function SaiBusinessPage() {
     className: "sai-reveal-each",
     style: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
       gap: 16
     }
   }, t.units.map((u, i) => /*#__PURE__*/React.createElement(BizIndexCard, {

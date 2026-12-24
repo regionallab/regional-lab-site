@@ -126,7 +126,7 @@ function SaiHero() {
       }}>
         <div style={{ background: saiPalette.paper, padding: '16px 24px', maxWidth: 380, border: `1px solid ${saiPalette.ink}22` }}>
           <p style={{ fontFamily: saiFont.jpSerif, fontSize: 14, lineHeight: 1.9, color: saiPalette.ink, margin: 0 }}>
-            {window.t('イベント、コミュニティ、アパレル、DX&AX。')}<br/>{window.t('四つの事業で、地方創生を立体的に描く。')}
+            {window.t('イベント、コミュニティ、アパレル、DX&AX、空き家再生。')}<br/>{window.t('五つの事業で、地方創生を立体的に描く。')}
           </p>
         </div>
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end' }}>
@@ -206,10 +206,10 @@ function SaiBusiness() {
     <div id="business-section" className="sai-reveal" style={{ background: saiVeil(saiPalette.paper), padding: '120px 56px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 64 }}>
         <h2 style={{ fontFamily: saiFont.jpSerif, fontSize: 64, fontWeight: 400, margin: 0, color: saiOnPhoto(saiPalette.ink), textShadow: saiShadow(), letterSpacing: '0.04em' }}>
-          {window.t('四つの')}<span style={{ color: saiOnPhoto(saiPalette.akane) }}>{window.t('柱')}</span>
+          {window.t('五つの')}<span style={{ color: saiOnPhoto(saiPalette.akane) }}>{window.t('柱')}</span>
         </h2>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 24 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 24 }}>
         {items.map((s, i) => (
           <div key={s.tag} style={{ background: saiPalette.paperDeep, padding: 28, position: 'relative', display: 'flex', flexDirection: 'column' }}>
             {s.img ? (

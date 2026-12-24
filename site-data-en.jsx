@@ -13,6 +13,7 @@ const NEWS_CATS_EN = { 'イベント': 'EVENT', 'プロダクト': 'PRODUCT', '�
     { jp: 'Community', body: ['A selective, invitation-based community offering', 'business knowledge, company research, 1-on-1s with founders and coaching.', 'By graduation, every member has become someone.', 'That is the future we commit to.'], key: 'Become someone' },
     { jp: 'Apparel', body: ['Rebuilding regional crafts for modern demand.', 'As a brand Japan can be proud of,', 'we keep tradition and future in tangible form.'], key: 'Keep it in form' },
     { jp: 'DX & AX', body: ['We recognise the value of what remains analogue in the regions,', 'and solve the problems that analogue creates', 'without losing that value.'], key: 'Capture the value' },
+    { jp: 'Renovation', body: ['Returning houses that fell out of use back to the town.', 'Starting from the reuse and renovation of vacant houses,', 'we bring the colors of the region back.'], key: 'Bring the colors back' },
   ];
 
   const timeline = [
@@ -41,6 +42,7 @@ const NEWS_CATS_EN = { 'イベント': 'EVENT', 'プロダクト': 'PRODUCT', '�
     { jp: 'Community', body: 'A membership community built on business education: free Growth, screened Standard, invitation-only Prime, the fee-free Muikamachi Shoka Sonjuku, plus programmes for companies, developing people who can execute.' },
     { jp: 'Apparel', body: 'Rebuilding regional crafts for modern demand. E-commerce and retail in Japan, e-commerce first then Singapore abroad, keeping value in tangible form.' },
     { jp: 'DX & AX', body: 'For communities: AI talent development and AI literacy training. For companies: AI consulting and AI seminars.' },
+    { jp: 'Renovation', body: 'Machizukuri that starts from the reuse and renovation of vacant houses. Working with local hands, we restore houses that fell out of use and bring color back to the streets and to daily life.' },
   ];
 
   const treeUnits = [
@@ -74,6 +76,14 @@ const NEWS_CATS_EN = { 'イベント': 'EVENT', 'プロダクト': 'PRODUCT', '�
       groups: [
         { name: 'Community', items: ['AI talent development', 'AI literacy training', 'E-learning material support'] },
         { name: 'Corporate training', items: ['AI consulting', 'AI seminars'] },
+      ],
+    },
+    {
+      jp: 'Renovation',
+      groups: [
+        { name: 'Reuse', items: ['Surveying vacant houses and proposing uses', 'Matching owners with people to run them', 'Designing the reuse plan'] },
+        { name: 'Renovation', items: ['Refurbishment and renovation', 'Building together with local hands', 'Operational support after renovation'] },
+        { name: 'Machizukuri', items: ['Restoring the streetscape', 'Building consensus with residents', 'Creating places where people gather'] },
       ],
     },
   ];
@@ -161,13 +171,13 @@ const NEWS_CATS_EN = { 'イベント': 'EVENT', 'プロダクト': 'PRODUCT', '�
         ['The ', 'foundation', 'akane', ' of Japan,'],
         ['coloring the regions’ ', 'future', 'ai', '.'],
       ],
-      body: 'Headquartered in Minamiuonuma, Niigata, we are a regional revitalization trading company operating across Uonuma (Minamiuonuma and Yuzawa), Miyagi and Tokyo. Events, community, apparel and DX & AX: four businesses that describe regional revitalization in three dimensions.',
+      body: 'Headquartered in Minamiuonuma, Niigata, we are a regional revitalization trading company operating across Uonuma (Minamiuonuma and Yuzawa), Miyagi and Tokyo. Events, community, apparel, DX & AX and renovation: five businesses that describe regional revitalization in three dimensions.',
     },
     consulting: {
       eyebrow: 'CONSULTING',
       scope: 'ORGANISATION / HR / REGION / CORPORATE',
       heading: ['Coloring the ', 'future', ' through consulting.'],
-      body: 'Four businesses, centred on consulting across HR, regional, organisational and corporate domains.',
+      body: 'Five businesses, centred on consulting across HR, regional, organisational and corporate domains.',
     },
     business: ja.business.map((b, i) => ({ ...b, jp: business[i].jp, body: business[i].body, key: business[i].key })),
     timeline: ja.timeline.map((t, i) => [timeline[i][0], timeline[i][1], timeline[i][2], t[3], t[4]]),
@@ -193,7 +203,7 @@ const NEWS_CATS_EN = { 'イベント': 'EVENT', 'プロダクト': 'PRODUCT', '�
       members: ja.about.members.map((m, i) => ({ ...m, role: members[i].role, jp: members[i].jp, en: members[i].en, bio: members[i].bio })),
     },
     company: {
-      lead: 'Business information and our four businesses: the blueprint of a regional revitalization trading company headquartered in Minamiuonuma, Niigata.',
+      lead: 'Business information and our five businesses: the blueprint of a regional revitalization trading company headquartered in Minamiuonuma, Niigata.',
       info: {
         founded: 'October 9, 2024',
         officers: '4',
@@ -205,7 +215,7 @@ const NEWS_CATS_EN = { 'イベント': 'EVENT', 'プロダクト': 'PRODUCT', '�
       services: ja.company.services.map((s, i) => ({ ...s, jp: services[i].jp, body: services[i].body })),
     },
     businessTree: {
-      lead: 'A business structure that spreads like the roots of a tree. Four businesses stand alone, yet circulate people and capital between them.',
+      lead: 'A business structure that spreads like the roots of a tree. Five businesses stand alone, yet circulate people and capital between them.',
       footer: 'Areas of activity: Uonuma (Minamiuonuma / Yuzawa) / Miyagi / Tokyo. Expanding to other regions as relationships grow',
       tagline: 'Connecting regions, people and the future, finding value in each',
       units: ja.businessTree.units.map((u, i) => ({ ...u, jp: treeUnits[i].jp, groups: treeUnits[i].groups })),

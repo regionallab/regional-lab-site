@@ -24,8 +24,8 @@ const SAI_EN = {
   '地方の未来を、': 'Coloring the future',
   '彩る組織へ': 'of regional Japan',
   '事業を見る →': 'Our business →',
-  'イベント、コミュニティ、アパレル、DX&AX。': 'Events, community, apparel, DX & AX.',
-  '四つの事業で、地方創生を立体的に描く。': 'Four businesses, one three-dimensional approach to regional revitalization.',
+  'イベント、コミュニティ、アパレル、DX&AX、空き家再生。': 'Events, community, apparel, DX & AX, renovation.',
+  '五つの事業で、地方創生を立体的に描く。': 'Five businesses, one three-dimensional approach to regional revitalization.',
 
   // mission
   '理念 / 使命 / 展望': 'Philosophy / Mission / Vision',
@@ -40,7 +40,7 @@ const SAI_EN = {
   '地方の未来を彩る組織へ。': 'an organization that colors the future of regional Japan.',
 
   // business (home)
-  '四つの': 'Four ',
+  '五つの': 'Five ',
   '柱': 'Pillars',
 
   // timeline

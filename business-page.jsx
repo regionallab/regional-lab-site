@@ -43,7 +43,7 @@ function bizScrollTo(id, offset) {
 }
 
 // ---------------------------------------------------------
-// 冒頭のインデックス — 四事業を一望し、各事業へ移動する
+// 冒頭のインデックス — 五事業を一望し、各事業へ移動する
 // ---------------------------------------------------------
 function BizIndexCard({ unit, index }) {
   return (
@@ -174,7 +174,7 @@ function SaiBusinessPage() {
       <SaiPageHeader no="06" jp={window.t('事業概要')} en="Business" lead={t.lead} />
 
       <div className="sai-reveal-each" style={{ padding: '64px 56px 0' }}>
-        <div className="sai-reveal-each" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 16 }}>
+        <div className="sai-reveal-each" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 16 }}>
           {t.units.map((u, i) => <BizIndexCard key={u.tag} unit={u} index={i} />)}
         </div>
       </div>

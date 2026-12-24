@@ -609,7 +609,7 @@ function MobileHome() {
       textShadow: saiShadow(),
       letterSpacing: '0.04em'
     }
-  }, window.t('四つの'), /*#__PURE__*/React.createElement("span", {
+  }, window.t('五つの'), /*#__PURE__*/React.createElement("span", {
     style: {
       color: saiOnPhoto(mPalette.akane)
     }

@@ -27,6 +27,10 @@ window.siteDataEn = function () {
     jp: 'DX & AX',
     body: ['We recognise the value of what remains analogue in the regions,', 'and solve the problems that analogue creates', 'without losing that value.'],
     key: 'Capture the value'
+  }, {
+    jp: 'Renovation',
+    body: ['Returning houses that fell out of use back to the town.', 'Starting from the reuse and renovation of vacant houses,', 'we bring the colors of the region back.'],
+    key: 'Bring the colors back'
   }];
   const timeline = [['2024.12', 'Regional Ideathon', 'Online'], ['2025.03', 'Regional Business Contest', 'Tokyo Square Garden'], ['2025.09', '1st Business Contest in Akiu', 'Rantei, Miyagi'], ['2025.09', 'Regional × International Exchange', 'Online'], ['2025.12', 'Regional Products Year-End Gathering', 'Tokyo Square Garden'], ['2026.03', '2nd Business Contest in Zao', 'Mercure Miyagi Zao'], ['2026.08', 'Event Lab Online Meetup', 'Online'], ['2026.09', 'Family DIY in Urasa', 'URASA HOTEIYA'], ['2026.09', '2nd “Next Step” Meetup', 'Online'], ['2026.10', 'Yuzawa Fieldwork', 'Niigata, Yuzawa'], ['2026.11', 'Muikamachi Shoka Sonjuku Pre-release', 'Online & on-site']];
   const members = [{
@@ -62,6 +66,9 @@ window.siteDataEn = function () {
   }, {
     jp: 'DX & AX',
     body: 'For communities: AI talent development and AI literacy training. For companies: AI consulting and AI seminars.'
+  }, {
+    jp: 'Renovation',
+    body: 'Machizukuri that starts from the reuse and renovation of vacant houses. Working with local hands, we restore houses that fell out of use and bring color back to the streets and to daily life.'
   }];
   const treeUnits = [{
     jp: 'Events',
@@ -115,6 +122,18 @@ window.siteDataEn = function () {
     }, {
       name: 'Corporate training',
       items: ['AI consulting', 'AI seminars']
+    }]
+  }, {
+    jp: 'Renovation',
+    groups: [{
+      name: 'Reuse',
+      items: ['Surveying vacant houses and proposing uses', 'Matching owners with people to run them', 'Designing the reuse plan']
+    }, {
+      name: 'Renovation',
+      items: ['Refurbishment and renovation', 'Building together with local hands', 'Operational support after renovation']
+    }, {
+      name: 'Machizukuri',
+      items: ['Restoring the streetscape', 'Building consensus with residents', 'Creating places where people gather']
     }]
   }];
   const articles = [{
@@ -177,13 +196,13 @@ window.siteDataEn = function () {
     },
     mission: {
       heading: [['The ', 'foundation', 'akane', ' of Japan,'], ['coloring the regions’ ', 'future', 'ai', '.']],
-      body: 'Headquartered in Minamiuonuma, Niigata, we are a regional revitalization trading company operating across Uonuma (Minamiuonuma and Yuzawa), Miyagi and Tokyo. Events, community, apparel and DX & AX: four businesses that describe regional revitalization in three dimensions.'
+      body: 'Headquartered in Minamiuonuma, Niigata, we are a regional revitalization trading company operating across Uonuma (Minamiuonuma and Yuzawa), Miyagi and Tokyo. Events, community, apparel, DX & AX and renovation: five businesses that describe regional revitalization in three dimensions.'
     },
     consulting: {
       eyebrow: 'CONSULTING',
       scope: 'ORGANISATION / HR / REGION / CORPORATE',
       heading: ['Coloring the ', 'future', ' through consulting.'],
-      body: 'Four businesses, centred on consulting across HR, regional, organisational and corporate domains.'
+      body: 'Five businesses, centred on consulting across HR, regional, organisational and corporate domains.'
     },
     business: ja.business.map((b, i) => ({
       ...b,
@@ -212,7 +231,7 @@ window.siteDataEn = function () {
       }))
     },
     company: {
-      lead: 'Business information and our four businesses: the blueprint of a regional revitalization trading company headquartered in Minamiuonuma, Niigata.',
+      lead: 'Business information and our five businesses: the blueprint of a regional revitalization trading company headquartered in Minamiuonuma, Niigata.',
       info: {
         founded: 'October 9, 2024',
         officers: '4',
@@ -225,7 +244,7 @@ window.siteDataEn = function () {
       }))
     },
     businessTree: {
-      lead: 'A business structure that spreads like the roots of a tree. Four businesses stand alone, yet circulate people and capital between them.',
+      lead: 'A business structure that spreads like the roots of a tree. Five businesses stand alone, yet circulate people and capital between them.',
       footer: 'Areas of activity: Uonuma (Minamiuonuma / Yuzawa) / Miyagi / Tokyo. Expanding to other regions as relationships grow',
       tagline: 'Connecting regions, people and the future, finding value in each',
       units: ja.businessTree.units.map((u, i) => ({
