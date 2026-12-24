@@ -6,7 +6,7 @@
 const BACKDROP_DEFAULTS = {
   interval: 13000,
   // 1枚を映す時間（ms）
-  fade: 3600,
+  fade: 2000,
   // クロスフェードにかける時間（ms）
   zoomFrom: 1.08,
   // 映り始めの拡大率（横に流すための余白をここで確保する）
@@ -202,7 +202,7 @@ function Backdrop() {
     })
   }), /*#__PURE__*/React.createElement("div", {
     key: 'in-' + tick,
-    className: "sai-bd-in",
+    className: tick === 0 ? 'sai-bd-first' : 'sai-bd-in',
     style: Object.assign({}, layer, {
       backgroundImage: `url("${cur}")`
     })
@@ -214,6 +214,9 @@ function Backdrop() {
       opacity: cfg.scrim
     }
   }), /*#__PURE__*/React.createElement("style", null, `
+        /* ページを開いた直後の1枚目。暗い地で待たせないよう、短く明ける */
+        .sai-bd-first { animation: saiBdIn 650ms ease-out both,
+                                 saiBdZoom ${cfg.interval + cfg.fade}ms linear both; }
         .sai-bd-in  { animation: saiBdIn ${cfg.fade}ms ease-in-out both,
                                  saiBdZoom ${cfg.interval + cfg.fade}ms linear both; }
         .sai-bd-out { animation: saiBdOut ${cfg.fade}ms ease-in-out both,

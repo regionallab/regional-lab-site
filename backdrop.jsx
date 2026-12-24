@@ -4,7 +4,7 @@
 
 const BACKDROP_DEFAULTS = {
   interval: 13000,  // 1枚を映す時間（ms）
-  fade: 3600,       // クロスフェードにかける時間（ms）
+  fade: 2000,       // クロスフェードにかける時間（ms）
   zoomFrom: 1.08,   // 映り始めの拡大率（横に流すための余白をここで確保する）
   zoom: 1.30,       // 表示の終わりまでにここまでゆっくり拡大する
   driftX: -3.0,     // 表示中に横へ流す量（要素幅に対する％）
@@ -164,12 +164,15 @@ function Backdrop() {
             <div key={'out-' + tick} className="sai-bd-out"
               style={Object.assign({}, layer, { backgroundImage: `url("${prev}")` })} />
           )}
-          <div key={'in-' + tick} className="sai-bd-in"
+          <div key={'in-' + tick} className={tick === 0 ? 'sai-bd-first' : 'sai-bd-in'}
             style={Object.assign({}, layer, { backgroundImage: `url("${cur}")` })} />
         </React.Fragment>
       )}
       <div style={{ position: 'absolute', inset: 0, background: cfg.scrimColor, opacity: cfg.scrim }} />
       <style>{`
+        /* ページを開いた直後の1枚目。暗い地で待たせないよう、短く明ける */
+        .sai-bd-first { animation: saiBdIn 650ms ease-out both,
+                                 saiBdZoom ${cfg.interval + cfg.fade}ms linear both; }
         .sai-bd-in  { animation: saiBdIn ${cfg.fade}ms ease-in-out both,
                                  saiBdZoom ${cfg.interval + cfg.fade}ms linear both; }
         .sai-bd-out { animation: saiBdOut ${cfg.fade}ms ease-in-out both,

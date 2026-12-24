@@ -43,9 +43,15 @@ function uAsset(path) {
 function uApplyPhotos(unit) {
   if (!unit || !unit.photos || !unit.photos.length) return;
   [window.siteDataJa, window.siteDataEn].forEach(d => {
-    if (d && d.backdrop) d.backdrop = Object.assign({}, d.backdrop, {
-      photos: unit.photos.map(uAsset)
-    });
+    if (d && d.backdrop) {
+      // 専用サイトは本文がパネルの上に乗るので、写真を暗く締めすぎない。
+      // 入りも短くして、開いた瞬間に風景が見えるようにする。
+      d.backdrop = Object.assign({}, d.backdrop, {
+        photos: unit.photos.map(uAsset),
+        scrim: 0.3,
+        fade: 1800
+      });
+    }
   });
 }
 
@@ -333,16 +339,38 @@ function UnitChoice({
     style: {
       display: 'grid',
       gridTemplateColumns: narrow ? '1fr' : 'repeat(2, minmax(0, 1fr))',
-      gap: narrow ? 14 : 22
+      gap: narrow ? 16 : 26
     }
-  }, block.items.map(it => {
+  }, block.items.map((it, n) => {
+    // list を持つものはそれを、なければ同名の中身一覧を出す
     const g = (unit.groups || []).find(x => x.name === it.tag);
+    const rows = it.list || (g ? g.items.map(x => ({
+      name: x
+    })) : null);
     return /*#__PURE__*/React.createElement("div", {
       key: it.tag,
       style: {
         background: uPal.paper,
-        borderTop: `3px solid ${unit.color}`,
-        padding: narrow ? '20px 18px 22px' : '30px 28px 32px'
+        padding: narrow ? '22px 20px 24px' : '34px 30px 34px',
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column'
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        position: 'absolute',
+        left: 0,
+        top: 0,
+        width: '100%',
+        height: 3,
+        background: unit.color
+      }
+    }), /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: 'flex',
+        alignItems: 'baseline',
+        justifyContent: 'space-between',
+        gap: 12
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
@@ -353,11 +381,19 @@ function UnitChoice({
       }
     }, it.to), /*#__PURE__*/React.createElement("div", {
       style: {
+        fontFamily: uFont.mono,
+        fontSize: 10.5,
+        letterSpacing: 3,
+        color: uPal.muted
+      }
+    }, '0' + (n + 1))), /*#__PURE__*/React.createElement("div", {
+      style: {
         fontFamily: uFont.jpAlt,
-        fontSize: narrow ? 28 : 36,
+        fontSize: narrow ? 30 : 40,
         color: uPal.ink,
         letterSpacing: '0.03em',
-        marginTop: 8
+        marginTop: 10,
+        lineHeight: 1.15
       }
     }, it.tag), /*#__PURE__*/React.createElement("div", {
       style: {
@@ -365,9 +401,26 @@ function UnitChoice({
         fontSize: 12.5,
         letterSpacing: 3,
         color: uPal.muted,
-        marginTop: 4
+        marginTop: 6
       }
-    }, it.jp), /*#__PURE__*/React.createElement("p", {
+    }, it.jp), it.meta && /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: 6,
+        marginTop: 14
+      }
+    }, it.meta.map(m => /*#__PURE__*/React.createElement("span", {
+      key: m,
+      style: {
+        padding: '4px 10px',
+        border: `1px solid ${unit.color}59`,
+        color: unit.color,
+        fontFamily: uFont.jpSerif,
+        fontSize: 10.5,
+        letterSpacing: 1.5
+      }
+    }, m))), /*#__PURE__*/React.createElement("p", {
       style: {
         margin: '16px 0 0',
         fontFamily: uFont.jpSerif,
@@ -375,33 +428,255 @@ function UnitChoice({
         lineHeight: 2,
         color: uPal.ink
       }
-    }, it.body), g && /*#__PURE__*/React.createElement("ul", {
+    }, it.body), it.listTitle && /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: 12,
+        margin: '26px 0 2px',
+        fontFamily: uFont.jpSerif,
+        fontSize: 11.5,
+        letterSpacing: 3,
+        color: unit.color
+      }
+    }, it.listTitle, /*#__PURE__*/React.createElement("span", {
+      style: {
+        flex: 1,
+        height: 1,
+        background: `${unit.color}3d`
+      }
+    })), rows && /*#__PURE__*/React.createElement("ul", {
       style: {
         listStyle: 'none',
-        margin: '18px 0 0',
+        margin: '10px 0 0',
         padding: 0
       }
-    }, g.items.map((x, i) => /*#__PURE__*/React.createElement("li", {
-      key: x,
+    }, rows.map((x, i) => /*#__PURE__*/React.createElement("li", {
+      key: x.name,
       style: {
-        fontFamily: uFont.jpSerif,
-        fontSize: 13,
-        lineHeight: 1.8,
-        color: uPal.ink,
-        padding: '8px 0',
-        borderTop: i === 0 ? `1px solid ${uPal.ink}1f` : `1px solid ${uPal.ink}14`,
-        display: 'flex',
+        padding: '12px 0',
+        borderTop: `1px solid ${uPal.ink}${i === 0 ? '1f' : '14'}`,
+        display: 'grid',
+        gridTemplateColumns: '18px 1fr',
         gap: 10
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        color: unit.color
+        fontFamily: uFont.mono,
+        fontSize: 10,
+        color: unit.color,
+        paddingTop: 4
       }
-    }, "\u2014"), x))));
+    }, (i + 1 < 10 ? '0' : '') + (i + 1)), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontFamily: uFont.jpAlt,
+        fontSize: narrow ? 14.5 : 15.5,
+        color: uPal.ink,
+        letterSpacing: '0.04em'
+      }
+    }, x.name), x.body && /*#__PURE__*/React.createElement("p", {
+      style: {
+        margin: '6px 0 0',
+        fontFamily: uFont.jpSerif,
+        fontSize: 12.5,
+        lineHeight: 1.95,
+        color: uPal.muted
+      }
+    }, x.body))))));
   }))));
 }
 
-// 三つのクラス（Re.Lab）。右へ行くほど上がる階段で見せる。
+// 三つのクラス（Re.Lab）。下から積み上がる形で、定員と距離の近さを見せる
+function UnitPyramid({
+  block,
+  unit,
+  narrow
+}) {
+  const items = block.items;
+  return /*#__PURE__*/React.createElement("div", {
+    style: uPanel({
+      background: uPal.paperDeep,
+      padding: narrow ? '40px 24px 44px' : '84px 56px 88px'
+    })
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 1040,
+      margin: '0 auto'
+    }
+  }, /*#__PURE__*/React.createElement(UnitHead, {
+    en: "THREE CLASSES",
+    title: block.title,
+    lead: block.lead,
+    color: unit.color,
+    narrow: narrow
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: narrow ? 8 : 10
+    }
+  }, items.map((it, i) => {
+    // 地の濃さだけを変える。文字の読みやすさは落とさない
+    const shade = ['', 'd9', 'b3'][i] || '';
+    return /*#__PURE__*/React.createElement("div", {
+      key: it.name,
+      style: {
+        width: narrow ? '100%' : it.width + '%',
+        background: unit.color + shade,
+        color: uPal.paper,
+        padding: narrow ? '14px 16px' : '18px 28px',
+        display: 'flex',
+        alignItems: 'baseline',
+        justifyContent: 'space-between',
+        gap: narrow ? 10 : 20,
+        flexWrap: 'wrap'
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'flex',
+        alignItems: 'baseline',
+        gap: narrow ? 10 : 16,
+        minWidth: 0
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontFamily: uFont.mono,
+        fontSize: narrow ? 11 : 12.5,
+        letterSpacing: 3
+      }
+    }, it.name), /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontFamily: uFont.jpAlt,
+        fontSize: narrow ? 16 : 19,
+        letterSpacing: '0.08em'
+      }
+    }, it.jp)), /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'flex',
+        alignItems: 'baseline',
+        gap: narrow ? 10 : 18,
+        fontFamily: uFont.jpSerif
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: narrow ? 11 : 12,
+        letterSpacing: 1.5,
+        opacity: 0.85
+      }
+    }, it.cap), /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: narrow ? 13 : 15,
+        letterSpacing: 1
+      }
+    }, it.price, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 10.5,
+        marginLeft: 5,
+        opacity: 0.8
+      }
+    }, it.tax))));
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontSize: 11,
+      letterSpacing: 3,
+      color: uPal.muted,
+      marginTop: 4,
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 28,
+      height: 1,
+      background: `${uPal.ink}33`
+    }
+  }), "\u571F\u53F0\u306F\u30B0\u30ED\u30FC\u30B9\u3002\u4E0A\u306B\u3044\u304F\u307B\u3069\u3001\u5B9A\u54E1\u304C\u7D5E\u3089\u308C\u307E\u3059", /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 28,
+      height: 1,
+      background: `${uPal.ink}33`
+    }
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: narrow ? '1fr' : 'repeat(3, 1fr)',
+      gap: narrow ? 0 : 1,
+      background: `${uPal.ink}1f`,
+      marginTop: narrow ? 28 : 44
+    }
+  }, items.map((it, i) => /*#__PURE__*/React.createElement("div", {
+    key: it.name,
+    style: {
+      background: uPal.paper,
+      padding: narrow ? '22px 18px' : '26px 24px 28px',
+      borderTop: narrow && i > 0 ? `1px solid ${uPal.ink}1f` : 'none'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'baseline',
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 9,
+      height: 9,
+      background: unit.color + (['', 'd9', 'b3'][i] || ''),
+      display: 'inline-block'
+    }
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: uFont.jpAlt,
+      fontSize: narrow ? 19 : 21,
+      color: uPal.ink,
+      letterSpacing: '0.08em'
+    }
+  }, it.jp)), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: '12px 0 14px',
+      fontFamily: uFont.jpSerif,
+      fontSize: 13,
+      lineHeight: 1.95,
+      color: uPal.ink
+    }
+  }, it.body), /*#__PURE__*/React.createElement("ul", {
+    style: {
+      listStyle: 'none',
+      margin: 0,
+      padding: 0
+    }
+  }, it.perks.map((x, j) => /*#__PURE__*/React.createElement("li", {
+    key: x,
+    style: {
+      fontFamily: uFont.jpSerif,
+      fontSize: 12.5,
+      lineHeight: 1.8,
+      color: uPal.muted,
+      padding: '9px 0',
+      borderTop: `1px solid ${uPal.ink}${j === 0 ? '1f' : '14'}`,
+      display: 'flex',
+      gap: 9
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: unit.color
+    }
+  }, "\u2014"), x)))))), block.note && /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: narrow ? '24px 0 0' : '32px 0 0',
+      paddingTop: 16,
+      borderTop: `1px solid ${uPal.ink}1f`,
+      fontFamily: uFont.jpSerif,
+      fontSize: 12,
+      lineHeight: 2,
+      color: uPal.muted,
+      maxWidth: 820
+    }
+  }, block.note)));
+}
 function UnitTiers({
   block,
   unit,
@@ -967,6 +1242,96 @@ function UnitMap({
   }, block.note)))));
 }
 
+// 織りの動き。越後上布の映像が届くまで、ここで手を動かす代わりをする。
+// 経糸を立て、緯糸が左右に往復しながら布が織り上がっていく。
+function UnitWeave({
+  color,
+  narrow
+}) {
+  const warps = narrow ? 30 : 56; // 経糸の本数
+  const wefts = narrow ? 22 : 34; // 緯糸の本数
+  const W = 1000;
+  const H = 420;
+  const gap = W / (warps + 1);
+  const row = H / (wefts + 1);
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      inset: 0,
+      overflow: 'hidden'
+    }
+  }, /*#__PURE__*/React.createElement("svg", {
+    viewBox: `0 0 ${W} ${H}`,
+    preserveAspectRatio: "xMidYMid slice",
+    style: {
+      width: '100%',
+      height: '100%',
+      display: 'block'
+    },
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("g", {
+    stroke: color,
+    strokeOpacity: "0.2",
+    strokeWidth: "0.9"
+  }, Array.from({
+    length: warps
+  }).map((_, i) => /*#__PURE__*/React.createElement("line", {
+    key: 'wa' + i,
+    x1: (i + 1) * gap,
+    y1: "0",
+    x2: (i + 1) * gap,
+    y2: H
+  }))), /*#__PURE__*/React.createElement("g", {
+    stroke: color,
+    strokeOpacity: "0.5",
+    strokeWidth: "2.2",
+    strokeLinecap: "round"
+  }, Array.from({
+    length: wefts
+  }).map((_, i) => /*#__PURE__*/React.createElement("line", {
+    key: 'we' + i,
+    className: "sai-weft",
+    x1: "0",
+    y1: H - (i + 1) * row,
+    x2: W,
+    y2: H - (i + 1) * row,
+    style: {
+      animationDelay: (i * 0.3).toFixed(2) + 's'
+    }
+  }))), /*#__PURE__*/React.createElement("g", {
+    className: "sai-shuttle"
+  }, /*#__PURE__*/React.createElement("ellipse", {
+    cx: "0",
+    cy: H / 2,
+    rx: "26",
+    ry: "5",
+    fill: color,
+    opacity: "0.5"
+  }))), /*#__PURE__*/React.createElement("style", null, `
+        .sai-weft {
+          stroke-dasharray: ${W};
+          stroke-dashoffset: ${W};
+          animation: saiWeft ${(wefts * 0.3 + 3).toFixed(2)}s linear infinite;
+        }
+        @keyframes saiWeft {
+          0%   { stroke-dashoffset: ${W}; opacity: 0; }
+          6%   { opacity: 1; }
+          34%  { stroke-dashoffset: 0; opacity: 1; }
+          88%  { stroke-dashoffset: 0; opacity: 1; }
+          100% { stroke-dashoffset: 0; opacity: 0; }
+        }
+        .sai-shuttle { animation: saiShuttle 3.4s ease-in-out infinite alternate; }
+        @keyframes saiShuttle {
+          from { transform: translateX(40px); }
+          to   { transform: translateX(${W - 40}px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .sai-weft { animation: none; stroke-dashoffset: 0; }
+          .sai-shuttle { animation: none; }
+        }
+      `));
+}
+
 // 素材と、その仕事（Regional.）
 function UnitCraft({
   block,
@@ -1006,20 +1371,10 @@ function UnitCraft({
       alignItems: 'center',
       justifyContent: 'center'
     }
-  }, /*#__PURE__*/React.createElement("svg", {
-    "aria-hidden": "true",
-    style: {
-      position: 'absolute',
-      inset: 0,
-      width: '100%',
-      height: '100%',
-      opacity: 0.16
-    }
-  }, /*#__PURE__*/React.createElement("rect", {
-    width: "100%",
-    height: "100%",
-    fill: "url(#sai-asanoha)"
-  })), m.video ? /*#__PURE__*/React.createElement("video", {
+  }, !m.video && !m.poster && /*#__PURE__*/React.createElement(UnitWeave, {
+    color: unit.color,
+    narrow: narrow
+  }), m.video ? /*#__PURE__*/React.createElement("video", {
     src: uAsset(m.video),
     poster: m.poster ? uAsset(m.poster) : undefined,
     autoPlay: true,
@@ -1041,8 +1396,12 @@ function UnitCraft({
     }
   }) : /*#__PURE__*/React.createElement("div", {
     style: {
+      position: 'relative',
       textAlign: 'center',
-      padding: 24
+      padding: narrow ? '20px 18px' : '26px 40px',
+      background: `${uPal.paperDeep}e8`,
+      border: `1px solid ${unit.color}2e`,
+      maxWidth: 640
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -1497,6 +1856,11 @@ function UnitBlock({
     narrow: narrow
   });
   if (block.type === 'tiers') return /*#__PURE__*/React.createElement(UnitTiers, {
+    block: block,
+    unit: unit,
+    narrow: narrow
+  });
+  if (block.type === 'pyramid') return /*#__PURE__*/React.createElement(UnitPyramid, {
     block: block,
     unit: unit,
     narrow: narrow
