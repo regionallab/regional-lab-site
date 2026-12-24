@@ -48,6 +48,14 @@ const NEWS_CATS_EN = { 'イベント': 'EVENT', 'プロダクト': 'PRODUCT', '�
   const treeUnits = [
     {
       jp: 'Events',
+      mission: {
+        lead: 'An event, as a turning point in life.',
+        body: [
+          'Through our events we deliver impact, realisation, learning, encounters and emotion.',
+          'They also soften the barrier between you and regional Japan.',
+          'We offer you a bridge between the regions and the cities, through our events.',
+        ],
+      },
       groups: [
         { name: 'Event Lab', items: ['Event audience platform', 'Event production support', 'High-quality student community', 'E-learning material support'] },
         { name: 'Events', items: ['Regional business contests', 'Regional ideathons', 'Regional product exchanges', 'Minamiuonuma events'] },
@@ -56,6 +64,14 @@ const NEWS_CATS_EN = { 'イベント': 'EVENT', 'プロダクト': 'PRODUCT', '�
     },
     {
       jp: 'Community',
+      mission: {
+        lead: 'Walking alongside your career design, supporting your self-analysis.',
+        body: [
+          'We guarantee knowledge, information and experience a rank above, and beyond.',
+          'To know society, learn business; to learn business, know society.',
+          'We provide both.',
+        ],
+      },
       groups: [
         { branch: 'To C', name: 'Growth', items: ['Free community', 'Building experience', 'Building knowledge', 'Self-reflection support', 'E-learning material support'] },
         { branch: 'To C', name: 'Standard', items: ['Screened, paid community', 'Foundational knowledge', 'Current-affairs sessions', 'Company research sessions', '1-on-1 with founders', '1-on-1 coaching', 'Access to Event Lab'] },
@@ -66,6 +82,13 @@ const NEWS_CATS_EN = { 'イベント': 'EVENT', 'プロダクト': 'PRODUCT', '�
     },
     {
       jp: 'Apparel',
+      mission: {
+        lead: 'Bringing little-known traditional crafts to the world.',
+        body: [
+          'We put the spotlight on artisans and make visible the process, the thought, the mastery and the story behind each craft, so that it is not left to festivals and one-off occasions.',
+          'An understated Japanese elegance that belongs in everyday life.',
+        ],
+      },
       groups: [
         { name: 'Japan market', items: ['Products made from regional crafts', 'Wholesale of regional crafts', 'New brand development & sales', 'Retail / e-commerce'] },
         { name: 'Overseas market', items: ['Products made from Japanese crafts', 'Wholesale of Japanese crafts', 'Fusion products with local traditions', 'E-commerce → pop-up → wholesale', 'Expansion into Singapore'] },
@@ -73,6 +96,12 @@ const NEWS_CATS_EN = { 'イベント': 'EVENT', 'プロダクト': 'PRODUCT', '�
     },
     {
       jp: 'DX & AX',
+      mission: {
+        lead: 'Correcting the digital divide between the cities and the regions.',
+        body: [
+          'We match professional AX & DX companies in the cities with businesses in the regions, correct the information gap between city and region, and build the ground for Japan as a whole to catch up with the world.',
+        ],
+      },
       groups: [
         { name: 'Community', items: ['AI talent development', 'AI literacy training', 'E-learning material support'] },
         { name: 'Corporate training', items: ['AI consulting', 'AI seminars'] },
@@ -80,6 +109,12 @@ const NEWS_CATS_EN = { 'イベント': 'EVENT', 'プロダクト': 'PRODUCT', '�
     },
     {
       jp: 'Renovation',
+      mission: {
+        lead: 'We take on regional machizukuri through the renovation of empty houses.',
+        body: [
+          'Color returns to the town as the houses come back to life, uniting people, buildings and the town, and bringing the region\'s color back.',
+        ],
+      },
       groups: [
         { name: 'Reuse', items: ['Surveying vacant houses and proposing uses', 'Matching owners with people to run them', 'Designing the reuse plan'] },
         { name: 'Renovation', items: ['Refurbishment and renovation', 'Building together with local hands', 'Operational support after renovation'] },
@@ -218,7 +253,7 @@ const NEWS_CATS_EN = { 'イベント': 'EVENT', 'プロダクト': 'PRODUCT', '�
       lead: 'A business structure that spreads like the roots of a tree. Five businesses stand alone, yet circulate people and capital between them. Each business has its own site; the details live there.',
       footer: 'Areas of activity: Uonuma (Minamiuonuma / Yuzawa) / Miyagi / Tokyo. Expanding to other regions as relationships grow',
       tagline: 'Connecting regions, people and the future, finding value in each',
-      units: ja.businessTree.units.map((u, i) => ({ ...u, jp: treeUnits[i].jp, groups: treeUnits[i].groups })),
+      units: ja.businessTree.units.map((u, i) => ({ ...u, jp: treeUnits[i].jp, groups: treeUnits[i].groups, mission: treeUnits[i].mission })),
     },
     news: {
       lead: 'Products, events and media: the latest from Regional Lab.',

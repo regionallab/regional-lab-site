@@ -72,6 +72,10 @@ window.siteDataEn = function () {
   }];
   const treeUnits = [{
     jp: 'Events',
+    mission: {
+      lead: 'An event, as a turning point in life.',
+      body: ['Through our events we deliver impact, realisation, learning, encounters and emotion.', 'They also soften the barrier between you and regional Japan.', 'We offer you a bridge between the regions and the cities, through our events.']
+    },
     groups: [{
       name: 'Event Lab',
       items: ['Event audience platform', 'Event production support', 'High-quality student community', 'E-learning material support']
@@ -84,6 +88,10 @@ window.siteDataEn = function () {
     }]
   }, {
     jp: 'Community',
+    mission: {
+      lead: 'Walking alongside your career design, supporting your self-analysis.',
+      body: ['We guarantee knowledge, information and experience a rank above, and beyond.', 'To know society, learn business; to learn business, know society.', 'We provide both.']
+    },
     groups: [{
       branch: 'To C',
       name: 'Growth',
@@ -107,6 +115,10 @@ window.siteDataEn = function () {
     }]
   }, {
     jp: 'Apparel',
+    mission: {
+      lead: 'Bringing little-known traditional crafts to the world.',
+      body: ['We put the spotlight on artisans and make visible the process, the thought, the mastery and the story behind each craft, so that it is not left to festivals and one-off occasions.', 'An understated Japanese elegance that belongs in everyday life.']
+    },
     groups: [{
       name: 'Japan market',
       items: ['Products made from regional crafts', 'Wholesale of regional crafts', 'New brand development & sales', 'Retail / e-commerce']
@@ -116,6 +128,10 @@ window.siteDataEn = function () {
     }]
   }, {
     jp: 'DX & AX',
+    mission: {
+      lead: 'Correcting the digital divide between the cities and the regions.',
+      body: ['We match professional AX & DX companies in the cities with businesses in the regions, correct the information gap between city and region, and build the ground for Japan as a whole to catch up with the world.']
+    },
     groups: [{
       name: 'Community',
       items: ['AI talent development', 'AI literacy training', 'E-learning material support']
@@ -125,6 +141,10 @@ window.siteDataEn = function () {
     }]
   }, {
     jp: 'Renovation',
+    mission: {
+      lead: 'We take on regional machizukuri through the renovation of empty houses.',
+      body: ['Color returns to the town as the houses come back to life, uniting people, buildings and the town, and bringing the region\'s color back.']
+    },
     groups: [{
       name: 'Reuse',
       items: ['Surveying vacant houses and proposing uses', 'Matching owners with people to run them', 'Designing the reuse plan']
@@ -250,7 +270,8 @@ window.siteDataEn = function () {
       units: ja.businessTree.units.map((u, i) => ({
         ...u,
         jp: treeUnits[i].jp,
-        groups: treeUnits[i].groups
+        groups: treeUnits[i].groups,
+        mission: treeUnits[i].mission
       }))
     },
     news: {

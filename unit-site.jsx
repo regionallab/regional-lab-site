@@ -89,14 +89,40 @@ function UnitHero({ unit, card, narrow }) {
             fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 15, letterSpacing: 3,
           }}>「{card.key}」</div>
         )}
-        {card.body && (
+        {/* 事業の主旨を一行で。詳しい思いはこの下の帯に置く */}
+        {unit.mission && unit.mission.lead && (
           <p style={{
-            margin: narrow ? '22px 0 0' : '30px 0 0', maxWidth: 680,
-            fontFamily: uFont.jpSerif, fontSize: narrow ? 14 : 16, lineHeight: 2.1, opacity: 0.95,
+            margin: narrow ? '24px 0 0' : '34px 0 0', maxWidth: 760,
+            fontFamily: uFont.jpAlt, fontSize: narrow ? 20 : 30, lineHeight: 1.75, letterSpacing: '0.04em',
           }}>
-            {Array.isArray(card.body) ? card.body.join(window.saiLang === 'en' ? ' ' : '') : card.body}
+            {unit.mission.lead}
           </p>
         )}
+      </div>
+    </div>
+  );
+}
+
+// 活動の目的と思い。事業の中身を見る前に、何のためにやっているかを置く
+function UnitMission({ unit, narrow }) {
+  const m = unit.mission;
+  if (!m || !m.body || !m.body.length) return null;
+  return (
+    <div style={{ background: uPal.paper, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' }}>
+      <div style={{ maxWidth: 1040, margin: '0 auto' }}>
+        <div style={{ fontFamily: uFont.mono, fontSize: 10, letterSpacing: 4, color: uPal.muted }}>MISSION</div>
+        <div style={{
+          marginTop: narrow ? 18 : 26, borderLeft: `3px solid ${unit.color}`,
+          paddingLeft: narrow ? 18 : 30, maxWidth: 820,
+        }}>
+          {m.body.map((line) => (
+            <p key={line} style={{
+              margin: '0 0 ' + (narrow ? 14 : 18) + 'px',
+              fontFamily: uFont.jpSerif, fontSize: narrow ? 15 : 19,
+              lineHeight: narrow ? 2.05 : 2.2, color: uPal.ink,
+            }}>{line}</p>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -219,6 +245,7 @@ function UnitSite() {
     <div style={{ background: uPal.paper, minHeight: '100vh' }}>
       <UnitBar color={unit.color} />
       <UnitHero unit={unit} card={card} narrow={narrow} />
+      <UnitMission unit={unit} narrow={narrow} />
       <UnitBody unit={unit} narrow={narrow} />
       <UnitFoot unit={unit} narrow={narrow} />
     </div>
