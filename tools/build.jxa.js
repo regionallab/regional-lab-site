@@ -20,7 +20,7 @@ function run(argv) {
   var FILES = [
     'i18n', 'site-data', 'site-data-en', 'shared', 'backdrop',
     'variant-b-sai', 'variant-b-pages', 'variant-b-contact',
-    'business-page', 'mobile-site', 'unit-site', 'app',
+    'business-page', 'mobile-site', 'japan-map', 'unit-site', 'app',
   ];
 
   eval(read(BABEL)); // Babel をこのプロセス内に読み込む（ブラウザには配信しない）
