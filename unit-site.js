@@ -1854,7 +1854,7 @@ function UnitWorks({
     color: unit.color,
     narrow: narrow
   }), block.items.map(it => /*#__PURE__*/React.createElement("div", {
-    key: it.title,
+    key: it.when,
     style: {
       background: uPal.paperDeep,
       padding: narrow ? '24px 20px 28px' : '38px 40px 42px',
@@ -1878,7 +1878,7 @@ function UnitWorks({
       letterSpacing: 3,
       color: unit.color
     }
-  }, it.when), /*#__PURE__*/React.createElement("div", {
+  }, it.when), it.title && /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: uFont.jpAlt,
       fontSize: narrow ? 17 : 21,
@@ -1890,7 +1890,7 @@ function UnitWorks({
     }
   }, it.title), /*#__PURE__*/React.createElement("div", {
     style: {
-      marginTop: narrow ? 24 : 34,
+      marginTop: narrow ? 22 : 30,
       display: 'grid',
       gridTemplateColumns: narrow ? '1fr' : '1fr 196px 1fr',
       alignItems: 'center'

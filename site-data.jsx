@@ -335,12 +335,12 @@ window.siteDataJa = {
             items: [
               {
                 when: '2026.12',
-                title: '法人向け Claude Code 安全導入・自動化AI社員構築研修',
+                // 研修の中身は伏せ、どの二社を繋いだかだけを載せる。
                 // 両端が当事者、真ん中に立つのが当社
-                from: { role: '研修を提供', name: '株式会社 LITERAS AI', note: '企業向け AI 研修' },
+                from: { role: '研修を提供', name: '株式会社 LITERAS AI' },
                 via: 'Regional Lab',
                 viaRole: 'お繋ぎ',
-                to: { role: '研修を導入', name: '株式会社 島田組', note: '新潟県南魚沼市／建築・建設業' },
+                to: { role: '研修を導入', name: '株式会社 島田組' },
               },
             ],
           },

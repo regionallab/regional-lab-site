@@ -875,20 +875,22 @@ function UnitWorks({ block, unit, narrow }) {
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
         <UnitHead title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
         {block.items.map((it) => (
-          <div key={it.title} style={{
+          <div key={it.when} style={{
             background: uPal.paperDeep, padding: narrow ? '24px 20px 28px' : '38px 40px 42px',
             position: 'relative', marginBottom: narrow ? 16 : 22,
           }}>
             <span style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: 1, background: unit.color, opacity: 0.75 }} />
             <div style={{ fontFamily: uFont.mono, fontSize: 12, letterSpacing: 3, color: unit.color }}>{it.when}</div>
-            <div style={{
-              fontFamily: uFont.jpAlt, fontSize: narrow ? 17 : 21, color: uPal.ink,
-              letterSpacing: '0.04em', lineHeight: 1.6, margin: '10px 0 0', maxWidth: 760,
-            }}>{it.title}</div>
+            {it.title && (
+              <div style={{
+                fontFamily: uFont.jpAlt, fontSize: narrow ? 17 : 21, color: uPal.ink,
+                letterSpacing: '0.04em', lineHeight: 1.6, margin: '10px 0 0', maxWidth: 760,
+              }}>{it.title}</div>
+            )}
 
             {/* 二社と、そのあいだに立つ当社 */}
             <div style={{
-              marginTop: narrow ? 24 : 34,
+              marginTop: narrow ? 22 : 30,
               display: 'grid',
               gridTemplateColumns: narrow ? '1fr' : '1fr 196px 1fr',
               alignItems: 'center',
