@@ -28,6 +28,7 @@ const NEWS_CATS_EN = { 'イベント': 'EVENT', 'プロダクト': 'PRODUCT', '�
     ['2026.09', '2nd “Next Step” Meetup', 'Online'],
     ['2026.10', 'Yuzawa Fieldwork', 'Niigata, Yuzawa'],
     ['2026.11', 'Muikamachi Shoka Sonjuku Pre-release', 'Online & on-site'],
+    ['2026.12', '2nd Regional Products Year-End Gathering', 'Tokyo Square Garden'],
   ];
 
   const members = [
