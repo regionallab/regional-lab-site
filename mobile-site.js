@@ -24,6 +24,49 @@ const mFont = {
 // Mobile Nav (hamburger drawer)
 // ----------------------------------------------------------
 // 読点で改行し、語の途中で折り返されないようにする（英語は読点が無いので1行のまま）
+// 日本語は文節の切れ目で折り返すと、ぐっと読みやすくなる。
+// 句読点と助詞を手がかりに文節へ分け、それぞれを inline-block にして、
+// 一つの文節が行をまたいで割れないようにする。英文はそのまま一塊で返る。
+const M_PARTICLE = 'をにはがもへとでやの';
+const M_STOP = '、。！？';
+// 文節の切れ目にしない文字（行頭に来てはいけないもの・助詞が続くもの）
+const M_NOHEAD = '、。！？」』）)】］〕・…ーっゃゅょァィゥェォッャュョ';
+function mIsKana(ch) {
+  return ch >= '\u3041' && ch <= '\u309f';
+}
+function mPhrases(text) {
+  const s = Array.isArray(text) ? text.join('') : String(text == null ? '' : text);
+  const out = [];
+  let cur = '';
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    cur += ch;
+    const next = s[i + 1];
+    if (!next) continue;
+    // 句読点のうしろは必ず切れ目
+    if (M_STOP.indexOf(ch) >= 0) {
+      out.push(cur);
+      cur = '';
+      continue;
+    }
+    // 助詞のうしろ。前が漢字・カタカナ・閉じ括弧のときだけ（語の途中で切らないため）
+    if (M_PARTICLE.indexOf(ch) >= 0 && i > 0 && !mIsKana(s[i - 1]) && M_PARTICLE.indexOf(next) < 0 && M_NOHEAD.indexOf(next) < 0 && cur.length >= 2) {
+      out.push(cur);
+      cur = '';
+    }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+// 本文を文節ごとの inline-block にして返す
+function mFlow(text) {
+  return mPhrases(text).map((w, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    style: {
+      display: 'inline-block'
+    }
+  }, w));
+}
 function mBreakAtComma(text) {
   const parts = String(text).split('、');
   return parts.map((part, i) => /*#__PURE__*/React.createElement(React.Fragment, {
@@ -309,7 +352,7 @@ function MobilePageHeader({
       lineHeight: 2,
       margin: '20px 0 0'
     }
-  }, lead));
+  }, mFlow(lead)));
 }
 
 // ----------------------------------------------------------
@@ -546,7 +589,7 @@ function MobileHome() {
       lineHeight: 2,
       margin: '20px 0 0'
     }
-  }, consulting.body)), /*#__PURE__*/React.createElement("div", {
+  }, mFlow(consulting.body))), /*#__PURE__*/React.createElement("div", {
     className: "sai-reveal",
     style: {
       background: saiBackdropOn() ? 'linear-gradient(180deg, rgba(16,13,8,0.20) 0%, rgba(16,13,8,0.62) 14%, rgba(16,13,8,0.62) 90%, rgba(16,13,8,0.18) 100%)' : saiVeil(mPalette.paper),
@@ -661,7 +704,7 @@ function MobileHome() {
         color: ink,
         textShadow: saiShadow()
       }
-    }, s.bodyText), /*#__PURE__*/React.createElement("span", {
+    }, mFlow(s.bodyText)), /*#__PURE__*/React.createElement("span", {
       style: {
         display: 'flex',
         alignItems: 'center',
@@ -1371,7 +1414,7 @@ function MobileNews() {
       color: 'var(--sai-akane)',
       margin: 0
     }
-  }, a.lead), /*#__PURE__*/React.createElement(NewsBody, {
+  }, mFlow(a.lead)), /*#__PURE__*/React.createElement(NewsBody, {
     body: a.body,
     firstOnly: true,
     style: {
@@ -1516,7 +1559,7 @@ function MobileNewsModal({
       color: a.catColor,
       margin: '18px 0 20px'
     }
-  }, a.lead), /*#__PURE__*/React.createElement(NewsBody, {
+  }, mFlow(a.lead)), /*#__PURE__*/React.createElement(NewsBody, {
     body: a.body,
     style: {
       fontSize: 14,
@@ -2186,7 +2229,7 @@ function MobileBusiness() {
         color: ink,
         textShadow: saiShadow()
       }
-    }, summary), /*#__PURE__*/React.createElement("span", {
+    }, mFlow(summary)), /*#__PURE__*/React.createElement("span", {
       style: {
         display: 'flex',
         alignItems: 'center',

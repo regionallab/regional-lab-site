@@ -23,6 +23,41 @@ const mFont = {
 // Mobile Nav (hamburger drawer)
 // ----------------------------------------------------------
 // 読点で改行し、語の途中で折り返されないようにする（英語は読点が無いので1行のまま）
+// 日本語は文節の切れ目で折り返すと、ぐっと読みやすくなる。
+// 句読点と助詞を手がかりに文節へ分け、それぞれを inline-block にして、
+// 一つの文節が行をまたいで割れないようにする。英文はそのまま一塊で返る。
+const M_PARTICLE = 'をにはがもへとでやの';
+const M_STOP = '、。！？';
+// 文節の切れ目にしない文字（行頭に来てはいけないもの・助詞が続くもの）
+const M_NOHEAD = '、。！？」』）)】］〕・…ーっゃゅょァィゥェォッャュョ';
+function mIsKana(ch) { return ch >= '\u3041' && ch <= '\u309f'; }
+function mPhrases(text) {
+  const s = Array.isArray(text) ? text.join('') : String(text == null ? '' : text);
+  const out = [];
+  let cur = '';
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    cur += ch;
+    const next = s[i + 1];
+    if (!next) continue;
+    // 句読点のうしろは必ず切れ目
+    if (M_STOP.indexOf(ch) >= 0) { out.push(cur); cur = ''; continue; }
+    // 助詞のうしろ。前が漢字・カタカナ・閉じ括弧のときだけ（語の途中で切らないため）
+    if (M_PARTICLE.indexOf(ch) >= 0 && i > 0 && !mIsKana(s[i - 1])
+        && M_PARTICLE.indexOf(next) < 0 && M_NOHEAD.indexOf(next) < 0 && cur.length >= 2) {
+      out.push(cur); cur = '';
+    }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+// 本文を文節ごとの inline-block にして返す
+function mFlow(text) {
+  return mPhrases(text).map((w, i) => (
+    <span key={i} style={{ display: 'inline-block' }}>{w}</span>
+  ));
+}
+
 function mBreakAtComma(text) {
   const parts = String(text).split('、');
   return parts.map((part, i) => (
@@ -159,7 +194,7 @@ function MobilePageHeader({ no, jp, en, lead }) {
     <div style={{ background: saiVeil(mPalette.paperDeep), padding: '48px 24px 40px', borderBottom: `1px solid ${saiLine(mPalette.ink, '22')}` }}>
       <h1 style={{ fontFamily: mFont.jpSerif, fontSize: 40, fontWeight: 500, margin: 0, color: 'var(--sai-ink)', letterSpacing: '0.05em', lineHeight: 1.2 }}>{jp}</h1>
       <div style={{ fontFamily: mFont.enSerif, fontStyle: 'italic', fontSize: 20, color: 'var(--sai-muted)', marginTop: 8 }}>{en}</div>
-      {lead && <p style={{ marginTop: 20, fontFamily: mFont.jpSerif, fontSize: 14, color: 'var(--sai-ink)', lineHeight: 2, margin: '20px 0 0' }}>{lead}</p>}
+      {lead && <p style={{ marginTop: 20, fontFamily: mFont.jpSerif, fontSize: 14, color: 'var(--sai-ink)', lineHeight: 2, margin: '20px 0 0' }}>{mFlow(lead)}</p>}
     </div>
   );
 }
@@ -250,7 +285,7 @@ function MobileHome() {
           {consulting.scope}
         </div>
         <p style={{ fontFamily: mFont.jpSerif, fontSize: 14, color: saiOnPhoto(mPalette.muted), textShadow: saiShadow(), lineHeight: 2, margin: '20px 0 0' }}>
-          {consulting.body}
+          {mFlow(consulting.body)}
         </p>
       </div>
 
@@ -305,7 +340,7 @@ function MobileHome() {
                 <span style={{
                   display: 'block', fontFamily: mFont.jpSerif, fontSize: 13, lineHeight: 2.05, marginTop: 16,
                   opacity: 0.92, color: ink, textShadow: saiShadow(),
-                }}>{s.bodyText}</span>
+                }}>{mFlow(s.bodyText)}</span>
 
                 <span style={{
                   display: 'flex', alignItems: 'center', gap: 10, marginTop: 16,
@@ -588,7 +623,7 @@ function MobileNews() {
                 <MobileNewsCover cover={a.cover} ratio="4/3" />
               ) : null}
               <h3 style={{ fontFamily: mFont.jpSerif, fontSize: 17, fontWeight: 500, margin: 0, letterSpacing: '0.04em', lineHeight: 1.55 }}>{a.title}</h3>
-              <p style={{ fontFamily: mFont.jpSerif, fontSize: 13, lineHeight: 1.95, color: 'var(--sai-akane)', margin: 0 }}>{a.lead}</p>
+              <p style={{ fontFamily: mFont.jpSerif, fontSize: 13, lineHeight: 1.95, color: 'var(--sai-akane)', margin: 0 }}>{mFlow(a.lead)}</p>
               <NewsBody body={a.body} firstOnly style={{ fontSize: 12, lineHeight: 2, color: 'var(--sai-ink)' }} />
               <div style={{ fontFamily: mFont.enSerif, fontStyle: 'italic', fontSize: 13, color: 'var(--sai-ink)', borderBottom: `1px solid ${saiLine(mPalette.ink, 'ff')}`, display: 'inline-block', alignSelf: 'flex-start', paddingBottom: 2 }}>
                 Read more →
@@ -641,7 +676,7 @@ function MobileNewsModal({ article: a, onClose }) {
             <span style={{ fontFamily: mFont.mono, fontSize: 11, letterSpacing: 2, color: 'var(--sai-muted)' }}>{a.date}</span>
           </div>
           <h2 style={{ fontFamily: mFont.jpSerif, fontSize: 24, fontWeight: 500, margin: 0, letterSpacing: '0.04em', lineHeight: 1.5 }}>{a.title}</h2>
-          <p style={{ fontFamily: mFont.jpSerif, fontSize: 15, lineHeight: 2, color: a.catColor, margin: '18px 0 20px' }}>{a.lead}</p>
+          <p style={{ fontFamily: mFont.jpSerif, fontSize: 15, lineHeight: 2, color: a.catColor, margin: '18px 0 20px' }}>{mFlow(a.lead)}</p>
           <NewsBody body={a.body} style={{ fontSize: 14, lineHeight: 2.2, color: 'var(--sai-ink)' }} />
           {a.url && (
             <a href={a.url} target="_blank" rel="noopener noreferrer" style={{
@@ -940,7 +975,7 @@ function MobileBusiness() {
                   display: 'block', marginTop: 16, paddingLeft: 18,
                   fontFamily: mFont.jpSerif, fontSize: 13, lineHeight: 2.05,
                   opacity: 0.92, color: ink, textShadow: saiShadow(),
-                }}>{summary}</span>
+                }}>{mFlow(summary)}</span>
               )}
 
               <span style={{

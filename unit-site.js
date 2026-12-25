@@ -234,7 +234,7 @@ function UnitHead({
       lineHeight: 2,
       color: uPal.muted
     }
-  }, lead), /*#__PURE__*/React.createElement("div", {
+  }, uFlow(lead, narrow)), /*#__PURE__*/React.createElement("div", {
     style: {
       width: 38,
       height: 1,
@@ -243,6 +243,49 @@ function UnitHead({
       opacity: 0.8
     }
   }));
+}
+
+// 日本語は文節の切れ目で折り返すと、ぐっと読みやすくなる。
+// 句読点と助詞を手がかりに文節へ分け、それぞれを inline-block にして、
+// 一つの文節が行をまたいで割れないようにする。英文はそのまま一塊で返る。
+// 幅の狭いスマホでだけ使う（PC は行が長いので素のままで読みやすい）。
+const U_PARTICLE = 'をにはがもへとでやの';
+const U_STOP = '、。！？';
+const U_NOHEAD = '、。！？」』）)】］〕・…ーっゃゅょァィゥェォッャュョ';
+function uIsKana(ch) {
+  return ch >= '\u3041' && ch <= '\u309f';
+}
+function uPhrases(text) {
+  const s = Array.isArray(text) ? text.join('') : String(text == null ? '' : text);
+  const out = [];
+  let cur = '';
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    cur += ch;
+    const next = s[i + 1];
+    if (!next) continue;
+    if (U_STOP.indexOf(ch) >= 0) {
+      out.push(cur);
+      cur = '';
+      continue;
+    }
+    if (U_PARTICLE.indexOf(ch) >= 0 && i > 0 && !uIsKana(s[i - 1]) && U_PARTICLE.indexOf(next) < 0 && U_NOHEAD.indexOf(next) < 0 && cur.length >= 2) {
+      out.push(cur);
+      cur = '';
+    }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+// narrow のときだけ文節ごとの inline-block にする
+function uFlow(text, narrow) {
+  if (!narrow) return text;
+  return uPhrases(text).map((w, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    style: {
+      display: 'inline-block'
+    }
+  }, w));
 }
 
 // 活動の目的と思い。事業の中身を見る前に、何のためにやっているかを置く。
@@ -285,7 +328,7 @@ function UnitMission({
       lineHeight: narrow ? 2.05 : 2.2,
       color: uPal.ink
     }
-  }, line)))));
+  }, uFlow(line, narrow))))));
 }
 
 // 二つの入口（Re.Event）。どちらの用で来たのかを、最初に選んでもらう。
