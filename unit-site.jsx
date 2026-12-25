@@ -253,7 +253,7 @@ function UnitChoice({ block, unit, narrow }) {
                     fontFamily: uFont.jpSerif, fontSize: 12, letterSpacing: 1.5, color: uPal.muted,
                   }}>{it.meta.join('　／　')}</div>
                 )}
-                <p style={{ margin: '16px 0 0', fontFamily: uFont.jpSerif, fontSize: narrow ? 13.5 : 14, lineHeight: 2, color: uPal.ink }}>{it.body}</p>
+                <p style={{ margin: '16px 0 0', fontFamily: uFont.jpSerif, fontSize: narrow ? 13.5 : 14, lineHeight: 2, color: uPal.ink }}>{uFlow(it.body, narrow)}</p>
                 {it.listTitle && (
                   <div style={{
                     margin: '26px 0 2px', fontFamily: uFont.jpSerif, fontSize: 12, letterSpacing: 3, color: unit.color,
@@ -270,7 +270,7 @@ function UnitChoice({ block, unit, narrow }) {
                         <span>
                           <span style={{ fontFamily: uFont.jpAlt, fontSize: narrow ? 14.5 : 15.5, color: uPal.ink, letterSpacing: '0.04em' }}>{x.name}</span>
                           {x.body && (
-                            <p style={{ margin: '6px 0 0', fontFamily: uFont.jpSerif, fontSize: 12.5, lineHeight: 1.95, color: uPal.muted }}>{x.body}</p>
+                            <p style={{ margin: '6px 0 0', fontFamily: uFont.jpSerif, fontSize: 12.5, lineHeight: 1.95, color: uPal.muted }}>{uFlow(x.body, narrow)}</p>
                           )}
                         </span>
                       </li>
@@ -367,7 +367,7 @@ function UnitPyramid({ block, unit, narrow }) {
                 <span style={{ width: 9, height: 9, background: unit.color + (['', 'd9', 'b3'][i] || ''), display: 'inline-block' }} />
                 <span style={{ fontFamily: uFont.jpAlt, fontSize: narrow ? 19 : 21, color: uPal.ink, letterSpacing: '0.08em' }}>{it.jp}</span>
               </div>
-              <p style={{ margin: '12px 0 14px', fontFamily: uFont.jpSerif, fontSize: 13, lineHeight: 1.95, color: uPal.ink }}>{it.body}</p>
+              <p style={{ margin: '12px 0 14px', fontFamily: uFont.jpSerif, fontSize: 13, lineHeight: 1.95, color: uPal.ink }}>{uFlow(it.body, narrow)}</p>
               <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                 {it.perks.map((x, j) => (
                   <li key={x} style={{
@@ -387,7 +387,7 @@ function UnitPyramid({ block, unit, narrow }) {
           <p style={{
             margin: narrow ? '24px 0 0' : '32px 0 0', paddingTop: 16, borderTop: `1px solid ${uPal.ink}1f`,
             fontFamily: uFont.jpSerif, fontSize: 12, lineHeight: 2, color: uPal.muted, maxWidth: 820,
-          }}>{block.note}</p>
+          }}>{uFlow(block.note, narrow)}</p>
         )}
       </div>
     </div>
@@ -420,7 +420,7 @@ function UnitTiers({ block, unit, narrow }) {
                   color: strong ? uPal.paper : unit.color,
                   fontFamily: uFont.jpSerif, fontSize: 11, letterSpacing: 2,
                 }}>{it.cond}</div>
-                <p style={{ margin: '14px 0 0', fontFamily: uFont.jpSerif, fontSize: 13, lineHeight: 1.95, opacity: strong ? 0.95 : 1 }}>{it.body}</p>
+                <p style={{ margin: '14px 0 0', fontFamily: uFont.jpSerif, fontSize: 13, lineHeight: 1.95, opacity: strong ? 0.95 : 1 }}>{uFlow(it.body, narrow)}</p>
                 {g && (
                   <ul style={{ listStyle: 'none', margin: '16px 0 0', padding: 0 }}>
                     {g.items.map((x) => (
@@ -606,7 +606,7 @@ function UnitMap({ block, unit, narrow }) {
           }}>{p.state}</span>
         </div>
         <div style={{ fontFamily: uFont.jpSerif, fontSize: 11.5, color: uPal.muted, margin: '5px 0 9px', letterSpacing: 1 }}>{p.pref}</div>
-        <p style={{ margin: 0, fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13.5, lineHeight: 1.95, color: uPal.ink }}>{p.body}</p>
+        <p style={{ margin: 0, fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13.5, lineHeight: 1.95, color: uPal.ink }}>{uFlow(p.body, narrow)}</p>
       </div>
     </div>
   );
@@ -628,7 +628,7 @@ function UnitMap({ block, unit, narrow }) {
               <p style={{
                 margin: '22px 0 0', paddingTop: 16, borderTop: `1px solid ${uPal.ink}1f`,
                 fontFamily: uFont.jpSerif, fontSize: 12, lineHeight: 1.95, color: uPal.muted,
-              }}>{block.note}</p>
+              }}>{uFlow(block.note, narrow)}</p>
             )}
           </div>
         </div>
@@ -762,7 +762,7 @@ function UnitCraft({ block, unit, narrow }) {
             }}>
               <div style={{ fontFamily: uFont.jpAlt, fontSize: narrow ? 20 : 23, color: uPal.ink, letterSpacing: '0.1em' }}>{it.name}</div>
               <div style={{ fontFamily: uFont.jpSerif, fontSize: 10.5, color: unit.color, margin: '8px 0 12px', letterSpacing: 1.5, lineHeight: 1.8 }}>{it.note}</div>
-              <p style={{ margin: 0, fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13.5, lineHeight: 1.95, color: uPal.ink }}>{it.body}</p>
+              <p style={{ margin: 0, fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13.5, lineHeight: 1.95, color: uPal.ink }}>{uFlow(it.body, narrow)}</p>
             </div>
           ))}
         </div>
@@ -770,7 +770,7 @@ function UnitCraft({ block, unit, narrow }) {
           <p style={{
             margin: narrow ? '26px 0 0' : '34px 0 0', paddingTop: 16, borderTop: `1px solid ${uPal.ink}1f`,
             fontFamily: uFont.jpSerif, fontSize: narrow ? 12.5 : 13, lineHeight: 2, color: uPal.muted, maxWidth: 760,
-          }}>{block.note}</p>
+          }}>{uFlow(block.note, narrow)}</p>
         )}
       </div>
     </div>
@@ -797,7 +797,7 @@ function UnitRoadmap({ block, unit, narrow }) {
                 {narrow && <span style={{ position: 'absolute', left: -5.5, top: 4, width: 11, height: 11, borderRadius: 6, background: uPal.paper, border: `1.5px solid ${unit.color}` }} />}
                 <div style={{ fontFamily: uFont.mono, fontSize: 12, letterSpacing: 3, color: unit.color }}>{it.when}</div>
                 <div style={{ fontFamily: uFont.jpAlt, fontSize: narrow ? 16 : 17.5, color: uPal.ink, margin: '8px 0 10px', letterSpacing: '0.06em', lineHeight: 1.6 }}>{it.name}</div>
-                <p style={{ margin: 0, fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13, lineHeight: 1.95, color: uPal.muted }}>{it.body}</p>
+                <p style={{ margin: 0, fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13, lineHeight: 1.95, color: uPal.muted }}>{uFlow(it.body, narrow)}</p>
               </div>
             ))}
           </div>
@@ -1210,7 +1210,7 @@ function UnitPlaces({ block, unit, narrow }) {
               <p style={{
                 margin: (narrow ? 12 : 16) + 'px 0 0', maxWidth: 820,
                 fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13.5, lineHeight: 1.95, color: uPal.ink,
-              }}>{p.body}</p>
+              }}>{uFlow(p.body, narrow)}</p>
             )}
           </div>
         ))}

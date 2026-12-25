@@ -425,7 +425,7 @@ function UnitChoice({
         lineHeight: 2,
         color: uPal.ink
       }
-    }, it.body), it.listTitle && /*#__PURE__*/React.createElement("div", {
+    }, uFlow(it.body, narrow)), it.listTitle && /*#__PURE__*/React.createElement("div", {
       style: {
         margin: '26px 0 2px',
         fontFamily: uFont.jpSerif,
@@ -470,7 +470,7 @@ function UnitChoice({
         lineHeight: 1.95,
         color: uPal.muted
       }
-    }, x.body))))));
+    }, uFlow(x.body, narrow)))))));
   }))));
 }
 
@@ -697,7 +697,7 @@ function UnitPyramid({
       lineHeight: 1.95,
       color: uPal.ink
     }
-  }, it.body), /*#__PURE__*/React.createElement("ul", {
+  }, uFlow(it.body, narrow)), /*#__PURE__*/React.createElement("ul", {
     style: {
       listStyle: 'none',
       margin: 0,
@@ -730,7 +730,7 @@ function UnitPyramid({
       color: uPal.muted,
       maxWidth: 820
     }
-  }, block.note)));
+  }, uFlow(block.note, narrow))));
 }
 function UnitTiers({
   block,
@@ -806,7 +806,7 @@ function UnitTiers({
         lineHeight: 1.95,
         opacity: strong ? 0.95 : 1
       }
-    }, it.body), g && /*#__PURE__*/React.createElement("ul", {
+    }, uFlow(it.body, narrow)), g && /*#__PURE__*/React.createElement("ul", {
       style: {
         listStyle: 'none',
         margin: '16px 0 0',
@@ -1224,7 +1224,7 @@ function UnitMap({
       lineHeight: 1.95,
       color: uPal.ink
     }
-  }, p.body)));
+  }, uFlow(p.body, narrow))));
   return /*#__PURE__*/React.createElement("div", {
     style: uPanel({
       background: uPal.paperDeep,
@@ -1294,7 +1294,7 @@ function UnitMap({
       lineHeight: 1.95,
       color: uPal.muted
     }
-  }, block.note)))));
+  }, uFlow(block.note, narrow))))));
 }
 
 // 織りの動き。越後上布の映像が届くまで、ここで手を動かす代わりをする。
@@ -1554,7 +1554,7 @@ function UnitCraft({
       lineHeight: 1.95,
       color: uPal.ink
     }
-  }, it.body)))), block.note && /*#__PURE__*/React.createElement("p", {
+  }, uFlow(it.body, narrow))))), block.note && /*#__PURE__*/React.createElement("p", {
     style: {
       margin: narrow ? '26px 0 0' : '34px 0 0',
       paddingTop: 16,
@@ -1565,7 +1565,7 @@ function UnitCraft({
       color: uPal.muted,
       maxWidth: 760
     }
-  }, block.note)));
+  }, uFlow(block.note, narrow))));
 }
 
 // これからの段取り（Regional.）
@@ -1663,7 +1663,7 @@ function UnitRoadmap({
       lineHeight: 1.95,
       color: uPal.muted
     }
-  }, it.body)))))));
+  }, uFlow(it.body, narrow))))))));
 }
 
 // 和の文様（麻の葉）。ページ全体に、ごく薄く敷く
@@ -2417,7 +2417,7 @@ function UnitPlaces({
       lineHeight: 1.95,
       color: uPal.ink
     }
-  }, p.body)))));
+  }, uFlow(p.body, narrow))))));
 }
 function UnitBlock({
   block,
