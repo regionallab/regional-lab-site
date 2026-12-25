@@ -82,19 +82,24 @@ function UnitBar({ unit, narrow }) {
     <div style={{
       position: 'sticky', top: 0, zIndex: 20,
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      padding: narrow ? '10px 16px' : '14px 24px',
+      padding: narrow ? '13px 18px' : '19px 44px',
       background: onPhoto ? 'rgba(16, 13, 8, 0.55)' : uPal.paper,
       borderBottom: `1px solid ${saiLine(uPal.ink, '22')}`,
       backdropFilter: onPhoto ? 'blur(6px)' : undefined,
     }}>
-      <a href="/" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
-        <img src="/assets/logo-regionallab.png" alt="" style={{ width: 34, height: 34, borderRadius: 17, objectFit: 'cover', display: 'block' }} />
-        <span style={{ fontFamily: uFont.jpSerif, fontSize: 15, color: saiOnPhoto(uPal.ink), textShadow: saiShadow(), letterSpacing: '0.04em' }}>Regional Lab</span>
+      {/* ロゴは組み直さず、支給されたロゴをそのまま一枚で。暗い帯の上では明るい版を使う */}
+      <a href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+        <img
+          src={onPhoto ? '/assets/logo-lockup-light.png' : '/assets/logo-lockup.png'}
+          alt="Minamiuonuma Regional Lab"
+          style={{ height: narrow ? 36 : 50, width: 'auto', display: 'block' }}
+        />
       </a>
       <a href="/#business" style={{
-        fontFamily: uFont.jpSerif, fontSize: 12.5, letterSpacing: 2,
-        color: saiOnPhoto(unit.color), textShadow: saiShadow(),
-        textDecoration: 'none', border: `1px solid ${saiLine(unit.color, '66')}`, padding: '8px 14px',
+        fontFamily: uFont.jpSerif, fontSize: narrow ? 12 : 13.5, letterSpacing: 2,
+        color: saiOnPhoto(unit.color), textShadow: saiShadow(), whiteSpace: 'nowrap',
+        textDecoration: 'none', border: `1px solid ${saiLine(unit.color, '66')}`,
+        padding: narrow ? '9px 13px' : '12px 20px',
       }}>← 事業概要へ</a>
     </div>
   );
@@ -416,7 +421,7 @@ function UnitGallery({ block, unit, narrow }) {
   const rows = window.siteData.timeline || [];
   if (!rows.length) return null;
   return (
-    <div style={uPanel({ background: uPal.paper, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
+    <div style={uPanel({ background: block.tone === 'deep' ? uPal.paperDeep : uPal.paper, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
         <UnitHead title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
         <div style={{
@@ -642,7 +647,28 @@ function UnitCraft({ block, unit, narrow }) {
     <div style={uPanel({ background: uPal.paperDeep, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
         <UnitHead title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
-        {/* 映像の場所。素材が入るまでは、空けていることが分かる佇まいにしておく */}
+        {/* 産地の写真。横に流しながら、まとめて見てもらう */}
+        {m.photos && m.photos.length ? (
+          <div style={{ margin: '0 0 ' + (narrow ? '32px' : '52px') }}>
+            {/* 横に流す帯のつまみ。細く、事業の色で */}
+            <style>{`
+              .sai-strip { scrollbar-width: thin; scrollbar-color: ${unit.color}66 transparent; }
+              .sai-strip::-webkit-scrollbar { height: 6px; }
+              .sai-strip::-webkit-scrollbar-track { background: transparent; }
+              .sai-strip::-webkit-scrollbar-thumb { background: ${unit.color}66; }
+            `}</style>
+            <UnitStrip
+              photos={m.photos} alt={m.caption || block.title} color={unit.color} narrow={narrow}
+              bg={uPal.paperDeep} height={narrow ? 232 : 392}
+            />
+            {m.caption && (
+              <p style={{
+                margin: (narrow ? 14 : 18) + 'px 0 0', maxWidth: 820,
+                fontFamily: uFont.jpSerif, fontSize: narrow ? 12.5 : 13, lineHeight: 1.95, color: uPal.muted,
+              }}>{m.caption}</p>
+            )}
+          </div>
+        ) : (
         <figure style={{ margin: '0 0 ' + (narrow ? '32px' : '48px') }}>
           <div style={{
             position: 'relative', aspectRatio: narrow ? '4/3' : '16/6', width: '100%',
@@ -671,6 +697,7 @@ function UnitCraft({ block, unit, narrow }) {
             )}
           </div>
         </figure>
+        )}
         <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : 'repeat(3, 1fr)', gap: narrow ? 0 : 1, background: `${uPal.ink}1f` }}>
           {block.items.map((it) => (
             <div key={it.name} style={{
@@ -929,6 +956,213 @@ function UnitWorks({ block, unit, narrow }) {
   );
 }
 
+// 当日の写真を横一列に並べ、指やトラックパッドで流して見せる帯。
+// 高さをそろえて幅は写真まかせにしているので、縦長・横長が混ざっても切れない。
+function UnitStrip({ photos, alt, color, narrow, bg, height }) {
+  const ref = React.useRef(null);
+  const [edge, setEdge] = React.useState({ l: false, r: false });
+  const shots = (photos && photos.length ? photos : [null, null, null]);
+  const h = height || (narrow ? 168 : 232);
+  // 帯が置かれている面の色。右端のぼかしと、余白の地色に使う
+  const paper = bg || uPal.paper;
+  const tile = paper === uPal.paper ? uPal.paperDeep : uPal.paper;
+
+  const sync = React.useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    setEdge({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+  }, []);
+
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    sync();
+    el.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    // 写真は遅れて届く。幅が変わったら矢印の出し入れをやり直す
+    let ro = null;
+    if (window.ResizeObserver) { ro = new ResizeObserver(sync); ro.observe(el); }
+    return () => {
+      el.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+      if (ro) ro.disconnect();
+    };
+  }, [sync, photos]);
+
+  const slide = (dir) => {
+    const el = ref.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.8, 240), behavior: 'smooth' });
+  };
+
+  const arrow = (dir, on) => (
+    <button type="button" onClick={() => slide(dir)} aria-label={dir < 0 ? '前の写真へ' : '次の写真へ'}
+      style={{
+        width: 30, height: 30, padding: 0, cursor: on ? 'pointer' : 'default',
+        background: 'transparent', border: `1px solid ${color}${on ? '80' : '26'}`,
+        color: color, opacity: on ? 1 : 0.35, transition: 'opacity 200ms ease, border-color 200ms ease',
+        fontFamily: uFont.jpSerif, fontSize: 13, lineHeight: 1,
+      }}>{dir < 0 ? '←' : '→'}</button>
+  );
+
+  return (
+    <div style={{ marginTop: narrow ? 12 : 16, position: 'relative' }}>
+      <div ref={ref} className="sai-strip" style={{
+        display: 'flex', gap: narrow ? 8 : 12,
+        overflowX: 'auto', overflowY: 'hidden',
+        scrollSnapType: 'x proximity', WebkitOverflowScrolling: 'touch',
+        paddingBottom: 10,
+      }}>
+        {shots.map((src, i) => (
+          <div key={i} style={{
+            flex: '0 0 auto', height: h, scrollSnapAlign: 'start',
+            background: tile, overflow: 'hidden',
+            border: src ? 'none' : `1px dashed ${color}40`,
+            width: src ? 'auto' : Math.round(h * 4 / 3),
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}>
+            {src ? (
+              <img src={uAsset(src)} alt={alt} loading="lazy" onLoad={sync}
+                style={{ height: '100%', width: 'auto', display: 'block' }} />
+            ) : (
+              <span style={{ fontFamily: uFont.jpSerif, fontSize: 11.5, letterSpacing: 2, color: uPal.muted }}>写真を準備中</span>
+            )}
+          </div>
+        ))}
+      </div>
+      {/* 右にまだ続くことを、紙の色で薄く示す */}
+      {edge.r && (
+        <span aria-hidden="true" style={{
+          position: 'absolute', right: 0, top: 0, width: narrow ? 28 : 44, height: h,
+          pointerEvents: 'none',
+          background: `linear-gradient(to right, ${paper}00, ${paper})`,
+        }} />
+      )}
+      {(edge.l || edge.r) && (
+        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 2 }}>
+          {arrow(-1, edge.l)}
+          {arrow(1, edge.r)}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// 柱となるイベントの記録。回ごとの写真で、その場の空気を見せる
+function UnitSeries({ block, unit, narrow }) {
+  return (
+    <div style={uPanel({ background: uPal.paper, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
+      <div style={{ maxWidth: 1040, margin: '0 auto' }}>
+        {/* 横に流す帯のつまみ。細く、事業の色で */}
+        <style>{`
+          .sai-strip { scrollbar-width: thin; scrollbar-color: ${unit.color}66 transparent; }
+          .sai-strip::-webkit-scrollbar { height: 6px; }
+          .sai-strip::-webkit-scrollbar-track { background: transparent; }
+          .sai-strip::-webkit-scrollbar-thumb { background: ${unit.color}66; }
+        `}</style>
+        <UnitHead title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
+        {block.items.map((s, si) => (
+          <div key={s.name} style={{ marginTop: si === 0 ? 0 : (narrow ? 44 : 72) }}>
+            {/* シリーズの名前 */}
+            <div style={{ borderBottom: `1px solid ${unit.color}`, paddingBottom: narrow ? 12 : 14 }}>
+              <div style={{
+                fontFamily: uFont.jpAlt, fontSize: narrow ? 19 : 25, color: uPal.ink,
+                letterSpacing: '0.05em', lineHeight: 1.5,
+              }}>{s.name}</div>
+              {s.note && (
+                <p style={{
+                  margin: '10px 0 0', maxWidth: 760,
+                  fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13.5, lineHeight: 1.95, color: uPal.muted,
+                }}>{s.note}</p>
+              )}
+            </div>
+
+            {/* 回ごと */}
+            {s.editions.map((ed) => (
+              <div key={ed.no} style={{ marginTop: narrow ? 26 : 36 }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: narrow ? 12 : 18, flexWrap: 'wrap' }}>
+                  <span style={{
+                    fontFamily: uFont.jpAlt, fontSize: narrow ? 16 : 18, color: unit.color, letterSpacing: '0.08em',
+                  }}>{ed.no}</span>
+                  <span style={{ fontFamily: uFont.mono, fontSize: 12, letterSpacing: 2.5, color: uPal.muted }}>{ed.when}</span>
+                  <span style={{ fontFamily: uFont.jpSerif, fontSize: narrow ? 12.5 : 13.5, color: uPal.ink, letterSpacing: '0.04em' }}>{ed.place}</span>
+                </div>
+
+                <UnitStrip photos={ed.photos} alt={`${s.name} ${ed.no}`} color={unit.color} narrow={narrow} />
+
+                {ed.body && (
+                  <p style={{
+                    margin: (narrow ? 12 : 16) + 'px 0 0', maxWidth: 820,
+                    fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13.5, lineHeight: 1.95, color: uPal.ink,
+                  }}>{ed.body}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// 拠点ごとの様子。開催の記録と同じ帯を、回ではなく建物ごとに並べる。
+function UnitPlaces({ block, unit, narrow }) {
+  return (
+    <div style={uPanel({ background: uPal.paper, padding: narrow ? '40px 24px 44px' : '84px 56px 88px' })}>
+      <div style={{ maxWidth: 1040, margin: '0 auto' }}>
+        {/* 横に流す帯のつまみ。細く、事業の色で */}
+        <style>{`
+          .sai-strip { scrollbar-width: thin; scrollbar-color: ${unit.color}66 transparent; }
+          .sai-strip::-webkit-scrollbar { height: 6px; }
+          .sai-strip::-webkit-scrollbar-track { background: transparent; }
+          .sai-strip::-webkit-scrollbar-thumb { background: ${unit.color}66; }
+        `}</style>
+        <UnitHead title={block.title} lead={block.lead} color={unit.color} narrow={narrow} />
+        {block.items.map((p, pi) => (
+          <div key={p.name} style={{ marginTop: pi === 0 ? 0 : (narrow ? 44 : 72) }}>
+            {/* 拠点の名前と、いまの状態 */}
+            <div style={{ borderBottom: `1px solid ${unit.color}`, paddingBottom: narrow ? 12 : 14 }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: narrow ? 10 : 14, flexWrap: 'wrap' }}>
+                <span style={{
+                  fontFamily: uFont.jpAlt, fontSize: narrow ? 19 : 25, color: uPal.ink,
+                  letterSpacing: '0.05em', lineHeight: 1.5,
+                }}>{p.name}</span>
+                {p.state && (
+                  <span style={{
+                    padding: '3px 9px', background: unit.color, color: uPal.paper,
+                    fontFamily: uFont.jpSerif, fontSize: 10.5, letterSpacing: 2,
+                  }}>{p.state}</span>
+                )}
+              </div>
+              {p.where && (
+                <div style={{
+                  fontFamily: uFont.jpSerif, fontSize: 11.5, color: uPal.muted,
+                  margin: '6px 0 0', letterSpacing: 1,
+                }}>{p.where}</div>
+              )}
+              {p.note && (
+                <p style={{
+                  margin: '10px 0 0', maxWidth: 760,
+                  fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13.5, lineHeight: 1.95, color: uPal.muted,
+                }}>{p.note}</p>
+              )}
+            </div>
+
+            <UnitStrip photos={p.photos} alt={p.name} color={unit.color} narrow={narrow} />
+
+            {p.body && (
+              <p style={{
+                margin: (narrow ? 12 : 16) + 'px 0 0', maxWidth: 820,
+                fontFamily: uFont.jpSerif, fontSize: narrow ? 13 : 13.5, lineHeight: 1.95, color: uPal.ink,
+              }}>{p.body}</p>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function UnitBlock({ block, unit, narrow }) {
   if (block.type === 'choice') return <UnitChoice block={block} unit={unit} narrow={narrow} />;
   if (block.type === 'tiers') return <UnitTiers block={block} unit={unit} narrow={narrow} />;
@@ -939,6 +1173,8 @@ function UnitBlock({ block, unit, narrow }) {
   if (block.type === 'craft') return <UnitCraft block={block} unit={unit} narrow={narrow} />;
   if (block.type === 'roadmap') return <UnitRoadmap block={block} unit={unit} narrow={narrow} />;
   if (block.type === 'works') return <UnitWorks block={block} unit={unit} narrow={narrow} />;
+  if (block.type === 'series') return <UnitSeries block={block} unit={unit} narrow={narrow} />;
+  if (block.type === 'places') return <UnitPlaces block={block} unit={unit} narrow={narrow} />;
   return null;
 }
 

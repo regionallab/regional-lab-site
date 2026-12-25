@@ -56,60 +56,17 @@ function MobileNav() {
     },
     style: {
       display: 'flex',
-      alignItems: 'center',
-      gap: 10
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: 44,
-      height: 44,
-      borderRadius: 22,
-      overflow: 'hidden',
-      flexShrink: 0
+      alignItems: 'center'
     }
   }, /*#__PURE__*/React.createElement("img", {
-    src: "assets/logo-regionallab.png",
-    alt: "Regional Lab",
+    src: "assets/logo-lockup.png",
+    alt: "Minamiuonuma Regional Lab",
     style: {
-      width: '135%',
-      height: '135%',
-      objectFit: 'cover',
-      marginLeft: '-17.5%',
-      marginTop: '-17.5%',
+      height: 38,
+      width: 'auto',
       display: 'block'
     }
-  })), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      flexDirection: 'column',
-      lineHeight: 1.05,
-      gap: 2
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: mFont.jpSerif,
-      fontSize: 10.5,
-      fontWeight: 500,
-      letterSpacing: 1.5,
-      color: 'var(--sai-ink)'
-    }
-  }, "Minamiuonuma"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: mFont.jpSerif,
-      fontSize: 19,
-      fontWeight: 600,
-      letterSpacing: 0.5,
-      color: 'var(--sai-ink)'
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: mPalette.koke
-    }
-  }, "R"), "egional ", /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: mPalette.koke
-    }
-  }, "L"), "ab"))), /*#__PURE__*/React.createElement("button", {
+  })), /*#__PURE__*/React.createElement("button", {
     onClick: () => setOpen(!open),
     "aria-label": "Menu",
     style: {

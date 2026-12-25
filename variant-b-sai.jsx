@@ -30,21 +30,13 @@ function SaiNav() {
       background: saiVeil(saiPalette.paper, 0.92),
       borderBottom: `1px solid ${saiPalette.ink}22`,
     }}>
-      <div onClick={() => window.saiNavigate && window.saiNavigate('home')} style={{ display: 'flex', alignItems: 'center', gap: 14, cursor: 'pointer' }}>
-        <div style={{ width: 64, height: 64, borderRadius: 32, overflow: 'hidden', flexShrink: 0 }}>
-          <img
-            src="assets/logo-regionallab.png"
-            alt="Regional Lab"
-            style={{ width: '135%', height: '135%', objectFit: 'cover', display: 'block', marginLeft: '-17.5%', marginTop: '-17.5%' }}
-          />
-        </div>
-        {/* ロゴの組み方に合わせ、Minamiuonuma を上に小さく、頭文字の R と L だけ苔色にする */}
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', lineHeight: 1.05, gap: 3 }}>
-          <div style={{ fontFamily: saiFont.jpSerif, fontSize: 13, fontWeight: 500, letterSpacing: 2, color: saiPalette.ink }}>Minamiuonuma</div>
-          <div style={{ fontFamily: saiFont.jpSerif, fontSize: 24, fontWeight: 600, letterSpacing: 1, color: saiPalette.ink }}>
-            <span style={{ color: saiPalette.koke }}>R</span>egional <span style={{ color: saiPalette.koke }}>L</span>ab
-          </div>
-        </div>
+      {/* ロゴは組み直さず、支給されたロゴをそのまま一枚で置く */}
+      <div onClick={() => window.saiNavigate && window.saiNavigate('home')} style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
+        <img
+          src="assets/logo-lockup.png"
+          alt="Minamiuonuma Regional Lab"
+          style={{ height: 52, width: 'auto', display: 'block' }}
+        />
       </div>
       <div style={{ display: 'flex', gap: 28, fontFamily: saiFont.jpSerif, fontSize: 14, color: saiPalette.ink, alignItems: 'center', letterSpacing: 2 }}>
         {[['ホーム','home'],['私たちについて','about'],['会社概要','company','Profile'],['事業概要','business'],['お知らせ','news'],['お問い合わせ','contact'],['パートナー','partners']].map(([jp, en, sub]) => (

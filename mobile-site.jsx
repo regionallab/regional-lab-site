@@ -52,17 +52,13 @@ function MobileNav() {
         ...saiVars(true), color: 'var(--sai-ink)', textShadow: 'none', background: saiVeil(mPalette.paper, 0.92),
         borderBottom: `1px solid ${saiLine(mPalette.ink, '22')}`,
       }}>
-        <div onClick={() => { window.saiNavigate && window.saiNavigate('home'); setOpen(false); }} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 44, height: 44, borderRadius: 22, overflow: 'hidden', flexShrink: 0 }}>
-            <img src="assets/logo-regionallab.png" alt="Regional Lab" style={{ width: '135%', height: '135%', objectFit: 'cover', marginLeft: '-17.5%', marginTop: '-17.5%', display: 'block' }} />
-          </div>
-          {/* ロゴの組み方に合わせ、Minamiuonuma を上に小さく、頭文字の R と L だけ苔色にする */}
-          <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05, gap: 2 }}>
-            <div style={{ fontFamily: mFont.jpSerif, fontSize: 10.5, fontWeight: 500, letterSpacing: 1.5, color: 'var(--sai-ink)' }}>Minamiuonuma</div>
-            <div style={{ fontFamily: mFont.jpSerif, fontSize: 19, fontWeight: 600, letterSpacing: 0.5, color: 'var(--sai-ink)' }}>
-              <span style={{ color: mPalette.koke }}>R</span>egional <span style={{ color: mPalette.koke }}>L</span>ab
-            </div>
-          </div>
+        {/* ロゴは組み直さず、支給されたロゴをそのまま一枚で置く */}
+        <div onClick={() => { window.saiNavigate && window.saiNavigate('home'); setOpen(false); }} style={{ display: 'flex', alignItems: 'center' }}>
+          <img
+            src="assets/logo-lockup.png"
+            alt="Minamiuonuma Regional Lab"
+            style={{ height: 38, width: 'auto', display: 'block' }}
+          />
         </div>
         <button
           onClick={() => setOpen(!open)}

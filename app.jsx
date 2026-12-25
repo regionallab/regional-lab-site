@@ -12,6 +12,17 @@ function getPageFromHash() {
   return PAGE_IDS.includes(h) ? h : 'home';
 }
 
+// オープニング（若草色の地とロゴ）は、このタブで最初に開いたときだけ出す。
+// 事業サイトから「事業概要へ」で戻ってきたときに、また頭から見せられるのは煩わしい。
+function saiIntroSeen() {
+  try { return window.sessionStorage.getItem('sai-intro') === 'done'; } catch (e) { return false; }
+}
+function saiMarkIntroSeen() {
+  try { window.sessionStorage.setItem('sai-intro', 'done'); } catch (e) { /* 保存できなくても困らない */ }
+}
+// 描かれる前に印を付けておく。中身が一瞬隠れるのを避けるため
+if (saiIntroSeen()) document.documentElement.classList.add('sai-no-intro');
+
 // 下層ページの外枠。共通のヘッダーとフッターで中身を挟む。
 function SubPage({ children }) {
   return (
@@ -25,7 +36,7 @@ function SubPage({ children }) {
 
 function App() {
   const [page, setPage] = React.useState(getPageFromHash());
-  const [splashDone, setSplashDone] = React.useState(false);
+  const [splashDone, setSplashDone] = React.useState(saiIntroSeen);
   const [isMobile, setIsMobile] = React.useState(() => window.matchMedia('(max-width: 768px)').matches);
   const [lang, setLang] = React.useState(window.saiLang || 'ja');
 
@@ -83,11 +94,18 @@ function App() {
   }, []);
 
   React.useEffect(() => {
+    // 二度目以降は、待たずにそのまま中身を出す
+    if (saiIntroSeen()) {
+      document.documentElement.style.setProperty('--sai-hero-delay', '0s');
+      document.documentElement.classList.add('sai-no-intro');
+      return;
+    }
     // 初回だけ、オープニングが明けるのを待ってから最初の画面を立ち上げる。
     // 明けた後は待ち時間を 0 にして、ページを戻ったときすぐ現れるようにする。
     document.documentElement.style.setProperty('--sai-hero-delay', '4.2s');
     const t = setTimeout(() => {
       setSplashDone(true);
+      saiMarkIntroSeen();
       document.documentElement.style.setProperty('--sai-hero-delay', '0s');
     }, 5000);
     return () => clearTimeout(t);
@@ -178,6 +196,8 @@ function App() {
       )}
       <style>{`
         .sai-app-body { animation: saiHomeIn 5s ease-in-out forwards; }
+        /* 二度目以降はオープニングを飛ばすので、立ち上がりの待ちも要らない */
+        .sai-no-intro .sai-app-body { animation: none; }
         .sai-reveal-on .sai-reveal {
           opacity: 0;
           transform: translateY(180px) scale(0.88);

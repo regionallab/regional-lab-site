@@ -257,8 +257,43 @@ window.siteDataJa = {
           }]
         }]
       }, {
+        type: 'series',
+        title: '開催の記録',
+        lead: '柱となる二つのイベントが、回を重ねてどう育ってきたか。当日の様子をご覧ください。',
+        items: [{
+          name: '地方創生ビジネスコンテスト',
+          note: '地域の課題を題材に、学生が事業案を立てて競う。その土地に入り込み、二泊三日で行います。',
+          editions: [{
+            no: '第1回',
+            when: '2025.09',
+            place: '宮城県・秋保 蘭亭旅館',
+            photos: ['assets/bizcon-2025-09-01.jpg', 'assets/bizcon-2025-09-02.jpg', 'assets/bizcon-2025-09-03.jpg', 'assets/bizcon-2025-09-04.jpg', 'assets/bizcon-2025-09-05.jpg', 'assets/bizcon-2025-09-06.jpg', 'assets/bizcon-2025-09-07.jpg', 'assets/bizcon-2025-09-08.jpg', 'assets/bizcon-2025-09-09.jpg', 'assets/bizcon-2025-09-10.jpg', 'assets/bizcon-2025-09-11.jpg', 'assets/bizcon-2025-09-12.jpg', 'assets/bizcon-2025-09-13.jpg', 'assets/bizcon-2025-09-14.jpg', 'assets/bizcon-2025-09-15.jpg']
+          }, {
+            no: '第2回',
+            when: '2026.03',
+            place: 'メルキュール宮城蔵王',
+            photos: ['assets/bizcon-2026-03-01.jpg', 'assets/bizcon-2026-03-02.jpg', 'assets/bizcon-2026-03-03.jpg', 'assets/bizcon-2026-03-04.jpg', 'assets/bizcon-2026-03-05.jpg', 'assets/bizcon-2026-03-06.jpg', 'assets/bizcon-2026-03-07.jpg', 'assets/bizcon-2026-03-08.jpg', 'assets/bizcon-2026-03-09.jpg', 'assets/bizcon-2026-03-10.jpg', 'assets/bizcon-2026-03-11.jpg', 'assets/bizcon-2026-03-12.jpg', 'assets/bizcon-2026-03-13.jpg', 'assets/bizcon-2026-03-14.jpg', 'assets/bizcon-2026-03-15.jpg', 'assets/bizcon-2026-03-16.jpg', 'assets/bizcon-2026-03-17.jpg', 'assets/bizcon-2026-03-18.jpg']
+          }]
+        }, {
+          name: '地方産品交流会',
+          note: '日本各地の特産品を持ち寄り、つくり手と都市の人が直に出会う場。年の終わりの大忘年会が、その本番です。',
+          editions: [{
+            no: '第1回',
+            when: '2025.12',
+            place: '東京スクエアガーデン',
+            photos: ['assets/kouryukai-2025-12-01.jpg', 'assets/kouryukai-2025-12-02.jpg', 'assets/kouryukai-2025-12-03.jpg', 'assets/kouryukai-2025-12-04.jpg', 'assets/kouryukai-2025-12-05.jpg', 'assets/kouryukai-2025-12-06.jpg', 'assets/kouryukai-2025-12-07.jpg', 'assets/kouryukai-2025-12-08.jpg', 'assets/kouryukai-2025-12-09.jpg', 'assets/kouryukai-2025-12-10.jpg', 'assets/kouryukai-2025-12-11.jpg', 'assets/kouryukai-2025-12-12.jpg', 'assets/kouryukai-2025-12-13.jpg', 'assets/kouryukai-2025-12-14.jpg']
+          }, {
+            no: '第2回',
+            when: '2026.12',
+            place: '東京スクエアガーデン',
+            body: '全国津々浦々から計25品のご協賛・ご提供を賜り、総勢100名程度の皆さまにご参加いただきました。',
+            photos: ['assets/daikouryukai-2026-12-01.jpg', 'assets/daikouryukai-2026-12-02.jpg', 'assets/daikouryukai-2026-12-03.jpg', 'assets/daikouryukai-2026-12-04.jpg', 'assets/daikouryukai-2026-12-05.jpg', 'assets/daikouryukai-2026-12-06.jpg', 'assets/daikouryukai-2026-12-07.jpg', 'assets/daikouryukai-2026-12-08.jpg', 'assets/daikouryukai-2026-12-09.jpg', 'assets/daikouryukai-2026-12-10.jpg', 'assets/daikouryukai-2026-12-11.jpg', 'assets/daikouryukai-2026-12-12.jpg', 'assets/daikouryukai-2026-12-13.jpg', 'assets/daikouryukai-2026-12-14.jpg', 'assets/daikouryukai-2026-12-15.jpg', 'assets/daikouryukai-2026-12-16.jpg', 'assets/daikouryukai-2026-12-17.jpg', 'assets/daikouryukai-2026-12-18.jpg', 'assets/daikouryukai-2026-12-19.jpg', 'assets/daikouryukai-2026-12-20.jpg', 'assets/daikouryukai-2026-12-21.jpg', 'assets/daikouryukai-2026-12-22.jpg', 'assets/daikouryukai-2026-12-23.jpg', 'assets/daikouryukai-2026-12-24.jpg', 'assets/daikouryukai-2026-12-25.jpg', 'assets/daikouryukai-2026-12-26.jpg', 'assets/daikouryukai-2026-12-27.jpg', 'assets/daikouryukai-2026-12-28.jpg', 'assets/daikouryukai-2026-12-29.jpg']
+          }]
+        }]
+      }, {
         type: 'gallery',
         title: 'これまでのイベント',
+        tone: 'deep',
         lead: '2024年12月から、オンラインと現地で重ねてきた開催の記録です。'
       }],
       // 事業の主旨と活動目的（木寺の原文をそのまま）
@@ -367,7 +402,9 @@ window.siteDataJa = {
           video: null,
           poster: null,
           caption: '越後上布の仕事。苧を績み、絣を括り、地機で織り、雪にさらす。',
-          pending: '職人の手元の映像を準備しています。'
+          pending: null,
+          // 産地の写真。横に流して、まとめて見てもらう
+          photos: ['assets/craft-shiozawa-01.jpg', 'assets/craft-shiozawa-02.jpg', 'assets/craft-shiozawa-03.jpg', 'assets/craft-shiozawa-04.jpg']
         },
         items: [{
           name: '越後上布',
@@ -516,6 +553,29 @@ window.siteDataJa = {
           body: '別荘エリアの空き家ペンションを再生します。空き家の再生・利活用に取り組む学生団体と協業し、別荘地そのものの再生と、別荘オーナーに向けたビジネスの構築拠点にしていきます。'
         }],
         note: '空き家の利活用・再生は、2029年から事業承継とあわせて本格展開します。'
+      }, {
+        type: 'places',
+        title: '拠点の様子',
+        lead: '引き受けた空き家が、いまどうなっているか。現地の様子をご覧ください。',
+        items: [{
+          name: 'URASA HOTEIYA',
+          where: '新潟県南魚沼市浦佐',
+          state: '稼働中',
+          note: '空き家を改修したシェアオフィス。住・仕事・食を一つの施設で体現し、浦佐のまちづくり拠点にしていきます。',
+          photos: ['assets/hoteiya-01.jpg', 'assets/hoteiya-02.jpg', 'assets/hoteiya-03.jpg', 'assets/hoteiya-04.jpg', 'assets/hoteiya-05.jpg', 'assets/hoteiya-06.jpg']
+        }, {
+          name: '六日町松下村塾',
+          where: '新潟県南魚沼市六日町',
+          state: '改修中',
+          note: '六日町駅前の空き家テナント。2027年4月に開塾し、行政・企業・個人が集まる六日町のまちづくり拠点へ。',
+          photos: ['assets/shokasonjuku-01.jpg', 'assets/shokasonjuku-02.jpg', 'assets/shokasonjuku-03.jpg', 'assets/shokasonjuku-04.jpg', 'assets/shokasonjuku-05.jpg', 'assets/shokasonjuku-06.jpg', 'assets/shokasonjuku-07.jpg']
+        }, {
+          name: '蔵王ペンション',
+          where: '宮城県刈田郡蔵王町',
+          state: '準備中',
+          note: '別荘エリアの空き家ペンション。別荘地そのものの再生と、別荘オーナーに向けたビジネスの構築拠点にしていきます。',
+          photos: ['assets/zao-pension-01.jpg', 'assets/zao-pension-02.jpg', 'assets/zao-pension-03.jpg', 'assets/zao-pension-04.jpg', 'assets/zao-pension-05.jpg', 'assets/zao-pension-06.jpg', 'assets/zao-pension-07.jpg', 'assets/zao-pension-08.jpg', 'assets/zao-pension-09.jpg', 'assets/zao-pension-10.jpg', 'assets/zao-pension-11.jpg']
+        }]
       }],
       // 事業の主旨と活動目的（木寺の原文をそのまま）
       mission: {
