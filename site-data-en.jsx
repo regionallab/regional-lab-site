@@ -126,6 +126,19 @@ const NEWS_CATS_EN = { 'イベント': 'EVENT', 'プロダクト': 'PRODUCT', '�
 
   const articles = [
     {
+      title: 'The 2nd Regional Products Year-End Gathering was held at Tokyo Square Garden',
+      lead: 'Twenty-five specialities from every corner of Japan, and some hundred people gathered at the close of the year.',
+      body: [
+        'On Sunday 20 December 2026, we held the second Regional Products Year-End Gathering on the 7th floor of Tokyo Square Garden.',
+        'After the warm reception the first gathering received last year, we were glad to hold it again this year.',
+        'Producers from every corner of the country contributed twenty-five specialities between them. Flavours you can meet only where they are made stood side by side, and the conversation began where the table did.',
+        'Around a hundred people joined us on the day: students who want to work with regional Japan, and professionals already working there, meeting across the lines that usually separate them.',
+        'From four, the main gathering brought everyone around the food; from six, the enkai gave each pair a quiet hour. Time enough for the things that cannot be asked in a crowd.',
+        'Our thanks go to every producer who contributed, to Komon Meikan, Inc. for providing the venue, and to everyone who joined us.',
+        'We will make this place again next year: the flavours and the people of regional Japan, gathered at the end of the year.',
+      ],
+    },
+    {
       title: 'Muikamachi Shoka Sonjuku opens in April 2027, by Muikamachi Station in Minamiuonuma',
       lead: '“For what purpose were you born into this world?” Raising, from this place, the people who will form the foundation of Japan.',
       body: [
