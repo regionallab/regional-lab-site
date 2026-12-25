@@ -195,7 +195,9 @@ function App() {
         </div>
       )}
       <style>{`
-        .sai-app-body { animation: saiHomeIn 5s ease-in-out forwards; }
+        /* 背景写真は position:fixed で敷いてあるので、本文は必ずその上に重ねる。
+           立ち上がりの animation が付いているときだけ上に来る、という状態にしない */
+        .sai-app-body { position: relative; z-index: 1; animation: saiHomeIn 5s ease-in-out forwards; }
         /* 二度目以降はオープニングを飛ばすので、立ち上がりの待ちも要らない */
         .sai-no-intro .sai-app-body { animation: none; }
         .sai-reveal-on .sai-reveal {
