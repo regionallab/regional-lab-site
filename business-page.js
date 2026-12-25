@@ -132,7 +132,7 @@ function BizGate({
       letterSpacing: 3,
       color: unit.color
     }
-  }, window.t('専用サイトを見る'), /*#__PURE__*/React.createElement("span", {
+  }, window.t('事業概要を見る'), /*#__PURE__*/React.createElement("span", {
     className: "biz-gate-arrow",
     style: {
       display: 'inline-block'

@@ -222,7 +222,7 @@ function MobileFooter() {
     style: {
       color: saiOnPhoto(mPalette.ai)
     }
-  }, window.t('光を。')))), /*#__PURE__*/React.createElement("div", {
+  }, window.t('彩りを。')))), /*#__PURE__*/React.createElement("div", {
     style: {
       borderTop: `1px solid ${saiLine(mPalette.ink, '33')}`,
       paddingTop: 28,
@@ -549,12 +549,12 @@ function MobileHome() {
   }, consulting.body)), /*#__PURE__*/React.createElement("div", {
     className: "sai-reveal",
     style: {
-      padding: '64px 24px',
-      background: saiVeil(mPalette.paper)
+      background: saiBackdropOn() ? 'linear-gradient(180deg, rgba(16,13,8,0.20) 0%, rgba(16,13,8,0.62) 14%, rgba(16,13,8,0.62) 90%, rgba(16,13,8,0.18) 100%)' : saiVeil(mPalette.paper),
+      padding: '64px 24px 56px'
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      marginBottom: 36
+      marginBottom: 28
     }
   }, /*#__PURE__*/React.createElement("h2", {
     style: {
@@ -570,78 +570,119 @@ function MobileHome() {
     style: {
       color: saiOnPhoto(mPalette.akane)
     }
-  }, window.t('柱')))), /*#__PURE__*/React.createElement("div", {
+  }, window.t('柱')))), /*#__PURE__*/React.createElement("style", null, `
+          .m-pillar { display: block; text-decoration: none; position: relative; padding: 26px 0 28px 18px; }
+          .m-pillar-cap { position: absolute; left: 0; top: 26px; width: 2px; height: 46px; }
+          .m-pillar-rule { position: absolute; left: 0; right: 0; top: 0; height: 1px; }
+          .m-pillar-arrow { display: inline-block; transition: transform 460ms cubic-bezier(.16,.86,.3,1); }
+          .m-pillar:active .m-pillar-arrow { transform: translateX(7px); }
+          @media (prefers-reduced-motion: reduce) { .m-pillar-arrow { transition: none; } }
+        `), /*#__PURE__*/React.createElement("div", null, business.map((s, i) => {
+    const ink = saiOnPhoto(mPalette.ink);
+    return /*#__PURE__*/React.createElement("a", {
+      key: s.tag,
+      href: s.site,
+      className: "m-pillar",
+      style: {
+        color: 'inherit'
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "m-pillar-rule",
+      "aria-hidden": "true",
+      style: {
+        background: saiLine(mPalette.ink, '2e')
+      }
+    }), /*#__PURE__*/React.createElement("span", {
+      className: "m-pillar-cap",
+      "aria-hidden": "true",
+      style: {
+        background: saiOnPhoto(s.accent)
+      }
+    }), /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'flex',
+        alignItems: 'flex-start',
+        gap: 16
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'block',
+        flex: 1,
+        minWidth: 0
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'block',
+        fontFamily: mFont.jpAlt,
+        fontSize: 25,
+        letterSpacing: '0.02em',
+        lineHeight: 1.2,
+        color: saiOnPhoto(s.accent),
+        textShadow: saiShadow()
+      }
+    }, s.tag), /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'block',
+        fontFamily: mFont.jpSerif,
+        fontSize: 11.5,
+        letterSpacing: 2.5,
+        opacity: 0.62,
+        marginTop: 7,
+        color: ink,
+        textShadow: saiShadow()
+      }
+    }, s.jp)), s.img && /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'block',
+        width: 76,
+        height: 76,
+        overflow: 'hidden',
+        flexShrink: 0
+      }
+    }, /*#__PURE__*/React.createElement("img", {
+      loading: "lazy",
+      decoding: "async",
+      src: s.img,
+      alt: "",
+      style: {
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        display: 'block'
+      }
+    }))), /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'block',
+        fontFamily: mFont.jpSerif,
+        fontSize: 13,
+        lineHeight: 2.05,
+        marginTop: 16,
+        opacity: 0.92,
+        color: ink,
+        textShadow: saiShadow()
+      }
+    }, s.bodyText), /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: 10,
+        marginTop: 16,
+        fontFamily: mFont.jpSerif,
+        fontSize: 13,
+        letterSpacing: '0.16em',
+        color: saiOnPhoto(s.accent),
+        textShadow: saiShadow()
+      }
+    }, "\u300C", s.key, "\u300D", /*#__PURE__*/React.createElement("span", {
+      className: "m-pillar-arrow",
+      "aria-hidden": "true"
+    }, "\u2192")));
+  }), /*#__PURE__*/React.createElement("div", {
     style: {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 36
+      height: 1,
+      background: saiLine(mPalette.ink, '2e')
     }
-  }, business.map((s, i) => /*#__PURE__*/React.createElement("div", {
-    key: s.tag,
-    style: {
-      ...saiVars(true),
-      color: 'var(--sai-ink)',
-      textShadow: 'none',
-      background: mPalette.paperDeep,
-      padding: 20,
-      position: 'relative'
-    }
-  }, s.img && /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: '100%',
-      aspectRatio: '16/10',
-      overflow: 'hidden',
-      marginTop: 8
-    }
-  }, /*#__PURE__*/React.createElement("img", {
-    src: s.img,
-    alt: s.tag,
-    style: {
-      width: '100%',
-      height: '100%',
-      objectFit: 'cover',
-      display: 'block'
-    }
-  })), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: 18,
-      fontFamily: mFont.jpAlt,
-      fontSize: 26,
-      color: s.accent,
-      letterSpacing: 1
-    }
-  }, s.tag), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: mFont.jpSerif,
-      fontSize: 13,
-      letterSpacing: 3,
-      color: 'var(--sai-muted)',
-      marginTop: 4
-    }
-  }, s.jp), /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontFamily: mFont.jpSerif,
-      fontSize: 14,
-      lineHeight: 2,
-      color: 'var(--sai-ink)',
-      marginTop: 14,
-      margin: '14px 0 16px'
-    }
-  }, s.bodyText), /*#__PURE__*/React.createElement("a", {
-    href: s.site,
-    style: {
-      padding: '10px 14px',
-      background: s.accent,
-      color: mPalette.paper,
-      alignSelf: 'flex-start',
-      display: 'inline-block',
-      textDecoration: 'none',
-      fontFamily: mFont.jpSerif,
-      fontSize: 13,
-      letterSpacing: 3,
-      lineHeight: 1.7
-    }
-  }, "\u300C", s.key, "\u300D"))))), /*#__PURE__*/React.createElement("div", {
+  }))), /*#__PURE__*/React.createElement("div", {
     style: {
       background: mPalette.aiDeep || '#13243a',
       padding: '56px 0',
@@ -699,6 +740,8 @@ function MobileHome() {
       padding: 16
     }
   }, img && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("img", {
+    loading: "lazy",
+    decoding: "async",
     src: img,
     alt: name,
     style: {
@@ -758,9 +801,45 @@ function MobileHome() {
       opacity: 0.85,
       marginTop: 6
     }
-  }, loc)))))), /*#__PURE__*/React.createElement("style", null, `
+  }, loc)))))), (window.siteData.moments || []).length > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflow: 'hidden',
+      width: '100%',
+      marginTop: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "m-marquee m-marquee-back",
+    style: {
+      display: 'flex',
+      gap: 14,
+      width: 'max-content',
+      paddingLeft: 14
+    }
+  }, [...window.siteData.moments, ...window.siteData.moments].map((src, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      flexShrink: 0,
+      width: 300,
+      height: 200,
+      border: `1px solid ${mPalette.paper}33`,
+      overflow: 'hidden'
+    }
+  }, /*#__PURE__*/React.createElement("img", {
+    src: src,
+    alt: "",
+    loading: "lazy",
+    decoding: "async",
+    style: {
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover',
+      display: 'block'
+    }
+  }))))), /*#__PURE__*/React.createElement("style", null, `
           @keyframes mMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-          .m-marquee { animation: mMarquee 88s linear infinite; }
+          .m-marquee { animation: mMarquee 88s linear infinite; will-change: transform; backface-visibility: hidden; }
+          /* 逆向きに流す列。速さを少し変えて、二列が揃って見えないようにする */
+          .m-marquee-back { animation-direction: reverse; animation-duration: 155s; }
           @media (prefers-reduced-motion: reduce) { .m-marquee { animation: none; } }
         `)), /*#__PURE__*/React.createElement(MobileFooter, null));
 }
@@ -915,6 +994,8 @@ function MobileAbout() {
       marginBottom: 16
     }
   }, /*#__PURE__*/React.createElement("img", {
+    loading: "lazy",
+    decoding: "async",
     src: m.img,
     alt: m.jp,
     style: {
@@ -1259,6 +1340,8 @@ function MobileNews() {
       overflow: 'hidden'
     }
   }, /*#__PURE__*/React.createElement("img", {
+    loading: "lazy",
+    decoding: "async",
     src: a.img,
     alt: a.title,
     style: {
@@ -1374,6 +1457,8 @@ function MobileNewsModal({
       overflow: 'hidden'
     }
   }, /*#__PURE__*/React.createElement("img", {
+    loading: "lazy",
+    decoding: "async",
     src: a.img,
     alt: a.title,
     style: {
@@ -2002,42 +2087,85 @@ function MobileBusiness() {
     en: "Business",
     lead: t.lead
   }), /*#__PURE__*/React.createElement("style", null, `
-        .m-gate { transition: transform 420ms cubic-bezier(.16,.86,.3,1), box-shadow 420ms ease; }
-        .m-gate:active { transform: scale(0.985); box-shadow: 0 10px 26px rgba(16,13,8,0.26); }
-        .m-gate-arrow { transition: transform 520ms cubic-bezier(.16,.86,.3,1); }
+        .m-gate { display: block; text-decoration: none; position: relative; }
+        .m-gate-plate { transition: opacity 520ms ease; }
+        .m-gate:active .m-gate-plate { opacity: 0.82; }
+        .m-gate-arrow { display: inline-block; transition: transform 520ms cubic-bezier(.16,.86,.3,1); }
         .m-gate:active .m-gate-arrow { transform: translateX(8px); }
-        @media (prefers-reduced-motion: reduce) { .m-gate, .m-gate-arrow { transition: none; } }
+        @media (prefers-reduced-motion: reduce) { .m-gate-plate, .m-gate-arrow { transition: none; } }
       `), /*#__PURE__*/React.createElement("div", {
     className: "sai-reveal-each",
     style: {
-      padding: '28px 24px 40px',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 16
+      padding: '24px 24px 40px'
     }
   }, t.units.map((u, i) => {
     const card = (window.siteData.business || []).find(b => b.tag === u.tag) || {};
     const summary = Array.isArray(card.body) ? card.body.join(window.saiLang === 'en' ? ' ' : '') : card.body || '';
+    const ink = saiOnPhoto(mPalette.ink);
     return /*#__PURE__*/React.createElement("a", {
       key: u.tag,
       className: "m-gate",
       href: u.site,
       style: {
-        ...saiVars(true),
-        textShadow: 'none',
-        textDecoration: 'none',
-        display: 'block',
-        background: mPalette.paperDeep,
-        borderLeft: `5px solid ${u.color}`,
-        overflow: 'hidden'
+        color: 'inherit',
+        padding: '26px 0 30px',
+        borderTop: `1px solid ${saiLine(mPalette.ink, '2e')}`,
+        borderBottom: i === t.units.length - 1 ? `1px solid ${saiLine(mPalette.ink, '2e')}` : 'none'
       }
-    }, card.img && /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("span", {
       style: {
-        width: '100%',
-        aspectRatio: '16/7',
-        overflow: 'hidden'
+        display: 'flex',
+        alignItems: 'flex-start',
+        gap: 16
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      "aria-hidden": "true",
+      style: {
+        display: 'block',
+        width: 2,
+        alignSelf: 'stretch',
+        background: saiOnPhoto(u.color),
+        flexShrink: 0
+      }
+    }), /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'block',
+        flex: 1,
+        minWidth: 0
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'block',
+        fontFamily: mFont.jpAlt,
+        fontSize: 27,
+        letterSpacing: '0.02em',
+        lineHeight: 1.2,
+        color: saiOnPhoto(u.color),
+        textShadow: saiShadow()
+      }
+    }, u.tag), /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'block',
+        fontFamily: mFont.jpSerif,
+        fontSize: 11.5,
+        letterSpacing: 2.5,
+        opacity: 0.62,
+        marginTop: 7,
+        color: ink,
+        textShadow: saiShadow()
+      }
+    }, u.jp)), card.img && /*#__PURE__*/React.createElement("span", {
+      className: "m-gate-plate",
+      style: {
+        display: 'block',
+        width: 92,
+        height: 92,
+        overflow: 'hidden',
+        flexShrink: 0
       }
     }, /*#__PURE__*/React.createElement("img", {
+      loading: "lazy",
+      decoding: "async",
       src: card.img,
       alt: "",
       style: {
@@ -2046,54 +2174,35 @@ function MobileBusiness() {
         objectFit: 'cover',
         display: 'block'
       }
-    })), /*#__PURE__*/React.createElement("div", {
+    }))), summary && /*#__PURE__*/React.createElement("span", {
       style: {
-        padding: '16px 18px 20px'
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontFamily: mFont.jpAlt,
-        fontSize: 28,
-        color: u.color,
-        letterSpacing: '0.04em',
-        lineHeight: 1.15
-      }
-    }, u.tag), /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontFamily: mFont.jpSerif,
-        fontSize: 12.5,
-        letterSpacing: 3,
-        color: 'var(--sai-muted)',
-        marginTop: 4
-      }
-    }, u.jp), summary && /*#__PURE__*/React.createElement("p", {
-      style: {
-        margin: '12px 0 0',
+        display: 'block',
+        marginTop: 16,
+        paddingLeft: 18,
         fontFamily: mFont.jpSerif,
         fontSize: 13,
-        lineHeight: 1.95,
-        color: 'var(--sai-ink)',
-        opacity: 0.88
+        lineHeight: 2.05,
+        opacity: 0.92,
+        color: ink,
+        textShadow: saiShadow()
       }
-    }, summary), /*#__PURE__*/React.createElement("div", {
+    }, summary), /*#__PURE__*/React.createElement("span", {
       style: {
-        marginTop: 16,
-        display: 'inline-flex',
+        display: 'flex',
         alignItems: 'center',
         gap: 10,
-        background: u.color,
-        color: mPalette.paper,
-        padding: '11px 16px',
+        marginTop: 18,
+        marginLeft: 18,
         fontFamily: mFont.jpSerif,
-        fontSize: 13,
-        letterSpacing: 3
+        fontSize: 12.5,
+        letterSpacing: '0.18em',
+        color: saiOnPhoto(u.color),
+        textShadow: saiShadow()
       }
-    }, window.t('専用サイトを見る'), /*#__PURE__*/React.createElement("span", {
+    }, window.t('事業概要を見る'), /*#__PURE__*/React.createElement("span", {
       className: "m-gate-arrow",
-      style: {
-        display: 'inline-block'
-      }
-    }, "\u2192"))));
+      "aria-hidden": "true"
+    }, "\u2192")));
   })), /*#__PURE__*/React.createElement("div", {
     className: "sai-reveal-each",
     style: {

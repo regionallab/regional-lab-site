@@ -42,14 +42,14 @@ const SAI_EN = {
   '地方の未来を彩る組織へ。': 'an organization that colors the future of regional Japan.',
   // business (home)
   '五つの': 'Five ',
-  '専用サイトを見る': 'Visit the site',
+  '事業概要を見る': 'See the overview',
   '柱': 'Pillars',
   // timeline
   '歩みは続く': 'The journey continues',
   '歩': 'Journey',
   // CTA / footer
-  'その地に、もう一度、': 'Bringing light back',
-  '光を。': 'to the region.',
+  'その地に、もう一度、': 'Bringing colour back',
+  '彩りを。': 'to the region.',
   '個の研鑽をもって、日本の礎であり続ける。': 'Through the growth of the individual, we remain the foundation of Japan.',
   '魚沼エリア × 宮城エリア × 東京エリア': 'Uonuma × Miyagi × Tokyo',
   '目的と設立背景': 'Purpose & Founding',

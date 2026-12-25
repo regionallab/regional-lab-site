@@ -126,7 +126,7 @@ function MobileFooter() {
     <div className="sai-reveal" style={{ background: saiVeil(mPalette.paper), padding: '64px 24px 32px' }}>
       <div style={{ textAlign: 'center', marginBottom: 48 }}>
         <h2 style={{ fontFamily: mFont.jpSerif, fontSize: 28, fontWeight: 400, margin: 0, color: saiOnPhoto(mPalette.ink), textShadow: saiShadow(), letterSpacing: '0.04em', lineHeight: 1.5 }}>
-          {window.t('その地に、もう一度、')}<br /><span style={{ color: saiOnPhoto(mPalette.ai) }}>{window.t('光を。')}</span>
+          {window.t('その地に、もう一度、')}<br /><span style={{ color: saiOnPhoto(mPalette.ai) }}>{window.t('彩りを。')}</span>
         </h2>
       </div>
       <div style={{ borderTop: `1px solid ${saiLine(mPalette.ink, '33')}`, paddingTop: 28, display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -254,35 +254,72 @@ function MobileHome() {
         </p>
       </div>
 
-      {/* BUSINESS — 五つの柱 */}
-      <div className="sai-reveal" style={{ padding: '64px 24px', background: saiVeil(mPalette.paper) }}>
-        <div style={{ marginBottom: 36 }}>
+      {/* BUSINESS — 五つの柱。PC と同じく箱で囲わず、細い罫と色の帯で柱のように立てる */}
+      <div className="sai-reveal" style={{
+        background: saiBackdropOn()
+          ? 'linear-gradient(180deg, rgba(16,13,8,0.20) 0%, rgba(16,13,8,0.62) 14%, rgba(16,13,8,0.62) 90%, rgba(16,13,8,0.18) 100%)'
+          : saiVeil(mPalette.paper),
+        padding: '64px 24px 56px',
+      }}>
+        <div style={{ marginBottom: 28 }}>
           <h2 style={{ fontFamily: mFont.jpSerif, fontSize: 40, fontWeight: 400, margin: 0, color: saiOnPhoto(mPalette.ink), textShadow: saiShadow(), letterSpacing: '0.04em' }}>
             {window.t('五つの')}<span style={{ color: saiOnPhoto(mPalette.akane) }}>{window.t('柱')}</span>
           </h2>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
-          {business.map((s, i) => (
-            <div key={s.tag} style={{ ...saiVars(true), color: 'var(--sai-ink)', textShadow: 'none', background: mPalette.paperDeep, padding: 20, position: 'relative' }}>
-              {s.img && (
-                <div style={{ width: '100%', aspectRatio: '16/10', overflow: 'hidden', marginTop: 8 }}>
-                  <img src={s.img} alt={s.tag} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                </div>
-              )}
-              <div style={{ marginTop: 18, fontFamily: mFont.jpAlt, fontSize: 26, color: s.accent, letterSpacing: 1 }}>{s.tag}</div>
-              <div style={{ fontFamily: mFont.jpSerif, fontSize: 13, letterSpacing: 3, color: 'var(--sai-muted)', marginTop: 4 }}>{s.jp}</div>
-              <p style={{ fontFamily: mFont.jpSerif, fontSize: 14, lineHeight: 2, color: 'var(--sai-ink)', marginTop: 14, margin: '14px 0 16px' }}>
-                {s.bodyText}
-              </p>
-              <a href={s.site} style={{
-                padding: '10px 14px', background: s.accent, color: mPalette.paper,
-                alignSelf: 'flex-start', display: 'inline-block', textDecoration: 'none',
-                fontFamily: mFont.jpSerif, fontSize: 13, letterSpacing: 3, lineHeight: 1.7,
-              }}>
-                「{s.key}」
+
+        <style>{`
+          .m-pillar { display: block; text-decoration: none; position: relative; padding: 26px 0 28px 18px; }
+          .m-pillar-cap { position: absolute; left: 0; top: 26px; width: 2px; height: 46px; }
+          .m-pillar-rule { position: absolute; left: 0; right: 0; top: 0; height: 1px; }
+          .m-pillar-arrow { display: inline-block; transition: transform 460ms cubic-bezier(.16,.86,.3,1); }
+          .m-pillar:active .m-pillar-arrow { transform: translateX(7px); }
+          @media (prefers-reduced-motion: reduce) { .m-pillar-arrow { transition: none; } }
+        `}</style>
+
+        <div>
+          {business.map((s, i) => {
+            const ink = saiOnPhoto(mPalette.ink);
+            return (
+              <a key={s.tag} href={s.site} className="m-pillar" style={{ color: 'inherit' }}>
+                <span className="m-pillar-rule" aria-hidden="true" style={{ background: saiLine(mPalette.ink, '2e') }} />
+                <span className="m-pillar-cap" aria-hidden="true" style={{ background: saiOnPhoto(s.accent) }} />
+
+                <span style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}>
+                  <span style={{ display: 'block', flex: 1, minWidth: 0 }}>
+                    <span style={{
+                      display: 'block', fontFamily: mFont.jpAlt, fontSize: 25, letterSpacing: '0.02em', lineHeight: 1.2,
+                      color: saiOnPhoto(s.accent), textShadow: saiShadow(),
+                    }}>{s.tag}</span>
+                    <span style={{
+                      display: 'block', fontFamily: mFont.jpSerif, fontSize: 11.5, letterSpacing: 2.5,
+                      opacity: 0.62, marginTop: 7, color: ink, textShadow: saiShadow(),
+                    }}>{s.jp}</span>
+                  </span>
+                  {s.img && (
+                    <span style={{ display: 'block', width: 76, height: 76, overflow: 'hidden', flexShrink: 0 }}>
+                      <img loading="lazy" decoding="async" src={s.img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    </span>
+                  )}
+                </span>
+
+                <span style={{
+                  display: 'block', fontFamily: mFont.jpSerif, fontSize: 13, lineHeight: 2.05, marginTop: 16,
+                  opacity: 0.92, color: ink, textShadow: saiShadow(),
+                }}>{s.bodyText}</span>
+
+                <span style={{
+                  display: 'flex', alignItems: 'center', gap: 10, marginTop: 16,
+                  fontFamily: mFont.jpSerif, fontSize: 13, letterSpacing: '0.16em',
+                  color: saiOnPhoto(s.accent), textShadow: saiShadow(),
+                }}>
+                  「{s.key}」
+                  <span className="m-pillar-arrow" aria-hidden="true">→</span>
+                </span>
               </a>
-            </div>
-          ))}
+            );
+          })}
+          {/* 最後の一本の下にも罫を引いて、柱の並びを閉じる */}
+          <div style={{ height: 1, background: saiLine(mPalette.ink, '2e') }} />
         </div>
       </div>
 
@@ -307,7 +344,7 @@ function MobileHome() {
               }}>
                 {img && (
                   <React.Fragment>
-                    <img src={img} alt={name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 0 }} />
+                    <img loading="lazy" decoding="async" src={img} alt={name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 0 }} />
                     <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'linear-gradient(180deg, rgba(19,36,58,0.6) 0%, rgba(19,36,58,0.2) 40%, rgba(19,36,58,0.93) 100%)' }} />
                   </React.Fragment>
                 )}
@@ -327,9 +364,27 @@ function MobileHome() {
             ))}
           </div>
         </div>
+        {/* 二列目。こちらは左から右へ。フライヤーの裏にあった、当日の空気 */}
+        {(window.siteData.moments || []).length > 0 && (
+          <div style={{ overflow: 'hidden', width: '100%', marginTop: 14 }}>
+            <div className="m-marquee m-marquee-back" style={{ display: 'flex', gap: 14, width: 'max-content', paddingLeft: 14 }}>
+              {[...window.siteData.moments, ...window.siteData.moments].map((src, i) => (
+                <div key={i} style={{
+                  flexShrink: 0, width: 300, height: 200,
+                  border: `1px solid ${mPalette.paper}33`, overflow: 'hidden',
+                }}>
+                  <img src={src} alt="" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         <style>{`
           @keyframes mMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-          .m-marquee { animation: mMarquee 88s linear infinite; }
+          .m-marquee { animation: mMarquee 88s linear infinite; will-change: transform; backface-visibility: hidden; }
+          /* 逆向きに流す列。速さを少し変えて、二列が揃って見えないようにする */
+          .m-marquee-back { animation-direction: reverse; animation-duration: 155s; }
           @media (prefers-reduced-motion: reduce) { .m-marquee { animation: none; } }
         `}</style>
       </div>
@@ -398,7 +453,7 @@ function MobileAbout() {
                   // 横長に切り取るので、中央で合わせると頭の上が切れる。上端を基準に置く。
                   // 元の写真で頭の上が空いている一枚だけ、imgPos で見せる位置をずらす。
                   <div style={{ width: '100%', aspectRatio: '4/3', overflow: 'hidden', marginBottom: 16 }}>
-                    <img src={m.img} alt={m.jp} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: m.imgPos || 'center top', display: 'block' }} />
+                    <img loading="lazy" decoding="async" src={m.img} alt={m.jp} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: m.imgPos || 'center top', display: 'block' }} />
                   </div>
                 )}
                 <div style={{ fontFamily: mFont.mono, fontSize: 10, letterSpacing: 2, color: 'var(--sai-akane)', marginBottom: 10 }}>{m.role}</div>
@@ -527,7 +582,7 @@ function MobileNews() {
               </div>
               {a.img ? (
                 <div style={{ width: '100%', aspectRatio: '4/3', overflow: 'hidden' }}>
-                  <img src={a.img} alt={a.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: a.imgPos || 'center', display: 'block' }} />
+                  <img loading="lazy" decoding="async" src={a.img} alt={a.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: a.imgPos || 'center', display: 'block' }} />
                 </div>
               ) : a.cover ? (
                 <MobileNewsCover cover={a.cover} ratio="4/3" />
@@ -575,7 +630,7 @@ function MobileNewsModal({ article: a, onClose }) {
         }}>×</button>
         {a.img ? (
           <div style={{ width: '100%', aspectRatio: '4/3', overflow: 'hidden' }}>
-            <img src={a.img} alt={a.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: a.imgPos || 'center', display: 'block' }} />
+            <img loading="lazy" decoding="async" src={a.img} alt={a.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: a.imgPos || 'center', display: 'block' }} />
           </div>
         ) : a.cover ? (
           <MobileNewsCover cover={a.cover} ratio="4/3" />
@@ -841,45 +896,61 @@ function MobileBusiness() {
       <MobilePageHeader no="06" jp={window.t('事業概要')} en="Business" lead={t.lead} />
 
       <style>{`
-        .m-gate { transition: transform 420ms cubic-bezier(.16,.86,.3,1), box-shadow 420ms ease; }
-        .m-gate:active { transform: scale(0.985); box-shadow: 0 10px 26px rgba(16,13,8,0.26); }
-        .m-gate-arrow { transition: transform 520ms cubic-bezier(.16,.86,.3,1); }
+        .m-gate { display: block; text-decoration: none; position: relative; }
+        .m-gate-plate { transition: opacity 520ms ease; }
+        .m-gate:active .m-gate-plate { opacity: 0.82; }
+        .m-gate-arrow { display: inline-block; transition: transform 520ms cubic-bezier(.16,.86,.3,1); }
         .m-gate:active .m-gate-arrow { transform: translateX(8px); }
-        @media (prefers-reduced-motion: reduce) { .m-gate, .m-gate-arrow { transition: none; } }
+        @media (prefers-reduced-motion: reduce) { .m-gate-plate, .m-gate-arrow { transition: none; } }
       `}</style>
 
-      <div className="sai-reveal-each" style={{ padding: '28px 24px 40px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {/* 入口。箱で囲わず、事業の色の細い帯と写真だけで立てる */}
+      <div className="sai-reveal-each" style={{ padding: '24px 24px 40px' }}>
         {t.units.map((u, i) => {
           const card = (window.siteData.business || []).find((b) => b.tag === u.tag) || {};
           const summary = Array.isArray(card.body) ? card.body.join(window.saiLang === 'en' ? ' ' : '') : (card.body || '');
+          const ink = saiOnPhoto(mPalette.ink);
           return (
             <a key={u.tag} className="m-gate" href={u.site} style={{
-              ...saiVars(true), textShadow: 'none', textDecoration: 'none', display: 'block',
-              background: mPalette.paperDeep, borderLeft: `5px solid ${u.color}`, overflow: 'hidden',
+              color: 'inherit', padding: '26px 0 30px',
+              borderTop: `1px solid ${saiLine(mPalette.ink, '2e')}`,
+              borderBottom: i === t.units.length - 1 ? `1px solid ${saiLine(mPalette.ink, '2e')}` : 'none',
             }}>
-              {/* 事業の色板。ホームの札と同じ絵を使い、どの事業かひと目で分かるようにする */}
-              {card.img && (
-                <div style={{ width: '100%', aspectRatio: '16/7', overflow: 'hidden' }}>
-                  <img src={card.img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                </div>
-              )}
-              <div style={{ padding: '16px 18px 20px' }}>
-                <div style={{ fontFamily: mFont.jpAlt, fontSize: 28, color: u.color, letterSpacing: '0.04em', lineHeight: 1.15 }}>{u.tag}</div>
-                <div style={{ fontFamily: mFont.jpSerif, fontSize: 12.5, letterSpacing: 3, color: 'var(--sai-muted)', marginTop: 4 }}>{u.jp}</div>
-                {summary && (
-                  <p style={{ margin: '12px 0 0', fontFamily: mFont.jpSerif, fontSize: 13, lineHeight: 1.95, color: 'var(--sai-ink)', opacity: 0.88 }}>
-                    {summary}
-                  </p>
+              <span style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}>
+                <span aria-hidden="true" style={{ display: 'block', width: 2, alignSelf: 'stretch', background: saiOnPhoto(u.color), flexShrink: 0 }} />
+                <span style={{ display: 'block', flex: 1, minWidth: 0 }}>
+                  <span style={{
+                    display: 'block', fontFamily: mFont.jpAlt, fontSize: 27, letterSpacing: '0.02em', lineHeight: 1.2,
+                    color: saiOnPhoto(u.color), textShadow: saiShadow(),
+                  }}>{u.tag}</span>
+                  <span style={{
+                    display: 'block', fontFamily: mFont.jpSerif, fontSize: 11.5, letterSpacing: 2.5,
+                    opacity: 0.62, marginTop: 7, color: ink, textShadow: saiShadow(),
+                  }}>{u.jp}</span>
+                </span>
+                {card.img && (
+                  <span className="m-gate-plate" style={{ display: 'block', width: 92, height: 92, overflow: 'hidden', flexShrink: 0 }}>
+                    <img loading="lazy" decoding="async" src={card.img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                  </span>
                 )}
-                <div style={{
-                  marginTop: 16, display: 'inline-flex', alignItems: 'center', gap: 10,
-                  background: u.color, color: mPalette.paper, padding: '11px 16px',
-                  fontFamily: mFont.jpSerif, fontSize: 13, letterSpacing: 3,
-                }}>
-                  {window.t('専用サイトを見る')}
-                  <span className="m-gate-arrow" style={{ display: 'inline-block' }}>→</span>
-                </div>
-              </div>
+              </span>
+
+              {summary && (
+                <span style={{
+                  display: 'block', marginTop: 16, paddingLeft: 18,
+                  fontFamily: mFont.jpSerif, fontSize: 13, lineHeight: 2.05,
+                  opacity: 0.92, color: ink, textShadow: saiShadow(),
+                }}>{summary}</span>
+              )}
+
+              <span style={{
+                display: 'flex', alignItems: 'center', gap: 10, marginTop: 18, marginLeft: 18,
+                fontFamily: mFont.jpSerif, fontSize: 12.5, letterSpacing: '0.18em',
+                color: saiOnPhoto(u.color), textShadow: saiShadow(),
+              }}>
+                {window.t('事業概要を見る')}
+                <span className="m-gate-arrow" aria-hidden="true">→</span>
+              </span>
             </a>
           );
         })}

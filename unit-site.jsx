@@ -265,22 +265,44 @@ function UnitPyramid({ block, unit, narrow }) {
           {items.map((it, i) => {
             // 地の濃さだけを変える。文字の読みやすさは落とさない
             const shade = ['', 'd9', 'b3'][i] || '';
+            // スマホは幅も高さも三段で揃える。左に名前、右に定員と料金を二行ずつ置き、
+            // 文字の長さで段の厚みが変わらないようにする。
+            if (narrow) {
+              return (
+                <div key={it.name} style={{
+                  width: '100%', background: unit.color + shade, color: uPal.paper,
+                  padding: '13px 15px', boxSizing: 'border-box',
+                  display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'center', columnGap: 12,
+                }}>
+                  <span style={{ display: 'block', minWidth: 0 }}>
+                    <span style={{ display: 'block', fontFamily: uFont.mono, fontSize: 9.5, letterSpacing: 2.5, opacity: 0.8 }}>{it.name}</span>
+                    <span style={{ display: 'block', fontFamily: uFont.jpAlt, fontSize: 17, letterSpacing: '0.08em', lineHeight: 1.35, marginTop: 2 }}>{it.jp}</span>
+                  </span>
+                  <span style={{ display: 'block', textAlign: 'right', fontFamily: uFont.jpSerif, whiteSpace: 'nowrap' }}>
+                    <span style={{ display: 'block', fontSize: 10, letterSpacing: 1.5, opacity: 0.85 }}>{it.cap}</span>
+                    <span style={{ display: 'block', fontSize: 14, letterSpacing: 0.5, lineHeight: 1.35, marginTop: 2 }}>
+                      {it.price}<span style={{ fontSize: 9.5, marginLeft: 4, opacity: 0.8 }}>{it.tax}</span>
+                    </span>
+                  </span>
+                </div>
+              );
+            }
             return (
               <div key={it.name} style={{
-                width: narrow ? '100%' : it.width + '%',
+                width: it.width + '%',
                 background: unit.color + shade,
                 color: uPal.paper,
-                padding: narrow ? '14px 16px' : '18px 28px',
+                padding: '18px 28px',
                 display: 'flex', alignItems: 'baseline', justifyContent: 'space-between',
-                gap: narrow ? 10 : 20, flexWrap: 'wrap',
+                gap: 20, flexWrap: 'wrap',
               }}>
-                <span style={{ display: 'flex', alignItems: 'baseline', gap: narrow ? 10 : 16, minWidth: 0 }}>
-                  <span style={{ fontFamily: uFont.mono, fontSize: narrow ? 11 : 12.5, letterSpacing: 3 }}>{it.name}</span>
-                  <span style={{ fontFamily: uFont.jpAlt, fontSize: narrow ? 16 : 19, letterSpacing: '0.08em' }}>{it.jp}</span>
+                <span style={{ display: 'flex', alignItems: 'baseline', gap: 16, minWidth: 0 }}>
+                  <span style={{ fontFamily: uFont.mono, fontSize: 12.5, letterSpacing: 3 }}>{it.name}</span>
+                  <span style={{ fontFamily: uFont.jpAlt, fontSize: 19, letterSpacing: '0.08em' }}>{it.jp}</span>
                 </span>
-                <span style={{ display: 'flex', alignItems: 'baseline', gap: narrow ? 10 : 18, fontFamily: uFont.jpSerif }}>
-                  <span style={{ fontSize: narrow ? 11 : 12, letterSpacing: 1.5, opacity: 0.85 }}>{it.cap}</span>
-                  <span style={{ fontSize: narrow ? 13 : 15, letterSpacing: 1 }}>
+                <span style={{ display: 'flex', alignItems: 'baseline', gap: 18, fontFamily: uFont.jpSerif }}>
+                  <span style={{ fontSize: 12, letterSpacing: 1.5, opacity: 0.85 }}>{it.cap}</span>
+                  <span style={{ fontSize: 15, letterSpacing: 1 }}>
                     {it.price}<span style={{ fontSize: 10.5, marginLeft: 5, opacity: 0.8 }}>{it.tax}</span>
                   </span>
                 </span>
@@ -288,12 +310,12 @@ function UnitPyramid({ block, unit, narrow }) {
             );
           })}
           <div style={{
-            fontFamily: uFont.jpSerif, fontSize: 11, letterSpacing: 3, color: uPal.muted,
-            marginTop: 4, display: 'flex', alignItems: 'center', gap: 10,
+            fontFamily: uFont.jpSerif, fontSize: narrow ? 10 : 11, letterSpacing: narrow ? 1.5 : 3, color: uPal.muted,
+            marginTop: narrow ? 8 : 4, display: 'flex', alignItems: 'center', gap: narrow ? 8 : 10,
           }}>
-            <span style={{ width: 28, height: 1, background: `${uPal.ink}33` }} />
-            土台はグロース。上にいくほど、定員が絞られます
-            <span style={{ width: 28, height: 1, background: `${uPal.ink}33` }} />
+            <span style={{ width: narrow ? 18 : 28, height: 1, background: `${uPal.ink}33` }} />
+            {narrow ? '上にいくほど、定員が絞られます' : '土台はグロース。上にいくほど、定員が絞られます'}
+            <span style={{ width: narrow ? 18 : 28, height: 1, background: `${uPal.ink}33` }} />
           </div>
         </div>
 
@@ -681,7 +703,7 @@ function UnitCraft({ block, unit, narrow }) {
                 autoPlay muted loop playsInline
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             ) : m.poster ? (
-              <img src={uAsset(m.poster)} alt={m.caption || ''} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img loading="lazy" decoding="async" src={uAsset(m.poster)} alt={m.caption || ''} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             ) : (
               <div style={{
                 position: 'relative', textAlign: 'center', padding: narrow ? '20px 18px' : '26px 40px',

@@ -64,7 +64,7 @@ function BizGate({ unit, index }) {
             display: 'inline-flex', alignItems: 'center', gap: 10, marginTop: 18,
             fontFamily: bizFont.jpSerif, fontSize: 13.5, letterSpacing: 3, color: unit.color,
           }}>
-            {window.t('専用サイトを見る')}
+            {window.t('事業概要を見る')}
             <span className="biz-gate-arrow" style={{ display: 'inline-block' }}>→</span>
           </span>
         </span>

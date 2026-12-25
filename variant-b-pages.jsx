@@ -67,7 +67,7 @@ function SaiAbout() {
           </h2>
           <div style={{ marginTop: 24 }}>
             <div style={{ width: '100%', aspectRatio: '4/5', overflow: 'hidden' }}>
-              <img src="assets/founder-logo.png" alt="Regional Lab Minamiuonuma" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <img loading="lazy" decoding="async" src="assets/founder-logo.png" alt="Regional Lab Minamiuonuma" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
             </div>
           </div>
         </div>
@@ -122,7 +122,7 @@ function SaiAbout() {
               <div>
                 {m.img ? (
                   <div style={{ width: '100%', aspectRatio: '4/5', overflow: 'hidden' }}>
-                    <img src={m.img} alt={m.jp} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    <img loading="lazy" decoding="async" src={m.img} alt={m.jp} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                   </div>
                 ) : (
                   <Placeholder label="portrait" ratio="4/5" color1="#d2c1a0" color2="#bfa97a" textColor={saiB.ink} />
@@ -297,7 +297,7 @@ function SaiNews() {
               </div>
               {a.img ? (
                 <div style={{ width: '100%', aspectRatio: '4/3', overflow: 'hidden' }}>
-                  <img src={a.img} alt={a.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: a.imgPos || 'center', display: 'block' }} />
+                  <img loading="lazy" decoding="async" src={a.img} alt={a.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: a.imgPos || 'center', display: 'block' }} />
                 </div>
               ) : a.cover ? (
                 <SaiNewsCover cover={a.cover} ratio="4/3" />
@@ -351,7 +351,7 @@ function SaiNewsModal({ article: a, onClose }) {
         {a.img ? (
           <div style={{ width: '100%', aspectRatio: '16/9', overflow: 'hidden' }}>
             {/* 16/9 は 4/3 より縦の見える範囲が狭いので、必要なら imgPosWide で別の位置を指定する */}
-            <img src={a.img} alt={a.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: a.imgPosWide || a.imgPos || 'center', display: 'block' }} />
+            <img loading="lazy" decoding="async" src={a.img} alt={a.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: a.imgPosWide || a.imgPos || 'center', display: 'block' }} />
           </div>
         ) : a.cover ? (
           <SaiNewsCover cover={a.cover} ratio="16/9" />

@@ -337,6 +337,7 @@ function SaiConsulting() {
 
 function SaiTimeline() {
   const events = window.siteData.timeline;
+  const moments = window.siteData.moments || [];
   return (
     <div className="sai-reveal" style={{ background: saiVeil(saiPalette.aiDeep, 0.55), padding: '120px 0', color: saiPalette.paper, position: 'relative', overflow: 'hidden' }}>
       <Vertical style={{
@@ -364,7 +365,7 @@ function SaiTimeline() {
             }}>
               {img && (
                 <React.Fragment>
-                  <img src={img} alt={name} style={{
+                  <img loading="lazy" decoding="async" src={img} alt={name} style={{
                     position: 'absolute', inset: 0, width: '100%', height: '100%',
                     objectFit: 'cover', zIndex: 0,
                   }} />
@@ -391,10 +392,30 @@ function SaiTimeline() {
         </div>
       </div>
 
+      {/* 二列目。こちらは左から右へ。フライヤーの裏にあった、当日の空気 */}
+      {moments.length > 0 && (
+        <div style={{ overflow: 'hidden', width: '100%', marginTop: 20 }}>
+          <div className="sai-marquee sai-marquee-back" style={{ display: 'flex', width: 'max-content' }}>
+            {[...moments, ...moments].map((src, i) => (
+              <div key={i} style={{
+                flexShrink: 0, width: 420, height: 280, marginRight: 20,
+                border: `1px solid ${saiPalette.paper}33`, overflow: 'hidden',
+              }}>
+                <img src={src} alt="" loading="lazy" decoding="async" style={{
+                  width: '100%', height: '100%', objectFit: 'cover', display: 'block',
+                }} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       <style>{`
         @keyframes saiMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .sai-marquee { animation: saiMarquee 95s linear infinite; }
+        .sai-marquee { animation: saiMarquee 95s linear infinite; will-change: transform; backface-visibility: hidden; }
         .sai-marquee:hover { animation-play-state: paused; }
+        /* 逆向きに流す列。速さを少し変えて、二列が揃って見えないようにする */
+        .sai-marquee-back { animation-direction: reverse; animation-duration: 176s; }
         @media (prefers-reduced-motion: reduce) { .sai-marquee { animation: none; } }
       `}</style>
     </div>
@@ -412,7 +433,7 @@ function SaiCTA() {
     <div className="sai-reveal" style={{ background: saiVeil(saiPalette.paper), padding: '96px 56px 32px', position: 'relative' }}>
       <div style={{ textAlign: 'center', maxWidth: 1200, margin: '0 auto 80px' }}>
         <h2 style={{ fontFamily: saiFont.jpSerif, fontSize: 'clamp(36px, 4.6vw, 60px)', fontWeight: 400, margin: 0, color: saiOnPhoto(saiPalette.ink), textShadow: saiShadow(), letterSpacing: '0.06em', lineHeight: 1.3, whiteSpace: 'nowrap' }}>
-          {window.t('その地に、もう一度、')}<span style={{ color: saiOnPhoto(saiPalette.ai) }}>{window.t('光を。')}</span>
+          {window.t('その地に、もう一度、')}{window.saiLang === 'en' ? ' ' : ''}<span style={{ color: saiOnPhoto(saiPalette.ai) }}>{window.t('彩りを。')}</span>
         </h2>
       </div>
 

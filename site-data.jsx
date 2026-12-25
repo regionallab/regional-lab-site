@@ -117,6 +117,30 @@ window.siteDataJa = {
     ['2026.12', '第2回 地方産品大忘年会', '東京スクエアガーデン', 'assets/event-2026-12.jpg'],
   ],
 
+  // 歩みの二列目。当日の空気が伝わる一枚を並べる
+  moments: [
+    'assets/moments-01.jpg',
+    'assets/moments-02.jpg',
+    'assets/moments-03.jpg',
+    'assets/moments-04.jpg',
+    'assets/moments-05.jpg',
+    'assets/moments-06.jpg',
+    'assets/moments-07.jpg',
+    'assets/moments-08.jpg',
+    'assets/moments-09.jpg',
+    'assets/moments-10.jpg',
+    'assets/moments-11.jpg',
+    'assets/moments-12.jpg',
+    'assets/moments-13.jpg',
+    'assets/moments-14.jpg',
+    'assets/moments-15.jpg',
+    'assets/moments-16.jpg',
+    'assets/moments-17.jpg',
+    'assets/moments-18.jpg',
+    'assets/moments-19.jpg',
+    'assets/moments-20.jpg',
+  ],
+
   // ----- ABOUT -----
   about: {
     lead: 'Regional Lab はなぜ生まれたのか。何を目指しているのか。私たちの志と、それを担う4人をご紹介します。',

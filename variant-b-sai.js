@@ -601,6 +601,7 @@ function SaiConsulting() {
 }
 function SaiTimeline() {
   const events = window.siteData.timeline;
+  const moments = window.siteData.moments || [];
   return /*#__PURE__*/React.createElement("div", {
     className: "sai-reveal",
     style: {
@@ -665,6 +666,8 @@ function SaiTimeline() {
       overflow: 'hidden'
     }
   }, img && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("img", {
+    loading: "lazy",
+    decoding: "async",
     src: img,
     alt: name,
     style: {
@@ -725,10 +728,45 @@ function SaiTimeline() {
       opacity: 0.8,
       marginTop: 8
     }
-  }, loc)))))), /*#__PURE__*/React.createElement("style", null, `
+  }, loc)))))), moments.length > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflow: 'hidden',
+      width: '100%',
+      marginTop: 20
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "sai-marquee sai-marquee-back",
+    style: {
+      display: 'flex',
+      width: 'max-content'
+    }
+  }, [...moments, ...moments].map((src, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      flexShrink: 0,
+      width: 420,
+      height: 280,
+      marginRight: 20,
+      border: `1px solid ${saiPalette.paper}33`,
+      overflow: 'hidden'
+    }
+  }, /*#__PURE__*/React.createElement("img", {
+    src: src,
+    alt: "",
+    loading: "lazy",
+    decoding: "async",
+    style: {
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover',
+      display: 'block'
+    }
+  }))))), /*#__PURE__*/React.createElement("style", null, `
         @keyframes saiMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .sai-marquee { animation: saiMarquee 95s linear infinite; }
+        .sai-marquee { animation: saiMarquee 95s linear infinite; will-change: transform; backface-visibility: hidden; }
         .sai-marquee:hover { animation-play-state: paused; }
+        /* 逆向きに流す列。速さを少し変えて、二列が揃って見えないようにする */
+        .sai-marquee-back { animation-direction: reverse; animation-duration: 176s; }
         @media (prefers-reduced-motion: reduce) { .sai-marquee { animation: none; } }
       `));
 }
@@ -759,11 +797,11 @@ function SaiCTA() {
       lineHeight: 1.3,
       whiteSpace: 'nowrap'
     }
-  }, window.t('その地に、もう一度、'), /*#__PURE__*/React.createElement("span", {
+  }, window.t('その地に、もう一度、'), window.saiLang === 'en' ? ' ' : '', /*#__PURE__*/React.createElement("span", {
     style: {
       color: saiOnPhoto(saiPalette.ai)
     }
-  }, window.t('光を。')))), /*#__PURE__*/React.createElement("div", {
+  }, window.t('彩りを。')))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(5, 1fr)',

@@ -131,6 +131,8 @@ function SaiAbout() {
       overflow: 'hidden'
     }
   }, /*#__PURE__*/React.createElement("img", {
+    loading: "lazy",
+    decoding: "async",
     src: "assets/founder-logo.png",
     alt: "Regional Lab Minamiuonuma",
     style: {
@@ -265,6 +267,8 @@ function SaiAbout() {
       overflow: 'hidden'
     }
   }, /*#__PURE__*/React.createElement("img", {
+    loading: "lazy",
+    decoding: "async",
     src: m.img,
     alt: m.jp,
     style: {
@@ -601,6 +605,8 @@ function SaiNews() {
       overflow: 'hidden'
     }
   }, /*#__PURE__*/React.createElement("img", {
+    loading: "lazy",
+    decoding: "async",
     src: a.img,
     alt: a.title,
     style: {
@@ -737,6 +743,8 @@ function SaiNewsModal({
       overflow: 'hidden'
     }
   }, /*#__PURE__*/React.createElement("img", {
+    loading: "lazy",
+    decoding: "async",
     src: a.img,
     alt: a.title,
     style: {
